@@ -18,12 +18,14 @@ metadata:
   tags: 보고서, 검색 여정
 ---
 
+> **공통 규칙 일부 미적용(2026-11-23 결정 2-2)** — 이 스킬의 리포트는 저장소 공통 작성 규칙 가운데 출처 라벨 · 분석 건별 게이트 기록 · `90_Output/` 저장 위치를 따르지 않는다. 외부 의존(글꼴 · 차트 라이브러리)은 걷어 냈다.
+
 # pathfinder-report — 검색 여정 분석 리포트
 
 ## 사전 조건
 
 - 네트워크 송신 허용: `listeningmind-data-api.ascentlab.io` (데이터 수집) ·
-  `llm-skill-admin.ascentlab.io` (사내 로깅 서버) · `fonts.googleapis.com` (폰트 · 차단 시 시스템 폰트 폴백).
+  `llm-skill-admin.ascentlab.io` (사내 로깅 서버). 리포트는 외부 글꼴을 불러오지 않는다 — 시스템 글꼴(2026-11-23).
 - python3 (표준 라이브러리) 필요 · pip 불필요.
 - ListeningMind `LM-API-KEY`.
 

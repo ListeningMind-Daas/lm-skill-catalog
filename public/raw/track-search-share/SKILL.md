@@ -20,7 +20,7 @@ description: |
   `spot-trends`로 보낸다. 이 스킬은 **이미 정한 브랜드들의 몫**만 잰다.
 license: MIT
 metadata:
-  version: "0.3.4"
+  version: "0.3.5"
 ---
 
 <!-- lm-skill: kind=task; connectors=keyword_info,intent_finder; flags=monthly,expand,share; traps=T1,T2,T3,T4,T5,T6,T7,T8 -->
@@ -129,12 +129,17 @@ metadata:
 
 변형치환은 **띄어쓰기를 지우기 전** 문자열에 적용된다(`series_dedup.canon`). 그래서 치환이 단어 경계를
 넘지 않는다(`vacuums`→`vacuum` 규칙이 `vacuum sale`을 `vacuumale`로 만들지 않는다).
+대가로 **키가 검색어 안에서 띄어 쓰이면 치환되지 않는다** — `아네사`→`아넷사`는 `아네 사 선크림`에 걸리지 않아
+브랜드 검색이 논브랜드로 들어간 실행이 있었다. 띄어 쓴 표기를 키로 **따로** 넣는다
+(`"아네 사": "아넷사"`). `sov_calc.py`는 치환 키가 canonical에 그대로 남은 행을 «변형치환이 걸리지 않은 행»으로
+경고하니, 경고가 나오면 키를 더하고 다시 돌린다(0크레딧).
 
 ### STEP 2 · 표기변형 수집 (intent_finder 1라운드)
 
 ```python
-intent_finder(keyword="네스프레소 커피머신", gl="kr", limit=100)   # 브랜드마다 1회
-intent_finder(keyword="커피머신 추천", gl="kr", limit=100)          # 일반 시드 G개
+# 엔드포인트 POST intent_finder/keyword_list — 본문 keywords는 배열이다. 시드 1개씩 넣어 반환의 출처를 남긴다
+intent_finder(keywords=["네스프레소 커피머신"], gl="kr", limit=100)   # 브랜드마다 1회 → if_<브랜드>.json
+intent_finder(keywords=["커피머신 추천"], gl="kr", limit=100)          # 일반 시드 G개 · 호출당 30 + 2 × 반환
 ```
 
 브랜드 시드는 **브랜드명 + 카테고리 단어**로 한다. 브랜드명만 넣으면 다른 품목(캡슐·원두) 수요가 쏟아진다.
@@ -160,6 +165,14 @@ python3 scripts/coverage_curve.py --metrics metrics.json --rules themes.json --t
 
 ```bash
 python3 scripts/sov_calc.py --themes themes.json --probe-terms probe_terms.json   # 브랜드 단독 N + 비교 N(N−1)/2
+```
+
+`N`은 **비교 대상 브랜드 수**다. 분모를 지키려고 `brands`에 넣은 나머지 브랜드(빠지면 논브랜드로 새어 브랜드 간 점유가
+부푼다)까지 쌍을 만들면 브랜드 수가 N일 때 N + N(N−1)/2개가 된다 — 브랜드가 100개면 5,000개를 넘는다. 사전이 비교 대상보다 크면
+`--probe-brands`로 비교 대상만 준다 — 나머지 브랜드의 단독·비교 검색은 «미수집»으로 남는다:
+
+```bash
+python3 scripts/sov_calc.py --themes themes.json --probe-terms probe_terms.json --probe-brands "네스프레소,돌체구스토"
 ```
 
 ```python
@@ -231,6 +244,9 @@ vacuum`이면 스틱으로 센다) `[가정]`. 이것을 빼지 않으면 카테
 **수집하지 않으면 볼 수 없다** — 브랜드+카테고리 시드로는 돌아오지 않는다. `--probe-terms` 목록을 1단에 넣으면
 `brand_only_volume`·`outside_comparison_volume`에 값이 들어가고, 넣지 않았으면 `미수집`(요청했는데 안 왔으면
 `미반환`)이 찍힌다. 둘 다 «0건»으로 옮겨 적지 않는다 `[데이터 공백]`.
+`outside_comparison_volume`은 **그 브랜드가 걸린 카테고리 밖 비교 행**이 응답에 있을 때만 값이 된다 — 카테고리 안
+다중 브랜드 행(`아모레 헤라 설화수 선크림 비교`)은 요청한 «A vs B»가 온 증거가 아니다. 요약에 «A vs B» 요청·반환·미반환
+수가 찍히고, 일부만 반환됐으면 반환된 쌍만 합산한 값이다(미반환 쌍은 0이 아니라 모름).
 
 `volume_total`은 조회일이 아니라 **데이터 기준월에서 끝나는 12개월 합**이다(계약 §2).
 1단만으로는 기준월을 알 수 없으므로 헤더에 «기준월 미확인 [데이터 공백]»으로 적는다(`sov_calc.py`가 출력한다).
@@ -331,7 +347,7 @@ sov_brands_{category}.csv     버킷 1행 (브랜드 N[+ brand_models 전용] + 
   share_recent_pct, share_prev_year_pct, share_change_pp, share_change_pp_other_mode,
   share_change_provisional, share_change_status, data_ref_month, window_end, label
 
-probe_terms.json              브랜드 단독 N + 비교 «A vs B» N(N−1)/2 (1단에 더할 목록)
+probe_terms.json              브랜드 단독 N + 비교 «A vs B» N(N−1)/2 (1단에 더할 목록 · N = --probe-brands 또는 사전 전체)
 series_targets.json           2단(all) 조회 대상 키워드 배열
 
 sov_report_{category}.md      STEP 7 구성
@@ -345,7 +361,8 @@ sov_report_{category}.md      STEP 7 구성
 - `series_basis`: 2단을 줬을 때 `대표 행(하한 기준)` — 점유 변화 컬럼이 어느 기준인지
 - `variant_list_truncated`: `yes`(자기 라운드 또는 키워드를 공급한 라운드에 잘린 호출) · `no` · `미확장`(자기 라운드 없음).
   `truncated_rounds`에 잘린 라운드 이름
-- `multi_brand_volume_*`·`brand_only_volume`·`outside_comparison_volume`: 수집하지 않았으면 `미수집`, 요청했는데 미반환이면 `미반환`
+- `multi_brand_volume_*`·`brand_only_volume`·`outside_comparison_volume`: 수집하지 않았으면 `미수집`, 요청했는데 미반환이면 `미반환`.
+  `outside_comparison_volume`의 수집 판정은 그 브랜드가 걸린 **카테고리 밖** 비교 행 기준이다(카테고리 안 다중 브랜드 행은 세지 않는다)
 - `model_only_volume_*`: 카테고리 단어 없이 모델명만 걸린 볼륨(기본은 점유에 포함하지 않음)
 - `share_change_pp_other_mode`·`share_change_provisional`: 마지막 달 반대 모드의 점유 변화 · 부호가 다르면 `잠정`
 - `share_change_status`: `ok` · `기저 미달` · `시계열 미조회` · `해당 없음(분모 제외)`

@@ -21,7 +21,7 @@ description: |
   세그먼트 간 점유·브랜드 경쟁은 다루지 않는다.
 license: MIT
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
 ---
 
 <!-- lm-skill: kind=task; connectors=intent_finder,keyword_info; flags=monthly,expand,report; traps=T1,T2,T3,T4,T5,T6,T7 -->
@@ -94,7 +94,7 @@ K = all 조회 수 — 스크린 통과분 (≤ max-k + S · 시드는 게이트
 | `scripts/forecast_segments.py` | **세그먼트 묶기 · 모집단 고정 · 예측 · 범위 · 점검 · 계절 지수 · 일정 · 역위상 · 원장 기록** (이 스킬 고유) | STEP 6~8 |
 | `scripts/forecast_core.py` | 예측 · 계절 · 일정 규칙(순수 함수 · 임계 상수) — 위 스크립트와 selftest가 import (이 스킬 고유) | STEP 7~8 |
 | `scripts/ledger.py` | 수집 원장(`ledger.json`) 읽기 · 쓰기 — 호출 한 줄 = 원본 파일 하나 (이 스킬 고유) | STEP 2·4·5 |
-| `scripts/build_report.py` | 결과 + 원장 → `report.json`(사실 목록 · 섹션 · 카드 · `provenance.calls`) (이 스킬 고유) | STEP 10 |
+| `scripts/build_report.py` | `brief`(사실 · 다르게 움직이는 세그먼트 후보 · 해석 입력) · `review-task` · `review`(검토 기록) · `assemble`(해석 검사 + `report.json`) (이 스킬 고유) | STEP 10 |
 | `scripts/render_report.py` | 공통 렌더러 — 계약 위반이면 렌더하지 않는다 (공유) | STEP 10 |
 | `scripts/check_refmonth.py` | 데이터 기준월 · 지연 · 마지막 달 완결성 (공유) | STEP 5.5 |
 | `scripts/series_dedup.py` | canonical · 완전 중복 행 · 같은 검색의 중복 판정 (공유 — 위 스크립트가 import) | STEP 3~6 |
@@ -105,7 +105,8 @@ K = all 조회 수 — 스크린 통과분 (≤ max-k + S · 시드는 게이트
 | `assets/themes.json` | 세그먼트 사전 작성 예(선크림 · kr) — 카테고리마다 복사해 새로 쓴다 | STEP 3 |
 | `assets/themes.template.json` · `references/themes-schema.md` | 사전 견본 · 스키마(공유) | STEP 3 |
 | `assets/fixtures/*.json` | 합성 응답(선크림 모양 · 기준월 2026-10) — selftest 전용 | 스킬 수정 후 |
-| `assets/report.example.json` | 이 스킬 리포트 견본 — 픽스처로 `build_report.py`가 만든 것 | selftest |
+| `assets/report.example.json` | 이 스킬 리포트 견본 — 픽스처와 견본 해석으로 `build_report.py assemble`이 만든 것 | selftest |
+| `assets/fixtures/analysis.json` | 견본 해석(답 · 메시지 · 의미 · 할 일) — 합성 픽스처에 대해 쓴 것 | selftest · STEP 10 |
 
 ## 사전 확인
 
@@ -120,7 +121,7 @@ K = all 조회 수 — 스크린 통과분 (≤ max-k + S · 시드는 게이트
 
 ### STEP 0 · 요청 해석
 
-카테고리 · gl · 기간 · 쓰임(물량 · 출시 · 캠페인 · 콘텐츠)을 확인한다. 쓰임은 리포트 실행 카드의 초점을 바꾼다.
+카테고리 · gl · 기간 · 쓰임(물량 · 출시 · 캠페인 · 콘텐츠)을 확인한다. 쓰임은 리포트 권고(할 일)의 초점을 바꾼다.
 «요즘 뭐가 뜨나»면 `spot-trends`, «검색어 전부 뽑아줘»면 `map-your-market`으로 보낸다. 시드 없이 «건강식품 언제 팔아?»처럼
 경계가 넓은 발화는 바로 돌리지 않고 경계와 시드를 먼저 정한다.
 
@@ -159,7 +160,7 @@ python3 scripts/collect_pool.py --seeds seeds.json --gl kr \
 ```
 
 - **T7 절단**: 호출마다 `반환 수 ≥ limit`이면 «절단»이다. 그 시드의 연관 검색어는 상위 limit개에서 잘렸고, 풀은 **표본**이다.
-  이 스킬은 수렴(«카테고리 검색어를 다 모았다»)을 판정하지 않는다 — 절단이 있으면 리포트 범위와 반대 근거에 «잘린 시드»를 적고,
+  이 스킬은 수렴(«카테고리 검색어를 다 모았다»)을 판정하지 않는다 — 절단이 있으면 리포트 범위와 «위험과 모르는 것»에 잘린 분석 키워드를 적고,
   수요 합계를 «수집된 검색어 기준»으로만 쓴다. limit을 모르면 «미상 [데이터 공백]»으로 남는다. 다 모아야 하는 질문이면 `map-your-market`.
 - **T5 표기변형**: `series_dedup.canon`(NFKC · 소문자 · `rules.변형치환` · 공백 제거)으로 같은 canonical을 한 줄로 묶는다.
   대표는 먼저 나온 표기(시드 우선)이고, 묶인 표기는 `pool.csv`에 «표기변형 → 대표»로 남아 `keyword_info`에 따로 보내지 않는다(1크레딧씩 아낀다).
@@ -261,7 +262,7 @@ r = 최근 W개월 합 ÷ 전년 같은 W개월 합                         W = 
 - **비율 상·하한**: r은 [0.5, 2.0] `[가정]`으로 자른다(`r_note` = «비율 상·하한 적용(원래 r=…)»). 신생 검색어 몇 개가 세그먼트 r을 수 배로 부풀리는 것을 막는다.
 - **T2 마지막 달**: 기본은 기준월(마지막 달)을 비율 창 · 계절 프로파일에서 뺀다 — 집계가 아직 차는 중일 수 있다(계약 T2: 하루 사이에 크게 정정된 사례가 있다).
   다른 모드(포함)의 r도 계산해 `r_other_mode`에 두고, 두 r의 방향(1보다 큰가 작은가)이 갈리면 `provisional` = «잠정»이다.
-  리포트 «반대 근거»에 잠정 세그먼트가 자동으로 적힌다. `--include-last-month`로 주 모드를 뒤집을 수 있다 — 그때는 리포트에 명시한다.
+  리포트 «위험과 모르는 것»에 잠정 세그먼트가 자동으로 적히고, 그 방향을 다시 볼 «다음 질문»이 붙는다. `--include-last-month`로 주 모드를 뒤집을 수 있다 — 그때는 리포트에 명시한다.
   **트레이드오프**: 한 달 늦은 흐름을 쓰는 대신 방향이 뒤집히지 않는다.
 - **점검(1회 홀드아웃)**: 비율 창 끝에서 H개월 앞당긴 시점을 기준으로 같은 규칙을 적용해, 그 뒤 H개월 실측 합과 비교한다.
   `backtest_err` = 예측 합 ÷ 실측 합 − 1, `backtest_naive_err`는 r = 1(순수 «작년 같은 달»)의 오차다. |오차| > 25% `[가정]`이면 `quality` = «참고».
@@ -293,16 +294,34 @@ r = 최근 W개월 합 ÷ 전년 같은 W개월 합                         W = 
 - 예측이 왜 그렇게 나왔는지(원인)는 검색량이 답하지 못한다. 이슈 · 신제품 같은 설명은 `[추정]` 가설로만 쓰고, 급부상 여부가 궁금하면 `spot-trends`를 권한다.
 - 수치를 고쳐 쓰지 않는다. 사용자가 다른 가정(예: 올해는 전년 그대로)을 원하면 `--window`나 r의 근거를 바꿔 다시 돌린다(0크레딧).
 
-### STEP 10 · 리포트
+### STEP 10 · 리포트 — 후보 → 해석 → 검토 → 조립
+
+품목을 물었으니 리포트의 주인공은 **세그먼트**다(한 단계 아래가 주인공 — 품목 합계는 숫자 칩으로만). 스크립트는 숫자 · 그림 · 후보까지 만들고 문장은 쓰지 않는다.
 
 ```bash
-python3 scripts/build_report.py out/forecast_result.json --ledger ledger.json --category 선크림 \
-    --estimate 1482 -o report.json
+python3 scripts/build_report.py brief out/forecast_result.json --ledger ledger.json --category 선크림
+#   → out/brief.md · out/facts.json · out/candidates.json · out/analysis.template.json
+# (에이전트가 brief.md 만 근거로 analysis.json 을 쓴다)
+python3 scripts/build_report.py review-task out/forecast_result.json --ledger ledger.json --category 선크림 --analysis analysis.json
+#   → out/review_task.md 를 문장을 쓰지 않은 검토자에게 넘긴다
+python3 scripts/build_report.py review out/forecast_result.json --analysis analysis.json --verdict PASS --by "검토자"
+python3 scripts/build_report.py assemble out/forecast_result.json --ledger ledger.json --category 선크림 \
+    --analysis analysis.json --estimate 1482 -o report.json
 python3 scripts/render_report.py report.json -o report.html     # 계약 위반이면 렌더하지 않는다
 ```
 
-`--estimate`에는 호출 전에 제시한 상한(위 결정식)을 준다. 해석 문장은 `build_report.py`가 규칙으로 고른 틀 문장이고 `[추정]`이 붙어 있다.
-에이전트가 문장을 다듬을 때도 숫자는 `{{ID}}`로만 쓰고 라벨을 지우지 않는다 — 새 숫자가 필요하면 사실을 결과 파일에서 만들어 `facts`에 넣는다.
+1. **후보** — `brief` 가 «품목과 다르게 움직이는 세그먼트» 후보(K 번호)를 계산한다: 정점이 다르다 · 품목보다 빠르게 는다 · 품목과 반대로 움직인다 ·
+   품목 증감의 큰 몫이다 · 품목 안 비중이 달라진다. 기준은 `[가정]`이고 부록에 적힌다. 작년 검색량이 작아 비율을 쓰지 않은 세그먼트는 추세 후보에서 뺀다(T4).
+2. **해석** — 에이전트가 `out/brief.md` 만 읽고 `analysis.json` 을 쓴다(모양은 `analysis.template.json`): 답 한 문장 · 받치는 사실 2~3줄 ·
+   메시지 2~4개(`about` 에 후보 번호) · 의미(«…을 권함») · 할 일 1~3개(먼저 할 일부터). 숫자는 사실 ID 로만 쓴다.
+   - 후보가 둘 이상이면 메시지 둘 이상이 후보를 가리켜야 한다. 품목 합계만 다루는 메시지는 하나까지다.
+   - **날짜를 쓰지 않는다** — 일정은 «정점 몇 달 전부터»(`{{S1_LEAD}}`)로 말한다. 날짜는 받침 자료의 일정표에만 있다.
+   - 조회일 기준 상태가 «출시 시점 지남» · «시즌 진행 중»인 세그먼트에 이번 시즌 «준비»를 권하지 않는다(캠페인 · 재고로, 준비는 다음 시즌).
+   - 확인 · 다시 재기는 할 일이 아니라 `next_questions`(결과마다 무엇을 할지)다. 줄표(—)와 꾸미는 말을 쓰지 않는다. 해석 글자 수 합에 상한이 있다.
+3. **검토** — `review-task` 가 낸 과제(기준 일곱 · 사실 목록 · 후보 · 해석)를 **문장을 쓰지 않은 검토자**(다른 에이전트 · 사람)에게 넘기고, 판정을 `review` 로 기록한다.
+   기록은 해석 파일 지문에 묶인다 — PASS 뒤에 해석을 고치면 다시 초안이 된다. REVISE 를 받으면 해석을 고쳐 새 검토자에게 다시 맡기고, **세 번째 REVISE 에서 멈춰 사람에게 넘긴다**.
+4. **조립** — `assemble` 이 해석을 검사하고 어긋나면 조립하지 않는다(종료 코드 1). 검토 기록이 없으면 한 장의 경계 문장에 «쓰지 않은 검토자의 판정 전 초안»이 찍힌다.
+   밖으로 내보낼 리포트는 `--require-review` 로 조립한다(PASS 기록이 없으면 멈춘다). `--estimate` 에는 호출 전에 제시한 상한(위 결정식)을 준다.
 
 ## 산출물
 
@@ -338,7 +357,8 @@ forecast_result.json   — meta(기준월 · 조회일 · 지연 · 예측 달 �
                          refmonth 점검 · 상태별 검색어 수 · 미반환 · 결측 제외) · segments[] · category · warnings · ledger_steps
 ledger.json   — 수집 원장: calls[](id · step · at · tool · params · purpose · returned · cost · cost_source · formula · raw ·
                 data_through · status) · steps.collect(절단 · 범위 밖 · 결정식 대조) · steps.screen(스크린 건수 · screened_share)
-report.json → report.html · report.calls.csv · report.cost.json   (build_report.py → render_report.py)
+out/brief.md · facts.json · candidates.json · analysis.template.json · review_task.md · review.json   (build_report.py brief · review-task · review)
+report.json → report.html · report.calls.csv · report.cost.json   (build_report.py assemble → render_report.py)
 ```
 
 컬럼 뜻 — `origin_seeds` 그 검색어를 돌려준 시드(« / ») · `first_rank` 처음 나온 응답 순위(시드는 0) · `rank`(screen) volume_total 순위 ·
@@ -368,26 +388,46 @@ report.json → report.html · report.calls.csv · report.cost.json   (build_rep
 - 계절 지수 · 일정은 과거 3년 블록 평균이다. 정점이 해마다 움직이는 카테고리(«불규칙»)는 일정을 참고로만 쓴다
 - `intent_finder`는 검색어 문자열만 준다 — 관계 · 순서는 없다. jp · us는 성별 · 연령을 다루지 않는다(이 스킬은 쓰지 않는다)
 - 남반구 계절 · 음력 명절처럼 해마다 달이 바뀌는 시즌은 달력 월 지수가 흐려진다 — 한계에 적고 정점 월을 단정하지 않는다
+- 이 스킬은 품목을 받아 세그먼트까지 내려간다. 세그먼트 이름을 넣어 그 아래 토픽(상황 · 구매 기준)을 보는 일은 아직 하지 않는다 — 세그먼트를 품목처럼 넣으면 사전을 새로 써야 한다
+- 지난 실행과 달라진 것(순위가 바뀐 세그먼트 · 새로 들어온 세그먼트)은 아직 보이지 않는다
 
 ## 리포트
 
 이 스킬의 HTML 리포트는 `references/report-contract.md`(렌더링 계약 정본 사본)를 따르고,
 `scripts/render_report.py`(공통 렌더러)로만 만든다. 스킬은 **무엇을 넣을지**를 `report.json`으로 정하고,
 뼈대 순서 · 차트 메타 · 카드 필드 · 숫자 추적 · 호출 기록은 렌더러가 검사한다.
-`assets/report.example.json`은 이 스킬의 견본이다 — 합성 픽스처(선크림 · 기준월 2026-10)로 `build_report.py`가 만든 그대로다.
-견본 부제 앞의 «합성 픽스처 예시(assets/fixtures) — 실제 시장 값이 아니다»는 `build_report.py --subtitle-note`로 붙인 표시다(실제 실행에서는 주지 않는다).
+`assets/report.example.json`은 이 스킬의 견본이다 — 합성 픽스처(선크림 · 기준월 2026-10)와 견본 해석(`assets/fixtures/analysis.json`)으로 `build_report.py assemble`이 만든 그대로다.
+견본 부제 앞의 «합성 픽스처 예시(assets/fixtures) — 실제 시장 값이 아니다»는 `build_report.py assemble --subtitle-note`로 붙인 표시다(실제 실행에서는 주지 않는다).
 렌더하면 `report.html` 옆에 호출 로그(`report.calls.csv`)와 비용 보고서(`report.cost.json`)가 함께 나온다.
 
 첫 화면 경계 문장(`boundary`): «{기준월}까지 관측한 월별 검색량과 과거 3년 계절 패턴으로 계산한 {예측 기간} 예측이며, 이 기간의 실제 검색량은
 아직 관측되지 않았다 (조회일 기준 그중 N개월은 이미 지났거나 진행 중)» — `build_report.py`가 결과 파일에서 채운다.
+쓰지 않은 검토자의 PASS 기록이 없으면 끝에 «쓰지 않은 검토자의 판정 전 초안이다»가 붙는다.
 
-| 섹션(`kind`) | 이 스킬이 넣는 것 | 쓰는 지표 · 차트 |
+### 첫 화면 — 컨설팅 한 장 (`meta.layout: "consulting"` · 요약 섹션에서 만든다)
+
+결정 질문: «다음 시즌에 어느 세그먼트를 어떻게 다르게 준비해야 하나». 분석 단위는 품목이고(`meta.unit`), 핵심 그림과 메시지의 주인공은 세그먼트다(`meta.exhibit_level`).
+
+| 칸 | 누가 | 이 스킬이 넣는 것 |
 |---|---|---|
-| `summary` 분석 요약 | D1 카테고리 전망(예측 합 · 전년 같은 달 합 · 전년비 · 범위 · 점검 오차) · D2 증가 1위 세그먼트(증감률 1위와 절대 증감 1위가 다르면 둘 다 · 게이트 미달 제외 명시) · D3 역위상 세그먼트(있을 때) · **반대 근거**(잠정 · 게이트 미달 · 점검 «참고» · 절단 시드) · 가능한 결정 | 사실 목록(`{{ID}}`) |
-| `trend` 트렌드 분석 | 절대 규모(최근 24개월 실측) → 예측과 전년 같은 달 → 세그먼트 표(전년 · 예측 · 절대 증감 · 증감률 · 범위 · 표기변형 상한 · 점검) → 반복 계절성 | line(실측 · 예측 · 전년 같은 달) · table(base/compare/abs_change/pct_change) · heatmap(블록 × 월 지수 + 원수치 `raw`) |
-| `structure` 관심 구조 | 세그먼트별 시즌 유형 · 정점 월 · 정점 반복 · 준비/출시/캠페인/정점/끝 · 조회일 기준 상태 · 역위상 · 경고 | table(시즌 일정) · bar(세그먼트 예측 전년비 + 절대 증감 `abs`) |
-| `action` 기회와 실행 | A1 카테고리 일정 · A2 증가 1위 세그먼트 물량 · 콘텐츠 · A3 역위상 세그먼트 별도 일정 — 가설 `[추정]` · 결과물 · 담당(상품기획 · MD · 캠페인) · 내부 데이터 이름 · 확대/수정/중단 조건(실측이 범위 위 · 안 · 아래) | 사실 ID 근거 |
-| `appendix` 근거 부록 | 계산 정의(예측식 · r · 게이트 · 범위 · 계절 지수 · volume_trend 미사용) · 예측 포함 비중 · 검색어 처리 결과(상태별 수) + 렌더러가 붙이는 사실 목록 · 호출 순서 · 호출 로그 · 비용 보고서 | table |
+| 답 `lede_html` · `support` | 해석 | 결론 한 문장(날짜 없이) + «먼저 할 일»(할 일 첫 번째에서 자동) · 받치는 사실 2~3줄(숫자 칩과 겹치지 않게) |
+| 숫자 칩 `kpis` | 스크립트 | 품목 합계(맥락): 예측 합 · 전년 같은 달 대비 증감 · 증감률 · 정점 월 |
+| 핵심 그림 ① | 스크립트 | 세그먼트별 월 검색량 선 — 최근 12개월 실측 + 예측(세로 점선 뒤 · 점선). 예측 합이 큰 다섯과 정점이 다른 세그먼트, 나머지는 «그 밖» |
+| 핵심 그림 ② | 스크립트 | 세그먼트 × 달 계절 지수 표 — 줄마다 가장 진한 칸이 정점. 맨 아래 줄이 품목 합계 |
+| 메시지 `message` 2~4 | 해석 + 스크립트 | 헤드라인 · 사실 · 그래서((해석)/(가설))는 해석이 쓰고, 근거 강도는 가리킨 후보에서 스크립트가 붙인다(잠정 · 작은 세그먼트 · 점검 오차 큼 = 낮음) |
+| 의미 `implication` | 해석 | 먼저 검토할 방향 «…을 권함» + 보지 않은 것 |
+| 권고 `tasks` | 해석 + 스크립트 | 무엇을 · 근거 · 무엇으로 잴까 · 판단 기준은 해석이, 기준값(대상의 전년 같은 달 합)은 스크립트가 |
+| 위험 `risks` · 다음 `next` | 스크립트(+해석) | 공통 위험과 «예측 기간 첫 두 달 실측이 범위 안인가» 질문은 스크립트가, 이 분석만의 위험 · 질문은 해석이 더한다 |
+
+### 받침 자료 (접힘)
+
+| 섹션(`kind`) | 이 스킬이 넣는 것 |
+|---|---|
+| `trend` (`fold`) | 세그먼트별 예측 표(전년 · 예측 · 절대 증감 · 증감률 · 범위 · 표기 합산 상한 · 점검) · 전년비 막대(절대 증감 함께) |
+| `structure` (`fold`) | 시즌 일정표(준비 · 출시 · 캠페인 · 정점 날짜 · 조회일 기준 상태 — **날짜는 여기에만**) · 다르게 움직이는 세그먼트 후보 표 |
+| `appendix` | 계산 규칙 · 후보 기준 · 독립 검토 기록(판정 · 검토자 · 해석 지문) · 검색어 처리 결과 + 사실 목록 · 호출 기록 · 비용 |
+
+화면 말(계약 §3-9): 한 장에는 «시드» 대신 «분석 키워드», 비율 기호(r) · 열 이름 · «limit» 대신 풀어 쓴 말을 쓴다. 헤딩은 결론 문장이다.
 
 `report.json`의 `facts`(사실 목록)는 **`forecast_result.json`(저장 계산 결과)**에서 `build_report.py`가 만든다 — 문구의 숫자는 `{{ID}}`로만 쓴다.
 사실의 `source`는 `all` 호출 ID(예: `C4`)라 부록 호출 로그로 이어진다.

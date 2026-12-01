@@ -16,7 +16,7 @@ description: |
   아니다. 이 스킬은 **단일 목적 태스크 스킬**만 만든다.
 license: MIT
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
 ---
 
 <!-- lm-skill: kind=meta -->
@@ -80,7 +80,7 @@ metadata:
 | **시계열 사용 여부** | T1·T2·T3·T4·T6 처리 의무 발생 |
 | **반복 확장 여부** | T7(절단) 처리 의무 발생 |
 | **점유·기회 논의 여부** | T8(논브랜드) 처리 의무 발생 |
-| **HTML 리포트 여부** | 렌더링 계약 · 공통 렌더러 의무 발생 (`--report`) |
+| **HTML 리포트 여부** | 기본으로 낸다 — 렌더링 계약 · 공통 렌더러 · 컨설팅 한 장 견본(답 · 핵심 그림 · 메시지 so-what · 의미 · 권고 · 위험 · 다음 질문 · 받침 자료 접기). 리포트가 없는 스킬만 `--no-report "사유"` |
 | **우리 회사 맥락 여부** | 맥락 파일 · 검증표 · STEP 0 의무 발생 (`--context`) — 특정 회사의 브랜드 · 경쟁사 · 용어로 도는 스킬 |
 
 산출물 형식(무엇을 넣을지)은 각 스킬의 몫이다. 다만 **리포트를 내면 렌더링은 공통 자산을 쓴다** —
@@ -90,7 +90,7 @@ metadata:
 
 ```bash
 python3 skills/lm-skill-creator/scripts/new_skill.py <스킬명> --job "한 줄 정의" \
-    --connectors keyword_info,intent_finder --monthly --expand --share [--report] [--context]
+    --connectors keyword_info,intent_finder --monthly --expand --share [--no-report "사유"] [--context]
 ```
 
 계약 사본·재사용 스크립트·분류 템플릿·eval 스텁이 배치되고, **해당 함정이 ⬜로 SKILL.md에
@@ -117,7 +117,8 @@ python3 skills/lm-skill-creator/scripts/new_skill.py <스킬명> --job "한 줄 
 - `keyword_info`를 쓰면 **2단 조회**를 기본으로 — 전량 `ads_metrics`(1) → 게이트 통과분만 `all`(10).
   2단 대상 수가 총액을 지배한다.
 - **산출물 컬럼 목록 = 스크립트 실제 출력.** 어긋나면 문서를 믿은 쪽이 틀린 산출물을 만든다.
-- 리포트를 내면(`--report`) 리포트 섹션의 ⬜를 채운다 — 첫 화면 경계 문장 · 섹션별로 넣을 것 · 지표와 차트.
+- 리포트 섹션의 ⬜를 채운다 — 첫 화면(경계 · 결론 한 문장 · 먼저 할 일 · 데이터 모양에 맞는 그림 한 장 · 할 일 · 숫자 칩 · 접기)과 섹션별로 넣을 것.
+  화면 말은 업무 말로, 할 일에는 실행 시기 없이 순서로만(계약 §3-9). 견본(`assets/report.example.json`)은 새 기준 골격이니 이 스킬의 결과 모양으로 바꾼다.
   `report.json`의 사실 목록(`facts`)은 스크립트의 저장 계산 결과에서 만들고, 문구 숫자는 `{{ID}}`로만 쓴다.
   호출 순서 · 호출 로그 · 비용 보고서(`provenance`)는 수집 원장에서 만든다 — 산출물마다 HTML 옆에 `calls.csv` · `cost.json`이 함께 나온다.
   `assets/report.example.json`은 공유 견본 사본으로 시작하니 이 스킬의 결과 모양으로 바꾼다(그대로면 감사 P1).
