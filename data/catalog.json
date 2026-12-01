@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T02:57:19+00:00",
+ "generatedAt": "2026-12-01T03:57:34+00:00",
  "groups": [
   {
    "id": "reports",
@@ -15,7 +15,7 @@
    "source": {
     "kind": "local",
     "repo": "lm-agent-plugins · LM Reports",
-    "commit": "6fcc707",
+    "commit": "6aeeeea",
     "version": null,
     "url": null,
     "private": null,
@@ -34,14 +34,14 @@
    "source": {
     "kind": "local",
     "repo": "ListeningMind-Daas/lm-chart-skill",
-    "commit": "6fcc707",
+    "commit": "6aeeeea",
     "version": null,
     "url": "https://github.com/ListeningMind-Daas/lm-chart-skill",
     "private": null,
     "stale": false,
     "fallback": false,
     "layout": "root",
-    "tag": "v0.2.3"
+    "tag": "v0.2.4"
    }
   },
   {
@@ -73,7 +73,7 @@
     "repo": "ListeningMind-Daas/lm-skills",
     "commit": "ea75b1d",
     "fallback": false,
-    "stale": false,
+    "stale": true,
     "kind": "git",
     "version": "1.10.0",
     "url": "https://github.com/ListeningMind-Daas/lm-skills",
@@ -94,7 +94,7 @@
     "repo": "ListeningMind-Daas/lm-skills",
     "commit": "ea75b1d",
     "fallback": false,
-    "stale": false,
+    "stale": true,
     "kind": "git",
     "version": "1.10.0",
     "url": "https://github.com/ListeningMind-Daas/lm-skills",
@@ -423,7 +423,7 @@
    "group": "charts",
    "kind": null,
    "description": "표 형태의 데이터 파일(csv·json)을 주면 데이터에 맞는 차트를 골라 보고용 HTML 한 장(차트 + 표 + 데이터에서 계산한 발견 한 줄)으로 그려 주는 스킬. 원하는 차트를 말하면 그대로 그리고, 말이 없으면 데이터 모양에 맞춰 고른다 — 같은 데이터면 늘 같은 그림(차트 26종). \"차트 그려줘\", \"이 데이터 시각화해줘\", \"그래프로 보여줘\", \"어떤 차트가 맞아?\", \"이 표를 그림으로 바꿔줘\"를 요청할 때, csv·json 파일을 첨부하며 차트·그래프·시각화를 요청할 때 켠다. 별도 프로그램·설치·네트워크·API 키가 없어도 돌고(파이썬 표준 라이브러리만 · API 호출 없음), 산출물은 외부 라이브러리 없는 inline SVG 라 어디서나 열린다. 데이터를 모으는 일은 범위 밖 — 시장 분석 스킬(lm-skills)의 산출물을 받아 그린다.",
-   "version": "0.2.3",
+   "version": "0.2.4",
    "author": "Ascent AI",
    "license": "MIT",
    "allowedTools": [],

@@ -7,11 +7,11 @@ ListeningMind 검색 데이터 분석 스킬 카탈로그 — 리포트형 스�
 
 | 묶음 | 스킬 | 출처 |
 |---|---|---|
-| 리포트형 | 4 | `lm-agent-plugins · LM Reports@6fcc707` |
-| 차트 | 1 | `ListeningMind-Daas/lm-chart-skill@6fcc707` |
+| 리포트형 | 4 | `lm-agent-plugins · LM Reports@6aeeeea` |
+| 차트 | 1 | `ListeningMind-Daas/lm-chart-skill@6aeeeea` |
 | 시장 분석 | 18 | `ListeningMind-Daas/lm-skills@ea75b1d` |
 | 연동·개발 도구 | 2 | `ListeningMind-Daas/lm-skills@ea75b1d` |
 
-- 판 v0.2.7 · 도장 `v0.2.7` (`build-stamp.json`)
+- 판 v0.2.8 · 도장 `v0.2.8` (`build-stamp.json`)
 - 카탈로그 데이터(`data/catalog.json` · `public/raw/`)는 발행 때 만들어 담았다 — `data/PREBUILT` 가 있으면 빌드가 그대로 쓴다
 - 빌드: `npm ci && npm run build` → `out/` (정적 사이트 · 도메인 루트 배포)

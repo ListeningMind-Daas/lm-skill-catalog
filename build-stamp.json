@@ -1,7 +1,7 @@
 {
   "package": "lm-skill-catalog",
-  "version": "0.2.7",
-  "dev_commit": "v0.2.7",
+  "version": "0.2.8",
+  "dev_commit": "v0.2.8",
   "suites": [
     "reports(4)",
     "charts(1)",
@@ -11,12 +11,12 @@
   "sources": {
     "reports": {
       "repo": "lm-agent-plugins · LM Reports",
-      "commit": "6fcc707",
+      "commit": "6aeeeea",
       "version": null
     },
     "charts": {
       "repo": "ListeningMind-Daas/lm-chart-skill",
-      "commit": "6fcc707",
+      "commit": "6aeeeea",
       "version": null
     },
     "market": {
@@ -30,5 +30,5 @@
       "version": "1.10.0"
     }
   },
-  "catalog_generated_at": "2026-12-01T02:57:19+00:00"
+  "catalog_generated_at": "2026-12-01T03:57:34+00:00"
 }
