@@ -25,7 +25,7 @@ export default function CollectionsPage() {
             </div>
             <div className="flex-1" />
             <CardFooter>
-              <span className="truncate font-mono text-xs text-ink-muted">{g.source.repo}@{g.source.commit}</span>
+              <span className="truncate font-mono text-xs text-ink-muted">{g.source.repo}{g.source.version ? ` v${g.source.version}` : ""}</span>
             </CardFooter>
           </Card>
         ))}

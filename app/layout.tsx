@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppFooter>
           <span>© Ascent AI · ListeningMind Skills Catalog</span>
           <span className="font-mono text-xs text-ink-muted">
-            {catalog.groups.map((g) => `${g.source.repo}@${g.source.commit ?? "?"}`).join(" · ")} · {catalog.generatedAt.slice(0, 10)}
+            {kit ? `${kit.source.repo.split("/").pop()} v${kit.source.version} · ` : ""}{catalog.generatedAt.slice(0, 10)}
           </span>
         </AppFooter>
       </body>
