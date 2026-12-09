@@ -30,103 +30,97 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <div class="eyebrow">benchmark-competitors · 실행 결과</div>
 <h1>선크림 브랜드 5개 월간 벤치마크</h1>
 <div class="q">“선크림 브랜드 5개 월별 점유율 비교해줘”</div>
-<div class="meta">운영 서버 실측 · 이번 생성 크레딧 <b>715</b> (응답 cost_detail 합) · 호출 2건</div>
+<div class="meta">운영 서버 실측 · 이번 생성 크레딧 <b>785</b> (응답 cost_detail 합) · 호출 2건</div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="r0">벤치마크 리포트</button><button role="tab" aria-selected="false" data-tab="r1">갭 경고</button><button role="tab" aria-selected="false" data-tab="t0">12개월 점유율 (7)</button><button role="tab" aria-selected="false" data-tab="t1">월별 시계열 (168)</button></div>
 <section class="panel md" id="p-r0"><h1>선크림 브랜드 5개 월별 검색 점유율 (한국 · 검색량 기준 근사)</h1>
 <ul>
-<li><strong>데이터 기준월 2026-08 / 조회일 2026-09-30 / 지연 약 1개월</strong> [실제 데이터 — 응답에서 읽음]</li>
-<li>분석 월: <strong>2026-07</strong> (마지막 달 2026-08은 집계가 아직 차는 중일 수 있어 뺐다 [가정]) · 산출 24개월 (2024-08 ~ 2026-07)</li>
-<li>비교 브랜드: 달바 · 헤라 · 자작나무 · AHC · 닥터지 (선크림 유니버스 브랜드별 검색량 상위 5 — <code>request.md</code>) · 논브랜드: 선크림·썬크림 계열 일반 검색</li>
-<li>범위: «브랜드명 + 선크림 계열 검색어»만 센다. 브랜드명 단독 검색(헤라·AHC 등)은 선크림 밖 수요가 섞여 뺐다 [가정]</li>
-<li>검색어: 1단 75개 스크리닝 → 2단 64개 월 시계열 · 이번 분석 소진 715 크레딧 (응답 cost_detail 합)</li>
-<li>점유율은 <strong>검색량 기준 근사</strong>이지 판매 점유율이 아니다. 검색량 단위는 건(사람 수 아님). 월 그레인이라 주간·실시간 신호가 아니다.</li>
+<li>요청: «선크림 브랜드 5개 월별 점유율 비교해줘» (gl=kr)</li>
+<li>데이터 기준월 2026-10 / 조회일 2026-12-09 / 지연 2개월 [실제 데이터]</li>
+<li>분석 월 2026-09 (마지막 달 2026-10은 미완결 가능성 때문에 제외 [가정])</li>
+<li>비교 브랜드: 달바 · 헤라 · 자작나무 · AHC · 닥터지 · 관점 브랜드 미지정 · 분석 소진 785크레딧(응답 total_cost 합)</li>
+<li>점유율은 검색량 기준 근사이며 판매 점유율이 아닙니다. 검색량 단위는 건입니다.</li>
 </ul>
 <h2>핵심</h2>
-<ol>
-<li>2026-07 브랜드 합 대비 점유율은 AHC 22.5% · 달바 22.2% · 자작나무 20.9% · 닥터지 20.1% · 헤라 14.3%이다 [실제 데이터]. 1위와 5위의 차이는 8.2%p다.</li>
-<li>같은 달 카테고리 전체(논브랜드 포함) 대비로는 논브랜드가 34.6%로 가장 크다 [실제 데이터]. 브랜드 합 대비 점유율만 보면 이 일반 수요가 빠진다.</li>
-<li>전년 같은 3개월 대비 검색량은 5개 브랜드 중 5개가 줄었다(달바 -23.7% · 헤라 -9.7% · 자작나무 -19.2% · AHC -26.2% · 닥터지 -26.4%) [실제 데이터]. 논브랜드는 -4.0%로 감소 폭이 작다. 브랜드 검색이 카테고리 일반 검색보다 더 줄었다는 동향이며, 원인은 이 산출물이 말하지 않는다.</li>
-<li>12개월 검색량 순위는 표기변형을 어떻게 세느냐에 따라 4개 브랜드에서 뒤집힌다(예: 헤라 하한 기준 5위 → 상한 기준 2위) [추정]. 하한·상한 순위가 같은 브랜드는 달바뿐이다. 나머지 순위는 단정하지 않는다.</li>
-</ol>
-<h2>분석 월 2026-07 점유율 [실제 데이터 · 하한 기준 월 패널]</h2>
+<ul>
+<li>2026-09 브랜드 합 대비 점유율은 달바(23.0%)가 가장 높지만, 1위와 3위(헤라 22.1%)의 차이는 0.9%p로 좁습니다.</li>
+<li>전년 같은 달보다 점유율이 2%p 이상 늘고 있는 브랜드는 헤라 · 자작나무이고, 2%p 이상 줄고 있는 브랜드는 달바입니다.</li>
+<li>AHC는 전월보다 점유율이 4.34%p 줄어 다섯 브랜드 중 전월 대비 감소 폭이 가장 큽니다.</li>
+<li>최근 석 달 검색량은 다섯 브랜드 모두 전년 같은 석 달보다 줄고 있으며(범위 -35.0% ~ -7.8%), 논브랜드는 -3.7%로 감소 폭이 가장 작습니다.</li>
+<li>12개월 합으로는 달바 &gt; 헤라 &gt; 자작나무 &gt; AHC &gt; 닥터지 순서이고, 표기변형 하한과 상한에서 순위가 같습니다 [추정].</li>
+</ul>
+<h2>분석 월 2026-09 점유율 [실제 데이터 · 하한 기준 월 패널]</h2>
 <table>
 <thead>
 <tr>
-<th>버킷</th>
+<th>브랜드</th>
 <th align="right">검색량(건)</th>
 <th align="right">브랜드 합 대비</th>
 <th align="right">카테고리 대비</th>
-<th align="right">전월 대비 %p</th>
-<th align="right">전년 동월 대비 %p</th>
+<th align="right">전월 대비</th>
+<th align="right">전년 동월 대비</th>
 <th align="right">전년 동기 3개월</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>달바</td>
-<td align="right">50,427</td>
-<td align="right">22.2%</td>
-<td align="right">14.5%</td>
-<td align="right">-0.17</td>
-<td align="right">+1.25</td>
-<td align="right">-23.7%</td>
+<td align="right">35,413</td>
+<td align="right">23.0%</td>
+<td align="right">14.1%</td>
+<td align="right">+0.81%p</td>
+<td align="right">-4.26%p</td>
+<td align="right">-28.0%</td>
 </tr>
 <tr>
 <td>헤라</td>
-<td align="right">32,473</td>
-<td align="right">14.3%</td>
-<td align="right">9.3%</td>
-<td align="right">-0.04</td>
-<td align="right">+2.47</td>
-<td align="right">-9.7%</td>
+<td align="right">34,050</td>
+<td align="right">22.1%</td>
+<td align="right">13.6%</td>
+<td align="right">+2.58%p</td>
+<td align="right">+2.59%p</td>
+<td align="right">-7.8%</td>
 </tr>
 <tr>
 <td>자작나무</td>
-<td align="right">47,554</td>
-<td align="right">20.9%</td>
+<td align="right">34,350</td>
+<td align="right">22.3%</td>
 <td align="right">13.7%</td>
-<td align="right">-0.48</td>
-<td align="right">+1.41</td>
-<td align="right">-19.2%</td>
+<td align="right">+2.06%p</td>
+<td align="right">+2.82%p</td>
+<td align="right">-16.7%</td>
 </tr>
 <tr>
 <td>AHC</td>
-<td align="right">51,212</td>
-<td align="right">22.5%</td>
-<td align="right">14.7%</td>
-<td align="right">-0.36</td>
-<td align="right">-5.71</td>
-<td align="right">-26.2%</td>
+<td align="right">21,855</td>
+<td align="right">14.2%</td>
+<td align="right">8.7%</td>
+<td align="right">-4.34%p</td>
+<td align="right">-1.16%p</td>
+<td align="right">-35.0%</td>
 </tr>
 <tr>
 <td>닥터지</td>
-<td align="right">45,593</td>
-<td align="right">20.1%</td>
-<td align="right">13.1%</td>
-<td align="right">+1.05</td>
-<td align="right">+0.59</td>
-<td align="right">-26.4%</td>
+<td align="right">28,366</td>
+<td align="right">18.4%</td>
+<td align="right">11.3%</td>
+<td align="right">-1.11%p</td>
+<td align="right">+0.01%p</td>
+<td align="right">-22.0%</td>
 </tr>
 <tr>
 <td>_논브랜드</td>
-<td align="right">120,475</td>
+<td align="right">96,846</td>
 <td align="right">—</td>
-<td align="right">34.6%</td>
-<td align="right">—</td>
-<td align="right">—</td>
-<td align="right">-4.0%</td>
-</tr>
-<tr>
-<td>_비교(복수 브랜드)</td>
-<td align="right">0</td>
-<td align="right">—</td>
-<td align="right">0.0%</td>
+<td align="right">38.6%</td>
 <td align="right">—</td>
 <td align="right">—</td>
-<td align="right">게이트 미달 [데이터 공백]</td>
+<td align="right">-3.7%</td>
 </tr>
 </tbody></table>
-<p>판정은 전년 동월 대비를 우선하고 전월 대비는 참고로 본다(브랜드마다 계절 곡선이 다르다).</p>
-<h2>월별 브랜드 합 대비 점유율 (2024-08 ~ 2026-07) [실제 데이터]</h2>
+<ul>
+<li>논브랜드 검색(«선크림 추천» 등 브랜드가 없는 검색)이 카테고리 검색량의 38.6%를 차지합니다 [실제 데이터].</li>
+<li>브랜드 점유율은 «브랜드명 + 선크림 계열 검색어» 기준이며, 브랜드명 단독 검색은 선크림 밖 수요가 섞여 뺐습니다 [가정].</li>
+</ul>
+<h2>월별 브랜드 합 대비 점유율 (2024-10 ~ 2026-09) [실제 데이터]</h2>
 <table>
 <thead>
 <tr>
@@ -136,374 +130,362 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <th align="right">자작나무</th>
 <th align="right">AHC</th>
 <th align="right">닥터지</th>
-<th align="right">논브랜드(카테고리 대비)</th>
-<th>월 완결</th>
+<th align="right">브랜드 합(건)</th>
+<th align="right">논브랜드(건)</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>2024-08</td>
-<td align="right">23.1%</td>
-<td align="right">14.0%</td>
-<td align="right">22.0%</td>
-<td align="right">19.5%</td>
-<td align="right">21.4%</td>
-<td align="right">31.1%</td>
-<td>완결</td>
-</tr>
-<tr>
-<td>2024-09</td>
-<td align="right">24.0%</td>
-<td align="right">15.9%</td>
-<td align="right">24.2%</td>
-<td align="right">14.0%</td>
-<td align="right">21.9%</td>
-<td align="right">27.6%</td>
-<td>완결</td>
-</tr>
-<tr>
 <td>2024-10</td>
-<td align="right">27.0%</td>
-<td align="right">18.2%</td>
-<td align="right">24.3%</td>
-<td align="right">10.7%</td>
-<td align="right">19.8%</td>
-<td align="right">29.3%</td>
-<td>완결</td>
+<td align="right">25.3%</td>
+<td align="right">23.0%</td>
+<td align="right">23.0%</td>
+<td align="right">10.2%</td>
+<td align="right">18.6%</td>
+<td align="right">176,740</td>
+<td align="right">95,837</td>
 </tr>
 <tr>
 <td>2024-11</td>
-<td align="right">29.4%</td>
-<td align="right">18.7%</td>
-<td align="right">22.4%</td>
-<td align="right">9.6%</td>
-<td align="right">19.9%</td>
-<td align="right">29.1%</td>
-<td>완결</td>
+<td align="right">27.6%</td>
+<td align="right">23.4%</td>
+<td align="right">21.3%</td>
+<td align="right">9.2%</td>
+<td align="right">18.5%</td>
+<td align="right">163,074</td>
+<td align="right">86,738</td>
 </tr>
 <tr>
 <td>2024-12</td>
-<td align="right">30.6%</td>
-<td align="right">19.1%</td>
-<td align="right">23.3%</td>
-<td align="right">8.2%</td>
-<td align="right">18.8%</td>
-<td align="right">27.2%</td>
-<td>완결</td>
+<td align="right">28.6%</td>
+<td align="right">23.8%</td>
+<td align="right">22.1%</td>
+<td align="right">7.8%</td>
+<td align="right">17.6%</td>
+<td align="right">158,792</td>
+<td align="right">75,684</td>
 </tr>
 <tr>
 <td>2025-01</td>
-<td align="right">30.9%</td>
-<td align="right">20.5%</td>
-<td align="right">22.1%</td>
+<td align="right">28.7%</td>
+<td align="right">25.1%</td>
+<td align="right">21.0%</td>
 <td align="right">7.5%</td>
-<td align="right">19.0%</td>
-<td align="right">29.5%</td>
-<td>완결</td>
+<td align="right">17.7%</td>
+<td align="right">157,133</td>
+<td align="right">83,834</td>
 </tr>
 <tr>
 <td>2025-02</td>
-<td align="right">30.9%</td>
-<td align="right">20.9%</td>
-<td align="right">21.2%</td>
-<td align="right">8.0%</td>
-<td align="right">19.1%</td>
-<td align="right">31.1%</td>
-<td>완결</td>
+<td align="right">28.8%</td>
+<td align="right">25.7%</td>
+<td align="right">20.1%</td>
+<td align="right">7.9%</td>
+<td align="right">17.6%</td>
+<td align="right">182,973</td>
+<td align="right">104,545</td>
 </tr>
 <tr>
 <td>2025-03</td>
-<td align="right">27.6%</td>
-<td align="right">17.2%</td>
-<td align="right">19.9%</td>
-<td align="right">14.8%</td>
-<td align="right">20.5%</td>
-<td align="right">31.9%</td>
-<td>완결</td>
+<td align="right">26.0%</td>
+<td align="right">21.1%</td>
+<td align="right">19.1%</td>
+<td align="right">14.4%</td>
+<td align="right">19.4%</td>
+<td align="right">270,450</td>
+<td align="right">158,502</td>
 </tr>
 <tr>
 <td>2025-04</td>
-<td align="right">23.3%</td>
-<td align="right">14.1%</td>
-<td align="right">18.4%</td>
-<td align="right">20.2%</td>
-<td align="right">24.0%</td>
-<td align="right">29.2%</td>
-<td>완결</td>
+<td align="right">22.2%</td>
+<td align="right">17.4%</td>
+<td align="right">17.9%</td>
+<td align="right">19.6%</td>
+<td align="right">22.9%</td>
+<td align="right">361,500</td>
+<td align="right">190,580</td>
 </tr>
 <tr>
 <td>2025-05</td>
-<td align="right">24.3%</td>
-<td align="right">13.7%</td>
-<td align="right">18.0%</td>
-<td align="right">22.2%</td>
-<td align="right">21.8%</td>
-<td align="right">30.4%</td>
-<td>완결</td>
+<td align="right">23.2%</td>
+<td align="right">17.0%</td>
+<td align="right">17.5%</td>
+<td align="right">21.5%</td>
+<td align="right">20.8%</td>
+<td align="right">370,554</td>
+<td align="right">204,377</td>
 </tr>
 <tr>
 <td>2025-06</td>
-<td align="right">21.8%</td>
-<td align="right">12.6%</td>
-<td align="right">22.8%</td>
-<td align="right">23.5%</td>
-<td align="right">19.2%</td>
-<td align="right">29.3%</td>
-<td>완결</td>
+<td align="right">20.9%</td>
+<td align="right">15.5%</td>
+<td align="right">22.3%</td>
+<td align="right">22.9%</td>
+<td align="right">18.5%</td>
+<td align="right">378,638</td>
+<td align="right">212,606</td>
 </tr>
 <tr>
 <td>2025-07</td>
-<td align="right">20.9%</td>
-<td align="right">11.8%</td>
-<td align="right">19.5%</td>
-<td align="right">28.2%</td>
-<td align="right">19.5%</td>
-<td align="right">29.9%</td>
-<td>완결</td>
+<td align="right">20.1%</td>
+<td align="right">14.7%</td>
+<td align="right">19.1%</td>
+<td align="right">27.4%</td>
+<td align="right">18.7%</td>
+<td align="right">343,406</td>
+<td align="right">201,056</td>
 </tr>
 <tr>
 <td>2025-08</td>
-<td align="right">26.8%</td>
-<td align="right">13.0%</td>
+<td align="right">25.6%</td>
+<td align="right">16.4%</td>
+<td align="right">19.3%</td>
 <td align="right">19.8%</td>
-<td align="right">20.4%</td>
-<td align="right">20.0%</td>
-<td align="right">27.2%</td>
-<td>완결</td>
+<td align="right">18.9%</td>
+<td align="right">259,732</td>
+<td align="right">134,734</td>
 </tr>
 <tr>
 <td>2025-09</td>
-<td align="right">28.9%</td>
-<td align="right">15.3%</td>
-<td align="right">20.2%</td>
-<td align="right">15.9%</td>
+<td align="right">27.3%</td>
 <td align="right">19.5%</td>
-<td align="right">21.8%</td>
-<td>완결</td>
+<td align="right">19.5%</td>
+<td align="right">15.3%</td>
+<td align="right">18.4%</td>
+<td align="right">169,751</td>
+<td align="right">66,694</td>
 </tr>
 <tr>
 <td>2025-10</td>
-<td align="right">31.8%</td>
-<td align="right">19.2%</td>
-<td align="right">19.0%</td>
-<td align="right">12.6%</td>
-<td align="right">17.5%</td>
-<td align="right">25.6%</td>
-<td>완결</td>
+<td align="right">29.8%</td>
+<td align="right">23.7%</td>
+<td align="right">18.1%</td>
+<td align="right">12.1%</td>
+<td align="right">16.4%</td>
+<td align="right">148,791</td>
+<td align="right">62,662</td>
 </tr>
 <tr>
 <td>2025-11</td>
-<td align="right">32.9%</td>
-<td align="right">16.5%</td>
-<td align="right">22.5%</td>
-<td align="right">11.3%</td>
-<td align="right">16.8%</td>
-<td align="right">27.0%</td>
-<td>완결</td>
+<td align="right">30.9%</td>
+<td align="right">20.9%</td>
+<td align="right">21.7%</td>
+<td align="right">10.9%</td>
+<td align="right">15.7%</td>
+<td align="right">154,778</td>
+<td align="right">70,394</td>
 </tr>
 <tr>
 <td>2025-12</td>
-<td align="right">31.7%</td>
-<td align="right">17.4%</td>
-<td align="right">22.6%</td>
-<td align="right">12.0%</td>
-<td align="right">16.4%</td>
-<td align="right">28.1%</td>
-<td>완결</td>
+<td align="right">29.7%</td>
+<td align="right">21.7%</td>
+<td align="right">21.6%</td>
+<td align="right">11.6%</td>
+<td align="right">15.4%</td>
+<td align="right">148,746</td>
+<td align="right">71,295</td>
 </tr>
 <tr>
 <td>2026-01</td>
-<td align="right">29.6%</td>
-<td align="right">24.7%</td>
-<td align="right">19.2%</td>
-<td align="right">10.6%</td>
-<td align="right">15.8%</td>
-<td align="right">29.9%</td>
-<td>완결</td>
+<td align="right">27.3%</td>
+<td align="right">30.0%</td>
+<td align="right">18.1%</td>
+<td align="right">10.1%</td>
+<td align="right">14.5%</td>
+<td align="right">160,937</td>
+<td align="right">81,926</td>
 </tr>
 <tr>
 <td>2026-02</td>
-<td align="right">30.5%</td>
-<td align="right">23.5%</td>
-<td align="right">19.8%</td>
-<td align="right">10.8%</td>
-<td align="right">15.4%</td>
-<td align="right">29.9%</td>
-<td>완결</td>
+<td align="right">28.3%</td>
+<td align="right">28.3%</td>
+<td align="right">18.8%</td>
+<td align="right">10.3%</td>
+<td align="right">14.3%</td>
+<td align="right">177,692</td>
+<td align="right">89,585</td>
 </tr>
 <tr>
 <td>2026-03</td>
-<td align="right">27.8%</td>
-<td align="right">20.5%</td>
-<td align="right">19.8%</td>
-<td align="right">14.7%</td>
-<td align="right">17.2%</td>
-<td align="right">29.8%</td>
-<td>완결</td>
+<td align="right">26.1%</td>
+<td align="right">24.6%</td>
+<td align="right">19.0%</td>
+<td align="right">14.1%</td>
+<td align="right">16.2%</td>
+<td align="right">258,535</td>
+<td align="right">133,402</td>
 </tr>
 <tr>
 <td>2026-04</td>
+<td align="right">20.4%</td>
+<td align="right">20.4%</td>
+<td align="right">17.6%</td>
 <td align="right">21.5%</td>
-<td align="right">16.9%</td>
-<td align="right">18.2%</td>
-<td align="right">22.3%</td>
-<td align="right">21.1%</td>
-<td align="right">30.9%</td>
-<td>완결</td>
+<td align="right">20.0%</td>
+<td align="right">325,314</td>
+<td align="right">178,038</td>
 </tr>
 <tr>
 <td>2026-05</td>
-<td align="right">21.4%</td>
-<td align="right">15.5%</td>
-<td align="right">20.5%</td>
-<td align="right">24.2%</td>
-<td align="right">18.4%</td>
-<td align="right">34.1%</td>
-<td>완결</td>
+<td align="right">20.3%</td>
+<td align="right">18.9%</td>
+<td align="right">19.8%</td>
+<td align="right">23.4%</td>
+<td align="right">17.5%</td>
+<td align="right">333,065</td>
+<td align="right">212,453</td>
 </tr>
 <tr>
 <td>2026-06</td>
-<td align="right">22.4%</td>
-<td align="right">14.3%</td>
-<td align="right">21.4%</td>
-<td align="right">22.9%</td>
-<td align="right">19.0%</td>
-<td align="right">34.7%</td>
-<td>완결</td>
+<td align="right">21.3%</td>
+<td align="right">17.8%</td>
+<td align="right">20.7%</td>
+<td align="right">22.2%</td>
+<td align="right">18.1%</td>
+<td align="right">284,608</td>
+<td align="right">189,000</td>
 </tr>
 <tr>
 <td>2026-07</td>
+<td align="right">21.1%</td>
+<td align="right">18.0%</td>
+<td align="right">20.3%</td>
+<td align="right">21.9%</td>
+<td align="right">18.8%</td>
+<td align="right">238,659</td>
+<td align="right">159,560</td>
+</tr>
+<tr>
+<td>2026-08</td>
 <td align="right">22.2%</td>
-<td align="right">14.3%</td>
-<td align="right">20.9%</td>
-<td align="right">22.5%</td>
-<td align="right">20.1%</td>
-<td align="right">34.6%</td>
-<td>완결</td>
+<td align="right">19.5%</td>
+<td align="right">20.2%</td>
+<td align="right">18.5%</td>
+<td align="right">19.5%</td>
+<td align="right">202,668</td>
+<td align="right">131,145</td>
+</tr>
+<tr>
+<td>2026-09</td>
+<td align="right">23.0%</td>
+<td align="right">22.1%</td>
+<td align="right">22.3%</td>
+<td align="right">14.2%</td>
+<td align="right">18.4%</td>
+<td align="right">154,034</td>
+<td align="right">96,846</td>
 </tr>
 </tbody></table>
-<p>최근 12개월(2025-08 ~ 2026-07) 월 패널 합 기준 브랜드 합 대비 점유: 달바 26.1% · 자작나무 20.2% · 닥터지 18.5% · AHC 18.1% · 헤라 17.1% [실제 데이터 — 대표 행 합의 직접 계산]</p>
+<ul>
+<li>브랜드 합 검색량은 2025-06에 가장 많고, 그 뒤 2026-09까지 줄고 있습니다 [실제 데이터]. 계절 곡선이 있으므로 변화 판정은 전년 같은 달과 견줍니다.</li>
+</ul>
 <h2>12개월 검색량 하한·상한과 순위 [추정]</h2>
-<p>하한 = 같은 검색으로 본 묶음의 최댓값만 셈 · 상한 = 구글 공유 1회 + 네이버 합(다른 검색으로 볼 때). 점유율은 하한·상한 각자의 분모로 계산했다(범위가 아니다).</p>
-<table>
-<thead>
-<tr>
-<th>버킷</th>
-<th align="right">12개월 하한(건)</th>
-<th align="right">12개월 상한(건)</th>
-<th align="right">브랜드 합 대비 (하한 / 상한 기준)</th>
-<th align="right">카테고리 대비 (하한 / 상한 기준)</th>
-<th align="right">순위 하한 / 상한</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>달바</td>
-<td align="right">634,262</td>
-<td align="right">634,262</td>
-<td align="right">25.8% / 24.3%</td>
-<td align="right">17.8% / 15.7%</td>
-<td align="right">1 / 1</td>
-</tr>
-<tr>
-<td>헤라</td>
-<td align="right">426,949</td>
-<td align="right">557,529</td>
-<td align="right">17.4% / 21.4%</td>
-<td align="right">12.0% / 13.8%</td>
-<td align="right">5 / 2 뒤집힘</td>
-</tr>
-<tr>
-<td>자작나무</td>
-<td align="right">499,292</td>
-<td align="right">509,412</td>
-<td align="right">20.3% / 19.6%</td>
-<td align="right">14.0% / 12.6%</td>
-<td align="right">2 / 3 뒤집힘</td>
-</tr>
-<tr>
-<td>AHC</td>
-<td align="right">440,640</td>
-<td align="right">449,880</td>
-<td align="right">17.9% / 17.3%</td>
-<td align="right">12.4% / 11.1%</td>
-<td align="right">4 / 5 뒤집힘</td>
-</tr>
-<tr>
-<td>닥터지</td>
-<td align="right">454,120</td>
-<td align="right">454,120</td>
-<td align="right">18.5% / 17.4%</td>
-<td align="right">12.8% / 11.2%</td>
-<td align="right">3 / 4 뒤집힘</td>
-</tr>
-<tr>
-<td>_비교(복수 브랜드)</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">—</td>
-<td align="right">0.0% / 0.0%</td>
-<td align="right">—</td>
-</tr>
-<tr>
-<td>_논브랜드</td>
-<td align="right">1,104,567</td>
-<td align="right">1,446,294</td>
-<td align="right">—</td>
-<td align="right">31.0% / 35.7%</td>
-<td align="right">—</td>
-</tr>
-</tbody></table>
-<p>하한·상한 차이가 큰 묶음(월 패널에는 대표 행만 들어간다): «썬크림»(_논브랜드) 하한 583,810 ~ 상한 922,120건 · 2행 · «헤라 썬크림»(헤라) 하한 256,890 ~ 상한 387,470건 · 3행 · «자작나무 선크림»(자작나무) 하한 149,780 ~ 상한 159,900건 · 2행 [추정]. 묶음의 다른 행은 월 패널에서 빠지므로, 서로 다른 검색이라면 해당 버킷의 월 검색량이 과소집계된다.</p>
-<h2>메시지(수식어) 구성 — 2026-07 각 브랜드 검색 중 테마 비중 [실제 데이터 · 테마 분류는 추정]</h2>
 <table>
 <thead>
 <tr>
 <th>브랜드</th>
-<th align="right">톤업·커버</th>
-<th align="right">자차·저자극</th>
-<th align="right">제형</th>
-<th align="right">방수·야외</th>
-<th align="right">구매·비교</th>
+<th align="right">12개월 검색량(건)</th>
+<th align="right">브랜드 합 대비</th>
+<th align="right">카테고리 대비</th>
+<th align="right">순위(하한/상한)</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>달바</td>
-<td align="right">48.0%</td>
-<td align="right">1.2%</td>
-<td align="right">5.2%</td>
-<td align="right">0.0%</td>
-<td align="right">0.4%</td>
+<td align="right">613,213</td>
+<td align="right">23.8%</td>
+<td align="right">15.0%</td>
+<td align="right">1 / 1</td>
 </tr>
 <tr>
 <td>헤라</td>
-<td align="right">33.2%</td>
-<td align="right">0.1%</td>
-<td align="right">1.7%</td>
-<td align="right">3.0%</td>
-<td align="right">1.0%</td>
+<td align="right">554,815</td>
+<td align="right">21.5%</td>
+<td align="right">13.6%</td>
+<td align="right">2 / 2</td>
 </tr>
 <tr>
 <td>자작나무</td>
-<td align="right">4.8%</td>
-<td align="right">4.1%</td>
-<td align="right">3.1%</td>
-<td align="right">0.0%</td>
-<td align="right">1.2%</td>
+<td align="right">514,392</td>
+<td align="right">19.9%</td>
+<td align="right">12.6%</td>
+<td align="right">3 / 3</td>
 </tr>
 <tr>
 <td>AHC</td>
-<td align="right">2.0%</td>
-<td align="right">0.1%</td>
-<td align="right">62.9%</td>
-<td align="right">0.0%</td>
-<td align="right">0.2%</td>
+<td align="right">448,953</td>
+<td align="right">17.4%</td>
+<td align="right">11.0%</td>
+<td align="right">4 / 4</td>
 </tr>
 <tr>
 <td>닥터지</td>
-<td align="right">4.3%</td>
-<td align="right">3.6%</td>
-<td align="right">7.3%</td>
+<td align="right">448,482</td>
+<td align="right">17.4%</td>
+<td align="right">11.0%</td>
+<td align="right">5 / 5</td>
+</tr>
+<tr>
+<td>_논브랜드</td>
+<td align="right">1,499,326</td>
+<td align="right">—</td>
+<td align="right">36.8%</td>
+<td align="right">—</td>
+</tr>
+</tbody></table>
+<ul>
+<li>이번 조회에서는 네이버 분리 변형 6행을 2단에 따로 넣어 모든 버킷의 하한과 상한이 같습니다 [추정].</li>
+</ul>
+<h2>메시지(수식어) 구성 · 2026-09 각 브랜드 검색 중 테마 비중 [실제 데이터 · 테마 분류는 추정]</h2>
+<table>
+<thead>
+<tr>
+<th>테마</th>
+<th align="right">달바</th>
+<th align="right">헤라</th>
+<th align="right">자작나무</th>
+<th align="right">AHC</th>
+<th align="right">닥터지</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>톤업·커버</td>
+<td align="right">46.1%</td>
+<td align="right">26.3%</td>
+<td align="right">5.2%</td>
+<td align="right">3.5%</td>
+<td align="right">5.6%</td>
+</tr>
+<tr>
+<td>자차·저자극</td>
+<td align="right">1.3%</td>
+<td align="right">0.1%</td>
+<td align="right">3.7%</td>
+<td align="right">0.1%</td>
+<td align="right">3.7%</td>
+</tr>
+<tr>
+<td>제형</td>
+<td align="right">3.2%</td>
+<td align="right">0.8%</td>
+<td align="right">1.8%</td>
+<td align="right">51.6%</td>
+<td align="right">4.0%</td>
+</tr>
+<tr>
+<td>방수·야외</td>
 <td align="right">0.0%</td>
-<td align="right">2.9%</td>
+<td align="right">1.0%</td>
+<td align="right">0.0%</td>
+<td align="right">0.0%</td>
+<td align="right">0.0%</td>
+</tr>
+<tr>
+<td>구매·비교</td>
+<td align="right">0.4%</td>
+<td align="right">1.1%</td>
+<td align="right">1.0%</td>
+<td align="right">0.2%</td>
+<td align="right">3.5%</td>
 </tr>
 </tbody></table>
 <table>
@@ -520,29 +502,29 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>톤업·커버 (테마 안 점유)</td>
-<td align="right">59.7%</td>
-<td align="right">26.5%</td>
-<td align="right">5.6%</td>
-<td align="right">2.5%</td>
-<td align="right">4.8%</td>
+<td align="right">55.0%</td>
+<td align="right">30.1%</td>
+<td align="right">6.0%</td>
+<td align="right">2.6%</td>
+<td align="right">5.3%</td>
 <td align="right">0.9%</td>
 </tr>
 <tr>
 <td>자차·저자극 (테마 안 점유)</td>
-<td align="right">11.0%</td>
+<td align="right">12.1%</td>
+<td align="right">0.9%</td>
+<td align="right">34.2%</td>
 <td align="right">0.7%</td>
-<td align="right">33.9%</td>
-<td align="right">1.1%</td>
-<td align="right">29.0%</td>
-<td align="right">24.4%</td>
+<td align="right">28.0%</td>
+<td align="right">24.2%</td>
 </tr>
 <tr>
 <td>제형 (테마 안 점유)</td>
-<td align="right">6.6%</td>
-<td align="right">1.4%</td>
-<td align="right">3.7%</td>
-<td align="right">80.1%</td>
-<td align="right">8.3%</td>
+<td align="right">7.8%</td>
+<td align="right">1.8%</td>
+<td align="right">4.2%</td>
+<td align="right">78.3%</td>
+<td align="right">7.9%</td>
 <td align="right">0.0%</td>
 </tr>
 <tr>
@@ -557,108 +539,194 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tr>
 <td>구매·비교 (테마 안 점유)</td>
 <td align="right">0.4%</td>
-<td align="right">0.7%</td>
-<td align="right">1.2%</td>
-<td align="right">0.2%</td>
-<td align="right">2.6%</td>
-<td align="right">95.0%</td>
+<td align="right">1.0%</td>
+<td align="right">0.9%</td>
+<td align="right">0.1%</td>
+<td align="right">2.8%</td>
+<td align="right">94.8%</td>
 </tr>
 </tbody></table>
-<p>테마에 걸리지 않은 검색(«브랜드 선크림»처럼 브랜드·제품명만 있는 검색)이 있어 브랜드별 비중의 합은 100%가 아니다. 관점 브랜드를 지정하지 않아 메시지 공백 경고는 내지 않았다.</p>
-<h2>경고와 판정 (분석 월 2026-07 · 임계 ±2.0%p · ±20% [가정])</h2>
-<p>점유율·수요 경고는 하한 기준 월 패널에서 판정했다. 상한 기준 월 시계열은 없어 상한에서 뒤집히는지는 판정할 수 없다 [데이터 공백].</p>
 <ul>
-<li>달바: 전년 동기 3개월 검색량 -23.7% [실제 데이터]</li>
-<li>헤라: 점유율 전년 동월 대비 +2.47%p [실제 데이터 · 임계는 가정]</li>
-<li>AHC: 점유율 전년 동월 대비 -5.71%p [실제 데이터 · 임계는 가정] — <strong>잠정</strong>: 마지막 달 포함(2026-08) 모드에서는 이 경고가 나지 않는다</li>
-<li>AHC: 전년 동기 3개월 검색량 -26.2% [실제 데이터]</li>
-<li>닥터지: 전년 동기 3개월 검색량 -26.4% [실제 데이터]</li>
-<li>메시지 이동: 달바의 «자차·저자극» 내 점유 14.5% → 11.0% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
-<li>메시지 이동: 자작나무의 «자차·저자극» 내 점유 30.9% → 33.9% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
-<li>메시지 이동: 닥터지의 «자차·저자극» 내 점유 21.8% → 29.0% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
-<li>순위 뒤집힘: 헤라 12개월 검색량 순위 하한 5위 → 상한 2위 — 변형이 같은 검색인지에 따라 순위가 달라진다 [추정]</li>
-<li>순위 뒤집힘: 자작나무 12개월 검색량 순위 하한 2위 → 상한 3위 — 변형이 같은 검색인지에 따라 순위가 달라진다 [추정]</li>
-<li>순위 뒤집힘: AHC 12개월 검색량 순위 하한 4위 → 상한 5위 — 변형이 같은 검색인지에 따라 순위가 달라진다 [추정]</li>
-<li>순위 뒤집힘: 닥터지 12개월 검색량 순위 하한 3위 → 상한 4위 — 변형이 같은 검색인지에 따라 순위가 달라진다 [추정]</li>
+<li>위 표는 브랜드 검색 안의 수식어 비중이고, 아래 표는 같은 수식어 검색 안에서 각 버킷이 차지하는 몫입니다.</li>
+<li>수식어 분류는 검색어에 나타난 말만 봅니다. 브랜드가 광고에서 실제로 하는 말과는 다릅니다.</li>
 </ul>
-<p>마지막 달(2026-08) 포함 모드에서만 나는 경고 — <strong>잠정</strong>(미완결 가능 월 기준):</p>
-<ul>
-<li>달바: 점유율 전년 동월 대비 -3.43%p [실제 데이터 · 임계는 가정]</li>
-<li>자작나무: 전년 동기 3개월 검색량 -25.8% [실제 데이터]</li>
-<li>AHC: 점유율 전월 대비 -3.44%p [실제 데이터 · 임계는 가정]</li>
-<li>메시지 이동: 헤라의 «톤업·커버» 내 점유 25.1% → 27.3% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
-</ul>
-<h2>교차확인 — 수요 감소가 키워드 하나에서 오는가 (trend_yoy.py · 창 2025-05<del>07 vs 2026-05</del>07)</h2>
-<p>월 패널 대표 행을 키워드별로 다시 계산해 브랜드 감소분 중 가장 큰 키워드의 몫을 본다 [실제 데이터 — 키워드별 3개월 합의 직접 계산].</p>
+<h2>경고 (2026-09 · 임계 ±2.0%p · ±20% [가정])</h2>
 <table>
 <thead>
 <tr>
-<th>브랜드</th>
-<th align="right">대표 행 3개월 합 (전년 → 올해)</th>
-<th>가장 크게 준 키워드</th>
-<th align="right">그 키워드 증감(건)</th>
-<th align="right">브랜드 감소분 중 몫</th>
+<th>브랜드·테마</th>
+<th>경고 내용</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>달바</td>
-<td align="right">234,235 → 178,704 (-23.7%)</td>
-<td>달바 선크림</td>
-<td align="right">-46,140</td>
-<td align="right">83.1%</td>
+<td>점유율 전년 동월 대비 -4.26%p</td>
+</tr>
+<tr>
+<td>달바</td>
+<td>전년 동기 3개월 검색량 -28.0%</td>
 </tr>
 <tr>
 <td>헤라</td>
-<td align="right">133,105 → 120,191 (-9.7%)</td>
-<td>헤라 썬크림</td>
-<td align="right">-17,350</td>
-<td align="right">134.4%</td>
+<td>점유율 전년 동월 대비 +2.59%p</td>
+</tr>
+<tr>
+<td>헤라</td>
+<td>점유율 전월 대비 +2.58%p</td>
 </tr>
 <tr>
 <td>자작나무</td>
-<td align="right">210,978 → 170,368 (-19.2%)</td>
-<td>자작나무 수분 선크림</td>
-<td align="right">-19,180</td>
-<td align="right">47.2%</td>
+<td>점유율 전년 동월 대비 +2.82%p</td>
+</tr>
+<tr>
+<td>자작나무</td>
+<td>점유율 전월 대비 +2.06%p</td>
 </tr>
 <tr>
 <td>AHC</td>
-<td align="right">256,948 → 189,649 (-26.2%)</td>
-<td>ahc 선스틱</td>
-<td align="right">-58,420</td>
-<td align="right">86.8%</td>
+<td>점유율 전월 대비 -4.34%p</td>
+</tr>
+<tr>
+<td>AHC</td>
+<td>전년 동기 3개월 검색량 -35.0%</td>
 </tr>
 <tr>
 <td>닥터지</td>
-<td align="right">211,195 → 155,380 (-26.4%)</td>
-<td>닥터지 선크림</td>
-<td align="right">-42,420</td>
-<td align="right">76.0%</td>
+<td>전년 동기 3개월 검색량 -22.0%</td>
+</tr>
+<tr>
+<td>달바 · 톤업·커버</td>
+<td>테마 안 점유 전년 동월 60.0% → 55.0%</td>
+</tr>
+<tr>
+<td>헤라 · 톤업·커버</td>
+<td>테마 안 점유 전년 동월 26.4% → 30.1%</td>
+</tr>
+<tr>
+<td>달바 · 자차·저자극</td>
+<td>테마 안 점유 전년 동월 18.4% → 12.1%</td>
+</tr>
+<tr>
+<td>닥터지 · 자차·저자극</td>
+<td>테마 안 점유 전년 동월 23.9% → 28.0%</td>
 </tr>
 </tbody></table>
-<p>몫이 100%를 넘으면 다른 키워드는 합쳐서 늘었다는 뜻이다. 한 키워드 몫이 크면 브랜드 전체 수요 변화라기보다 그 제품·표기 검색의 변화로 읽는다 [추정].</p>
+<ul>
+<li>경고는 모두 13건이며 판정 보류는 없습니다.</li>
+<li>점유율 경고는 전년 같은 달 대비를 먼저 보고 전월 대비는 참고로 봅니다(브랜드마다 계절 곡선이 다릅니다).</li>
+</ul>
+<h2>교차확인 · 수요 감소가 키워드 하나에서 오는가 (창 2026-07<del>2026-09 vs 2025-07</del>2025-09)</h2>
+<table>
+<thead>
+<tr>
+<th>브랜드</th>
+<th>검색어</th>
+<th align="right">전년 3개월(건)</th>
+<th align="right">최근 3개월(건)</th>
+<th align="right">전년 대비</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>달바</td>
+<td>달바 선크림</td>
+<td align="right">97,280</td>
+<td align="right">55,920</td>
+<td align="right">-42.5%</td>
+</tr>
+<tr>
+<td>달바</td>
+<td>달바 톤업 선크림</td>
+<td align="right">52,980</td>
+<td align="right">52,930</td>
+<td align="right">-0.1%</td>
+</tr>
+<tr>
+<td>헤라</td>
+<td>헤라 썬크림</td>
+<td align="right">63,240</td>
+<td align="right">53,920</td>
+<td align="right">-14.7%</td>
+</tr>
+<tr>
+<td>헤라</td>
+<td>헤라 선크림</td>
+<td align="right">34,160</td>
+<td align="right">31,570</td>
+<td align="right">-7.6%</td>
+</tr>
+<tr>
+<td>자작나무</td>
+<td>자작나무 수분 선크림</td>
+<td align="right">68,710</td>
+<td align="right">57,620</td>
+<td align="right">-16.1%</td>
+</tr>
+<tr>
+<td>자작나무</td>
+<td>자작나무 선크림</td>
+<td align="right">51,000</td>
+<td align="right">38,030</td>
+<td align="right">-25.4%</td>
+</tr>
+<tr>
+<td>AHC</td>
+<td>ahc 선스틱</td>
+<td align="right">115,310</td>
+<td align="right">60,940</td>
+<td align="right">-47.1%</td>
+</tr>
+<tr>
+<td>AHC</td>
+<td>ahc 선크림</td>
+<td align="right">45,900</td>
+<td align="right">38,950</td>
+<td align="right">-15.1%</td>
+</tr>
+<tr>
+<td>닥터지</td>
+<td>닥터지 선크림</td>
+<td align="right">109,320</td>
+<td align="right">84,960</td>
+<td align="right">-22.3%</td>
+</tr>
+<tr>
+<td>닥터지</td>
+<td>닥터지 선스틱</td>
+<td align="right">13,670</td>
+<td align="right">6,960</td>
+<td align="right">-49.1%</td>
+</tr>
+</tbody></table>
+<ul>
+<li>AHC 감소에는 «ahc 선스틱»(전년 대비 -47%)의 감소가 크게 들어 있습니다 [실제 데이터]. 같은 기간 «ahc 썬크림»은 +24%로 늘고 있어 감소가 모든 검색어에 고르게 나타나지는 않습니다.</li>
+<li>달바 감소는 대표 검색어 «달바 선크림»(-43%)에서 크게 나타납니다 [실제 데이터].</li>
+<li>감소의 원인(출시 시기 · 광고 · 이슈)은 이 데이터로 말할 수 없습니다. 검색 결과 화면과 연관 검색어로 따로 확인해야 합니다.</li>
+</ul>
+<h2>권고 (순서)</h2>
+<ul>
+<li>먼저 AHC와 달바의 감소를 이끄는 검색어(«ahc 선스틱» · «달바 선크림»)의 검색 결과 화면을 확인해 제품 변화나 이슈가 있었는지 봅니다.</li>
+<li>그다음 기준월이 한 달 넘어간 뒤 다시 조회해 마지막 달 값이 고정됐는지와 헤라 · 자작나무의 점유 증가가 이어지는지 확인합니다.</li>
+<li>관점 브랜드를 정하면 메시지 공백 경고가 켜지므로, 비교의 기준이 될 브랜드를 정한 뒤 다시 실행합니다.</li>
+</ul>
 <h2>데이터 공백과 보류</h2>
 <ul>
-<li>1단 요청 중 응답에 없던 키워드 5개: 자작나무 선크림 추천, 자작나무 톤업, ahc 선크림 추천, 썬크림 무기자차, 썬크림 올리브영 [데이터 공백 — 0건으로 보지 않음]</li>
-<li>비교 검색(브랜드 2개 이상) 버킷: 분석 월 0건 — 비교 검색어를 요청 목록에 넣지 않았다 [데이터 공백]</li>
-<li>마지막 달(2026-08) 완결성 점검: 의심 3행 (refmonth.txt) → 분석 월에서 뺐다</li>
-<li>결측으로 점유율 계산 불가한 달: 0/24개월</li>
-<li>«자작나무»는 라운드랩의 제품 라인명이다. 자작나무가 붙지 않은 라운드랩 검색은 이 비교에 없다 [추정]</li>
-<li>순위 뒤집힘 4개 브랜드(헤라 · 자작나무 · AHC · 닥터지): 순위 판정 보류. 하한·상한 순위가 같은 브랜드: 달바 [추정]</li>
-<li>원인(광고·출시·가격·이슈)은 판정하지 않는다. 동향으로만 서술한다</li>
+<li>마지막 달 완결성 점검에서 70행 중 10행(14.3%)이 미완결 의심입니다. 그래서 2026-10은 집계에서 뺐습니다 [데이터 공백].</li>
+<li>1단 요청 75개 중 4개는 응답에 없었습니다(자작나무 선크림 추천 · 자작나무 톤업 · 썬크림 무기자차 · 썬크림 올리브영) [데이터 공백].</li>
+<li>비교 검색(두 브랜드가 함께 든 검색)은 요청하지 않아 0건이며, 어느 브랜드에도 배분하지 않습니다 [가정].</li>
+<li>상한 기준 월 시계열은 없습니다. 월 패널은 대표 행과 네이버 분리 변형의 하한 기준입니다 [데이터 공백].</li>
+<li>자작나무는 라운드랩의 제품 라인명이지만 9월 설정과 같게 브랜드로 두었습니다. 자작나무가 붙지 않은 라운드랩 검색은 이 비교에 들어 있지 않습니다 [가정].</li>
 </ul>
 <h2>해석 한계</h2>
 <ul>
-<li>월 그레인 · 기준월이 조회일보다 늦다. 월중 캠페인은 다음 기준월 이후에 보인다</li>
-<li>검색은 관심 신호이지 구매가 아니다. 성·연령 비교는 하지 않았다</li>
-<li>메시지 분석은 검색어에 나타난 수식어만 본다. 광고·콘텐츠가 실제로 무엇을 말하는지가 아니다</li>
+<li>월 단위 데이터이고 기준월이 조회일보다 늦습니다. 주간 · 실시간 점검이 아닙니다.</li>
+<li>검색은 관심 신호이며 구매와 같지 않습니다. 점유율 변화의 원인은 이 산출물이 답하지 않습니다.</li>
+<li>성 · 연령 비교는 하지 않았습니다.</li>
 </ul>
 <h2>크레딧 원장 (응답 cost_detail.total_cost)</h2>
 <table>
 <thead>
 <tr>
 <th>호출</th>
-<th>엔드포인트</th>
 <th align="right">추정</th>
 <th align="right">실소비</th>
 <th align="right">반환 행</th>
@@ -666,41 +734,36 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>STEP 2 1단 ads_metrics (K1=75)</td>
-<td>keyword_info</td>
 <td align="right">75</td>
 <td align="right">75</td>
-<td align="right">72</td>
+<td align="right">73</td>
 </tr>
 <tr>
-<td>STEP 3 2단 all (K2=64)</td>
-<td>keyword_info</td>
-<td align="right">640</td>
-<td align="right">640</td>
-<td align="right">69</td>
+<td>STEP 3 2단 all (K2=71)</td>
+<td align="right">710</td>
+<td align="right">710</td>
+<td align="right">71</td>
 </tr>
 <tr>
-<td><strong>합계</strong></td>
-<td></td>
-<td align="right">715</td>
-<td align="right"><strong>715</strong></td>
+<td>합계</td>
+<td align="right">785</td>
+<td align="right">785</td>
 <td align="right"></td>
 </tr>
 </tbody></table>
-<p>월간 갱신(기준월이 넘어간 뒤)은 2단만 다시 부르면 된다: <code>10 × 64 = 640</code> 크레딧 [추정].</p>
-<p>파일: <code>out/benchmark_suncream-kr.csv</code> (월 × 버킷) · <code>out/message_share_suncream-kr.csv</code> · <code>out/bounds_suncream-kr.csv</code> · <code>out/theme_coverage_suncream-kr.csv</code> · <code>out/keyword_map_suncream-kr.csv</code> · <code>out/gap_alert_suncream-kr.md</code> · 마지막 달 포함 비교 <code>out_incl/</code> · 교차확인 <code>trend_ref2026-07.csv</code></p>
 </section>
-<section class="panel md" id="p-r1" hidden><h1>경쟁 벤치마크 갭 경고 — suncream-kr · 분석 월 2026-07</h1>
+<section class="panel md" id="p-r1" hidden><h1>경쟁 벤치마크 갭 경고 — suncream-kr · 분석 월 2026-09</h1>
 <ul>
-<li>데이터 기준월 2026-08 / 조회일 2026-09-30 / 지연 1개월 [실제 데이터] — 기준월은 응답에서 읽는다(고정값이 아니다)</li>
-<li>마지막 달(2026-08): 제외 — 미완결 가능성 때문에 분석 월을 한 달 앞당김 [가정]</li>
+<li>데이터 기준월 2026-10 / 조회일 2026-12-09 / 지연 2개월 [실제 데이터] — 기준월은 응답에서 읽습니다(고정값이 아닙니다)</li>
+<li>마지막 달(2026-10): 제외 — 미완결 가능성 때문에 분석 월을 한 달 앞당김 [가정]</li>
 <li>기저 게이트: 전년 같은 3개월 합 3,000건 미만 브랜드는 yoy_3m 비움 [가정]</li>
 <li>경고 임계: 점유율 ±2.0%p · 전년 동기 ±20% · 테마 커버리지 50% [가정]</li>
 <li>이력 시작 이전 달: 결측(계산 불가) [데이터 공백]</li>
-<li>집계 행: 2단 응답 69행 → 월 패널 대표 64행 (같은 검색의 중복·표기변형·구글 지표 공유 묶음마다 1행 · 제외 규칙 반영) [추정]</li>
-<li>점유율은 검색량 기준 근사이며 판매 점유율이 아니다. 검색량 단위는 건(사람 수 아님)</li>
+<li>집계 행: 2단 응답 71행 → 월 패널 대표 65행 (같은 검색의 중복·표기변형·구글 지표 공유 묶음마다 1행 · 제외 규칙 반영) [추정]</li>
+<li>점유율은 검색량 기준 근사이며 판매 점유율이 아닙니다. 검색량 단위는 건(사람 수 아님)</li>
 </ul>
 <h2>브랜드 점유율 (분석 월)</h2>
-<p>표의 수치는 monthly_volume 직접 계산이다 [실제 데이터]. 비어 있으면 결측·게이트 미달 [데이터 공백]. 브랜드명 단독 비중은 브랜드명·별칭만 검색한 비중이다 [추정 — 별칭 사전 기반].</p>
+<p>표의 수치는 monthly_volume 직접 계산입니다 [실제 데이터]. 비어 있으면 결측·게이트 미달입니다 [데이터 공백]. 브랜드명 단독 비중은 브랜드명·별칭만 검색한 비중입니다 [추정 — 별칭 사전 기반].</p>
 <table>
 <thead>
 <tr>
@@ -716,52 +779,52 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>달바</td>
-<td align="right">50427</td>
-<td align="right">22.2%</td>
-<td align="right">14.5%</td>
-<td align="right">-0.17</td>
-<td align="right">+1.25</td>
-<td align="right">-23.7%</td>
+<td align="right">35413</td>
+<td align="right">23.0%</td>
+<td align="right">14.1%</td>
+<td align="right">+0.81</td>
+<td align="right">-4.26</td>
+<td align="right">-28.0%</td>
 <td align="right">0.0%</td>
 </tr>
 <tr>
 <td>헤라</td>
-<td align="right">32473</td>
-<td align="right">14.3%</td>
-<td align="right">9.3%</td>
-<td align="right">-0.04</td>
-<td align="right">+2.47</td>
-<td align="right">-9.7%</td>
+<td align="right">34050</td>
+<td align="right">22.1%</td>
+<td align="right">13.6%</td>
+<td align="right">+2.58</td>
+<td align="right">+2.59</td>
+<td align="right">-7.8%</td>
 <td align="right">0.0%</td>
 </tr>
 <tr>
 <td>자작나무</td>
-<td align="right">47554</td>
-<td align="right">20.9%</td>
+<td align="right">34350</td>
+<td align="right">22.3%</td>
 <td align="right">13.7%</td>
-<td align="right">-0.48</td>
-<td align="right">+1.41</td>
-<td align="right">-19.2%</td>
+<td align="right">+2.06</td>
+<td align="right">+2.82</td>
+<td align="right">-16.7%</td>
 <td align="right">0.0%</td>
 </tr>
 <tr>
 <td>AHC</td>
-<td align="right">51212</td>
-<td align="right">22.5%</td>
-<td align="right">14.7%</td>
-<td align="right">-0.36</td>
-<td align="right">-5.71</td>
-<td align="right">-26.2%</td>
+<td align="right">21855</td>
+<td align="right">14.2%</td>
+<td align="right">8.7%</td>
+<td align="right">-4.34</td>
+<td align="right">-1.16</td>
+<td align="right">-35.0%</td>
 <td align="right">0.0%</td>
 </tr>
 <tr>
 <td>닥터지</td>
-<td align="right">45593</td>
-<td align="right">20.1%</td>
-<td align="right">13.1%</td>
-<td align="right">+1.05</td>
-<td align="right">+0.59</td>
-<td align="right">-26.4%</td>
+<td align="right">28366</td>
+<td align="right">18.4%</td>
+<td align="right">11.3%</td>
+<td align="right">-1.11</td>
+<td align="right">+0.01</td>
+<td align="right">-22.0%</td>
 <td align="right">0.0%</td>
 </tr>
 <tr>
@@ -776,21 +839,22 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </tr>
 <tr>
 <td>_논브랜드</td>
-<td align="right">120475</td>
+<td align="right">96846</td>
 <td align="right">—</td>
-<td align="right">34.6%</td>
+<td align="right">38.6%</td>
 <td align="right">—</td>
 <td align="right">—</td>
-<td align="right">-4.0%</td>
+<td align="right">-3.7%</td>
 <td align="right">—</td>
 </tr>
 </tbody></table>
 <ul>
-<li>논브랜드 검색 비중(카테고리 대비): 34.6% [실제 데이터] — 브랜드 합 대비 점유율만 보면 카테고리 일반 수요가 빠진다</li>
-<li>위 표와 아래 경고는 묶음 대표 1행 시계열(대표 행(하한 기준))이다 [추정] — 2단은 대표 행만 조회하므로 상한 기준 월 시계열은 없다 [데이터 공백]</li>
+<li>논브랜드 검색 비중(카테고리 대비): 38.6% [실제 데이터] — 브랜드 합 대비 점유율만 보면 카테고리 일반 수요가 빠집니다</li>
+<li>위 표와 아래 경고는 묶음 대표 시계열(대표 행 + 네이버 분리 변형(하한 기준))입니다 [추정] — 2단은 대표 행(과 네이버 분리 변형)만 조회하므로 상한 기준 월 시계열은 없습니다 [데이터 공백]</li>
+<li>네이버 분리 변형 6행(구글 지표는 대표와 같고 네이버 볼륨이 다름 — 네이버에서는 다른 검색)은 월 패널에 네이버 볼륨만 더했습니다 [추정]: ahc 썬크림, 선크림, 썬크림 가격, 자작 나무 썬 크림, 해라썬크림, 헤라 선크림</li>
 </ul>
 <h2>12개월 검색량·점유율 범위 (중복 묶음 하한~상한)</h2>
-<p>하한 = 묶음 최댓값(변형이 같은 검색의 중복일 때) · 상한 = 구글 공유 1회 + 네이버 합(서로 다른 검색일 때). 시계열·지표가 같은 행과 구글 지표가 같은 행은 같은 검색으로 보고 한 번만 셌다(계약 T5 · 확장). 점유율은 하한·상한 각자의 분모로 계산해서 «하한 기준 / 상한 기준»으로 적는다 — 범위가 아니다 [추정]. 출처: 1단 ads_metrics + 2단 all</p>
+<p>하한 = 묶음 최댓값 + 네이버 분리 변형의 네이버 볼륨(변형이 같은 검색의 중복일 때) · 상한 = 구글 공유 1회 + 네이버 합(서로 다른 검색일 때). 시계열·지표가 같은 행과 구글 지표가 같은 행은 같은 검색으로 보고 한 번만 셌습니다(계약 T5 · 확장). 점유율은 하한·상한 각자의 분모로 계산해서 «하한 기준 / 상한 기준»으로 적습니다. 범위가 아닙니다 [추정]. 출처: 1단 ads_metrics + 2단 all</p>
 <table>
 <thead>
 <tr>
@@ -804,43 +868,43 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>달바</td>
-<td align="right">하한 634,262 ~ 상한 634,262</td>
-<td align="right">하한 기준 25.8% / 상한 기준 24.3%</td>
-<td align="right">하한 기준 17.8% / 상한 기준 15.7%</td>
+<td align="right">하한 613,213 ~ 상한 613,213</td>
+<td align="right">하한 기준 23.8% / 상한 기준 23.8%</td>
+<td align="right">하한 기준 15.0% / 상한 기준 15.0%</td>
 <td align="right">0.0%</td>
 <td align="right">1 / 1</td>
 </tr>
 <tr>
 <td>헤라</td>
-<td align="right">하한 426,949 ~ 상한 557,529</td>
-<td align="right">하한 기준 17.4% / 상한 기준 21.4%</td>
-<td align="right">하한 기준 12.0% / 상한 기준 13.8%</td>
+<td align="right">하한 554,815 ~ 상한 554,815</td>
+<td align="right">하한 기준 21.5% / 상한 기준 21.5%</td>
+<td align="right">하한 기준 13.6% / 상한 기준 13.6%</td>
 <td align="right">0.0%</td>
-<td align="right">5 / 2 ⚠️ 뒤집힘</td>
+<td align="right">2 / 2</td>
 </tr>
 <tr>
 <td>자작나무</td>
-<td align="right">하한 499,292 ~ 상한 509,412</td>
-<td align="right">하한 기준 20.3% / 상한 기준 19.6%</td>
-<td align="right">하한 기준 14.0% / 상한 기준 12.6%</td>
+<td align="right">하한 514,392 ~ 상한 514,392</td>
+<td align="right">하한 기준 19.9% / 상한 기준 19.9%</td>
+<td align="right">하한 기준 12.6% / 상한 기준 12.6%</td>
 <td align="right">0.0%</td>
-<td align="right">2 / 3 ⚠️ 뒤집힘</td>
+<td align="right">3 / 3</td>
 </tr>
 <tr>
 <td>AHC</td>
-<td align="right">하한 440,640 ~ 상한 449,880</td>
-<td align="right">하한 기준 17.9% / 상한 기준 17.3%</td>
-<td align="right">하한 기준 12.4% / 상한 기준 11.1%</td>
+<td align="right">하한 448,953 ~ 상한 448,953</td>
+<td align="right">하한 기준 17.4% / 상한 기준 17.4%</td>
+<td align="right">하한 기준 11.0% / 상한 기준 11.0%</td>
 <td align="right">0.0%</td>
-<td align="right">4 / 5 ⚠️ 뒤집힘</td>
+<td align="right">4 / 4</td>
 </tr>
 <tr>
 <td>닥터지</td>
-<td align="right">하한 454,120 ~ 상한 454,120</td>
-<td align="right">하한 기준 18.5% / 상한 기준 17.4%</td>
-<td align="right">하한 기준 12.8% / 상한 기준 11.2%</td>
+<td align="right">하한 448,482 ~ 상한 448,482</td>
+<td align="right">하한 기준 17.4% / 상한 기준 17.4%</td>
+<td align="right">하한 기준 11.0% / 상한 기준 11.0%</td>
 <td align="right">0.0%</td>
-<td align="right">3 / 4 ⚠️ 뒤집힘</td>
+<td align="right">5 / 5</td>
 </tr>
 <tr>
 <td>_비교(복수 브랜드)</td>
@@ -852,18 +916,18 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </tr>
 <tr>
 <td>_논브랜드</td>
-<td align="right">하한 1,104,567 ~ 상한 1,446,294</td>
+<td align="right">하한 1,499,326 ~ 상한 1,499,326</td>
 <td align="right">—</td>
-<td align="right">하한 기준 31.0% / 상한 기준 35.7%</td>
+<td align="right">하한 기준 36.8% / 상한 기준 36.8%</td>
 <td align="right">—</td>
 <td align="right">—</td>
 </tr>
 </tbody></table>
 <ul>
-<li>순위는 하한 기준이다 [가정]. 상한에서 순위가 뒤집히는 브랜드가 있다 — 순위를 단정하지 말고 두 값을 함께 적는다</li>
+<li>순위는 하한 기준입니다 [가정]. 하한·상한에서 브랜드 순위가 같습니다</li>
 </ul>
 <h2>메시지 분석 범위 (테마 커버리지)</h2>
-<p>테마 커버리지 = 그 수식어 테마에 배정된 묶음 중 2단(월 시계열)에 들어간 12개월 하한 ÷ 1단 전체 [추정]. 2단 게이트는 볼륨으로 자르므로 수식어 검색이 빠지기 쉽다 — 낮으면 메시지 구성은 [데이터 공백]이다.</p>
+<p>테마 커버리지 = 그 수식어 테마에 배정된 묶음 중 2단(월 시계열)에 들어간 12개월 하한 ÷ 1단 전체 [추정]. 2단 게이트는 볼륨으로 자르므로 수식어 검색이 빠지기 쉽습니다. 낮으면 메시지 구성은 [데이터 공백]입니다.</p>
 <table>
 <thead>
 <tr>
@@ -899,34 +963,35 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </tr>
 </tbody></table>
 <h2>경고</h2>
-<p>점유율·수요 경고는 월 패널(대표 행(하한 기준)) 기준이다 — 상한 기준으로는 판정할 수 없다 [데이터 공백]. 순위 뒤집힘은 12개월 하한·상한 대조다. 메시지 공백은 관점 브랜드 칸이 2단에 있거나 1단에서 실제 0일 때만 낸다.</p>
+<p>점유율·수요 경고는 월 패널(대표 행 + 네이버 분리 변형(하한 기준)) 기준입니다. 상한 기준으로는 판정할 수 없습니다 [데이터 공백]. 순위 뒤집힘은 12개월 하한·상한 대조입니다. 메시지 공백은 관점 브랜드 칸이 2단에 있거나 1단에서 실제 0일 때만 냅니다.</p>
 <ul>
-<li>달바: 전년 동기 3개월 검색량 -23.7% [실제 데이터]</li>
-<li>헤라: 점유율 전년 동월 대비 +2.47%p [실제 데이터 · 임계는 가정]</li>
-<li>AHC: 점유율 전년 동월 대비 -5.71%p [실제 데이터 · 임계는 가정]</li>
-<li>AHC: 전년 동기 3개월 검색량 -26.2% [실제 데이터]</li>
-<li>닥터지: 전년 동기 3개월 검색량 -26.4% [실제 데이터]</li>
-<li>메시지 이동: 달바의 «자차·저자극» 내 점유 14.5% → 11.0% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
-<li>메시지 이동: 자작나무의 «자차·저자극» 내 점유 30.9% → 33.9% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
-<li>메시지 이동: 닥터지의 «자차·저자극» 내 점유 21.8% → 29.0% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
-<li>순위 뒤집힘: 헤라 12개월 검색량 순위 하한 5위 → 상한 2위 — 변형이 같은 검색인지에 따라 순위가 달라진다 [추정]</li>
-<li>순위 뒤집힘: 자작나무 12개월 검색량 순위 하한 2위 → 상한 3위 — 변형이 같은 검색인지에 따라 순위가 달라진다 [추정]</li>
-<li>순위 뒤집힘: AHC 12개월 검색량 순위 하한 4위 → 상한 5위 — 변형이 같은 검색인지에 따라 순위가 달라진다 [추정]</li>
-<li>순위 뒤집힘: 닥터지 12개월 검색량 순위 하한 3위 → 상한 4위 — 변형이 같은 검색인지에 따라 순위가 달라진다 [추정]</li>
+<li>달바: 점유율 전년 동월 대비 -4.26%p [실제 데이터 · 임계는 가정]</li>
+<li>달바: 전년 동기 3개월 검색량 -28.0% [실제 데이터]</li>
+<li>헤라: 점유율 전년 동월 대비 +2.59%p [실제 데이터 · 임계는 가정]</li>
+<li>헤라: 점유율 전월 대비 +2.58%p [실제 데이터 · 임계는 가정]</li>
+<li>자작나무: 점유율 전년 동월 대비 +2.82%p [실제 데이터 · 임계는 가정]</li>
+<li>자작나무: 점유율 전월 대비 +2.06%p [실제 데이터 · 임계는 가정]</li>
+<li>AHC: 점유율 전월 대비 -4.34%p [실제 데이터 · 임계는 가정]</li>
+<li>AHC: 전년 동기 3개월 검색량 -35.0% [실제 데이터]</li>
+<li>닥터지: 전년 동기 3개월 검색량 -22.0% [실제 데이터]</li>
+<li>메시지 이동: 달바의 «톤업·커버» 내 점유 60.0% → 55.0% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
+<li>메시지 이동: 헤라의 «톤업·커버» 내 점유 26.4% → 30.1% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
+<li>메시지 이동: 달바의 «자차·저자극» 내 점유 18.4% → 12.1% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
+<li>메시지 이동: 닥터지의 «자차·저자극» 내 점유 23.9% → 28.0% (전년 동월 대비) [실제 데이터 · 수식어 분류는 추정]</li>
 </ul>
 <h2>데이터 공백</h2>
 <ul>
 <li>산출 24개월 중 결측으로 점유율 계산 불가: 0개월 [데이터 공백]</li>
-<li>비교(복수 브랜드) 키워드는 어느 브랜드에도 배분하지 않고 별도 버킷으로 둔다 (분석 월 0건) [가정]</li>
+<li>비교(복수 브랜드) 키워드는 어느 브랜드에도 배분하지 않고 별도 버킷으로 둡니다 (분석 월 0건) [가정]</li>
 <li>게이트 미달로 yoy_3m을 비운 브랜드: 없음 [데이터 공백]</li>
 <li>테마 커버리지 미달 테마: 없음 [데이터 공백]</li>
-<li>API volume_trend는 판정에 쓰지 않았다 (keyword_map의 참고 컬럼으로만 보존)</li>
+<li>API volume_trend는 판정에 쓰지 않았습니다 (keyword_map의 참고 컬럼으로만 보존)</li>
 </ul>
 <h2>해석 한계</h2>
 <ul>
-<li>월 그레인·기준월이 조회일보다 늦다(지연은 응답에서 읽는다) — 주간·실시간 모니터링이 아니다</li>
-<li>검색은 관심 신호이지 구매가 아니다. 점유율 변화의 원인(광고·출시·이슈)은 이 산출물이 말하지 않는다</li>
-<li>인과 단정 없이 동향으로만 서술한다</li>
+<li>월 그레인이고 기준월이 조회일보다 늦습니다(지연은 응답에서 읽습니다). 주간·실시간 모니터링이 아닙니다</li>
+<li>검색은 관심 신호이지 구매가 아닙니다. 점유율 변화의 원인(광고·출시·이슈)은 이 산출물이 말하지 않습니다</li>
+<li>인과 단정 없이 동향으로만 서술합니다</li>
 </ul>
 </section>
 <section class="panel" id="p-t0" hidden data-table="0">
@@ -935,13 +1000,13 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
  <p class="foot">점유율은 검색량 기준 근사 [추정]. 하한·상한은 표기변형을 한 검색으로 볼지 따로 볼지의 차이. 원본: out/bounds_suncream-kr.csv</p>
 </section>
 <section class="panel" id="p-t1" hidden data-table="1">
- <div class="tools"><input type="search" placeholder="월 검색"><select data-f="1"><option value="">브랜드·버킷 전체</option><option>AHC</option><option>_논브랜드</option><option>_비교(복수 브랜드)</option><option>닥터지</option><option>달바</option><option>자작나무</option><option>헤라</option></select><select data-f="0"><option value="">월 전체</option><option>2024-08</option><option>2024-09</option><option>2024-10</option><option>2024-11</option><option>2024-12</option><option>2025-01</option><option>2025-02</option><option>2025-03</option><option>2025-04</option><option>2025-05</option><option>2025-06</option><option>2025-07</option><option>2025-08</option><option>2025-09</option><option>2025-10</option><option>2025-11</option><option>2025-12</option><option>2026-01</option><option>2026-02</option><option>2026-03</option><option>2026-04</option><option>2026-05</option><option>2026-06</option><option>2026-07</option></select><span class="count"></span></div>
+ <div class="tools"><input type="search" placeholder="월 검색"><select data-f="1"><option value="">브랜드·버킷 전체</option><option>AHC</option><option>_논브랜드</option><option>_비교(복수 브랜드)</option><option>닥터지</option><option>달바</option><option>자작나무</option><option>헤라</option></select><select data-f="0"><option value="">월 전체</option><option>2024-10</option><option>2024-11</option><option>2024-12</option><option>2025-01</option><option>2025-02</option><option>2025-03</option><option>2025-04</option><option>2025-05</option><option>2025-06</option><option>2025-07</option><option>2025-08</option><option>2025-09</option><option>2025-10</option><option>2025-11</option><option>2025-12</option><option>2026-01</option><option>2026-02</option><option>2026-03</option><option>2026-04</option><option>2026-05</option><option>2026-06</option><option>2026-07</option><option>2026-08</option><option>2026-09</option></select><span class="count"></span></div>
  <div class="scroll"><table class="u"><thead><tr><th data-k="0">월</th><th data-k="1">브랜드·버킷</th><th data-k="2" class="n">볼륨</th><th data-k="3" class="n">브랜드 합 대비</th><th data-k="4" class="n">카테고리 대비</th><th data-k="5" class="n">전월 대비(%p)</th><th data-k="6" class="n">전년 동월 대비(%p)</th><th data-k="7" class="n">전년 대비(3개월)</th></tr></thead><tbody></tbody></table></div>
  <p class="foot"> 원본: out/benchmark_suncream-kr.csv</p>
 </section>
-<p class="foot">benchmark-competitors 스킬 산출물을 그대로 옮긴 페이지 — 수치는 스킬 스크립트와 응답 원장에서 나왔다. 동봉 파일: out/benchmark_suncream-kr.csv · out/bounds_suncream-kr.csv · out/message_share_suncream-kr.csv · benchmark.json · request.md</p>
+<p class="foot">benchmark-competitors 스킬 산출물을 그대로 옮긴 페이지 — 수치는 스킬 스크립트와 응답 원장에서 나왔습니다. 동봉 파일: out/benchmark_suncream-kr.csv · out/bounds_suncream-kr.csv · out/message_share_suncream-kr.csv · benchmark.json · request.md</p>
 </div>
-<script type="application/json" id="data">[{"rows":[["달바","brand","634262","634262","0.2583","0.2435","0.1782","1","1","no"],["헤라","brand","426949","557529","0.1739","0.214","0.1199","5","2","yes"],["자작나무","brand","499292","509412","0.2034","0.1955","0.1403","2","3","yes"],["AHC","brand","440640","449880","0.1795","0.1727","0.1238","4","5","yes"],["닥터지","brand","454120","454120","0.185","0.1743","0.1276","3","4","yes"],["_비교(복수 브랜드)","multi","0","0","","","0.0","","",""],["_논브랜드","nonbrand","1104567","1446294","","","0.3103","","",""]],"types":["text","tag","num","num","share","share","share","num","num","text"],"sort":2},{"rows":[["2024-08","달바","66780","0.2308","0.1589","-1.03","-0.0","0.06"],["2024-08","헤라","40508","0.14","0.0964","-0.25","-2.28","-0.0908"],["2024-08","자작나무","63643","0.2199","0.1515","2.76","4.41","0.2287"],["2024-08","AHC","56367","0.1948","0.1342","-1.98","2.12","0.0376"],["2024-08","닥터지","62073","0.2145","0.1477","0.5","-4.25","-0.148"],["2024-08","_비교(복수 브랜드)","0","","0.0","","",""],["2024-08","_논브랜드","130794","","0.3113","","",""],["2024-09","달바","50193","0.2403","0.174","0.96","-1.53","0.0026"],["2024-09","헤라","33121","0.1586","0.1148","1.86","-1.99","-0.0807"],["2024-09","자작나무","50501","0.2418","0.1751","2.19","5.4","0.2691"],["2024-09","AHC","29310","0.1403","0.1016","-5.45","1.09","0.1116"],["2024-09","닥터지","45727","0.2189","0.1585","0.44","-2.97","-0.1001"],["2024-09","_비교(복수 브랜드)","0","","0.0","","",""],["2024-09","_논브랜드","79637","","0.276","","","0.4486"],["2024-10","달바","44714","0.27","0.191","2.97","-0.61","-0.008"],["2024-10","헤라","30207","0.1824","0.129","2.38","-3.23","-0.1219"],["2024-10","자작나무","40200","0.2428","0.1717","0.1","5.06","0.2913"],["2024-10","AHC","17668","0.1067","0.0755","-3.36","1.32","0.1529"],["2024-10","닥터지","32801","0.1981","0.1401","-2.09","-2.54","-0.1169"],["2024-10","_비교(복수 브랜드)","0","","0.0","","",""],["2024-10","_논브랜드","68500","","0.2926","","","0.419"],["2024-11","달바","44991","0.2937","0.2083","2.37","-1.15","-0.0774"],["2024-11","헤라","28674","0.1872","0.1327","0.48","-2.2","-0.1575"],["2024-11","자작나무","34370","0.2244","0.1591","-1.84","2.8","0.1946"],["2024-11","AHC","14623","0.0955","0.0677","-1.12","1.33","0.1006"],["2024-11","닥터지","30516","0.1992","0.1413","0.11","-0.77","-0.1199"],["2024-11","_비교(복수 브랜드)","0","","0.0","","",""],["2024-11","_논브랜드","62839","","0.2909","","","0.363"],["2024-12","달바","45493","0.3059","0.2228","1.22","-2.14","-0.1211"],["2024-12","헤라","28475","0.1915","0.1394","0.43","-1.86","-0.1901"],["2024-12","자작나무","34620","0.2328","0.1695","0.84","4.71","0.1173"],["2024-12","AHC","12135","0.0816","0.0594","-1.39","0.77","0.0404"],["2024-12","닥터지","27979","0.1882","0.137","-1.11","-1.49","-0.1545"],["2024-12","_비교(복수 브랜드)","0","","0.0","","",""],["2024-12","_논브랜드","55510","","0.2718","","","0.3086"],["2025-01","달바","45142","0.3086","0.2174","0.26","-1.21","-0.1663"],["2025-01","헤라","29966","0.2048","0.1443","1.33","0.42","-0.176"],["2025-01","자작나무","32392","0.2214","0.156","-1.14","1.5","0.0059"],["2025-01","AHC","11010","0.0753","0.053","-0.64","-1.37","-0.102"],["2025-01","닥터지","27791","0.19","0.1339","0.18","0.65","-0.1462"],["2025-01","_비교(복수 브랜드)","0","","0.0","","",""],["2025-01","_논브랜드","61310","","0.2953","","","0.2676"],["2025-02","달바","52647","0.3086","0.2125","0.0","-0.77","-0.1828"],["2025-02","헤라","35637","0.2089","0.1438","0.41","1.74","-0.1386"],["2025-02","자작나무","36120","0.2117","0.1458","-0.97","-1.15","-0.0871"],["2025-02","AHC","13562","0.0795","0.0547","0.42","1.32","-0.1175"],["2025-02","닥터지","32647","0.1914","0.1318","0.14","-1.13","-0.1755"],["2025-02","_비교(복수 브랜드)","0","","0.0","","",""],["2025-02","_논브랜드","77175","","0.3115","","","0.2017"],["2025-03","달바","70381","0.276","0.188","-3.26","-4.6","-0.2457"],["2025-03","헤라","43866","0.172","0.1171","-3.69","-0.63","-0.1648"],["2025-03","자작나무","50660","0.1986","0.1353","-1.31","-1.27","-0.1991"],["2025-03","AHC","37720","0.1479","0.1007","6.84","6.46","0.1204"],["2025-03","닥터지","52398","0.2055","0.1399","1.41","0.04","-0.1847"],["2025-03","_비교(복수 브랜드)","0","","0.0","","",""],["2025-03","_논브랜드","119429","","0.3189","","","0.04"],["2025-04","달바","80241","0.2329","0.1649","-4.31","-4.07","-0.2264"],["2025-04","헤라","48613","0.1411","0.0999","-3.09","-2.42","-0.1673"],["2025-04","자작나무","63321","0.1838","0.1301","-1.49","-1.63","-0.1802"],["2025-04","AHC","69603","0.202","0.143","5.41","5.42","0.3038"],["2025-04","닥터지","82769","0.2402","0.1701","3.48","2.69","-0.0769"],["2025-04","_비교(복수 브랜드)","0","","0.0","","",""],["2025-04","_논브랜드","142096","","0.292","","","-0.0894"],["2025-05","달바","86039","0.2434","0.1695","1.05","-0.75","-0.2265"],["2025-05","헤라","48292","0.1366","0.0951","-0.45","-2.96","-0.2439"],["2025-05","자작나무","63703","0.1802","0.1255","-0.36","-1.33","-0.1949"],["2025-05","AHC","78414","0.2218","0.1544","1.98","3.97","0.1793"],["2025-05","닥터지","77084","0.218","0.1518","-2.22","1.07","-0.0754"],["2025-05","_비교(복수 브랜드)","0","","0.0","","",""],["2025-05","_논브랜드","154207","","0.3037","","","-0.1933"],["2025-06","달바","79147","0.2179","0.154","-2.55","-3.67","-0.2384"],["2025-06","헤라","45831","0.1262","0.0892","-1.04","-0.42","-0.2504"],["2025-06","자작나무","82933","0.2283","0.1614","4.82","2.09","-0.1589"],["2025-06","AHC","85391","0.2351","0.1662","1.33","2.45","0.0273"],["2025-06","닥터지","69894","0.1924","0.136","-2.56","-0.45","-0.1015"],["2025-06","_비교(복수 브랜드)","0","","0.0","","",""],["2025-06","_논브랜드","150631","","0.2932","","","-0.2506"],["2025-07","달바","69049","0.2094","0.1468","-0.85","-3.17","-0.2166"],["2025-07","헤라","38982","0.1182","0.0829","-0.8","-2.42","-0.2409"],["2025-07","자작나무","64342","0.1951","0.1368","-3.32","0.28","-0.1122"],["2025-07","AHC","93143","0.2825","0.1981","4.74","6.79","0.0653"],["2025-07","닥터지","64217","0.1948","0.1366","0.23","-1.48","-0.1355"],["2025-07","_비교(복수 브랜드)","0","","0.0","","",""],["2025-07","_논브랜드","140536","","0.2988","","","-0.2082"],["2025-08","달바","66396","0.2676","0.1949","5.82","3.68","-0.1678"],["2025-08","헤라","32131","0.1295","0.0943","1.13","-1.05","-0.1899"],["2025-08","자작나무","49182","0.1982","0.1444","0.31","-2.17","-0.0989"],["2025-08","AHC","50692","0.2043","0.1488","-7.82","0.95","0.0456"],["2025-08","닥터지","49721","0.2004","0.1459","0.56","-1.41","-0.1534"],["2025-08","_비교(복수 브랜드)","0","","0.0","","",""],["2025-08","_논브랜드","92584","","0.2717","","","-0.2044"],["2025-09","달바","46265","0.2893","0.2262","2.17","4.9","-0.058"],["2025-09","헤라","24525","0.1534","0.1199","2.39","-0.52","-0.1928"],["2025-09","자작나무","32384","0.2025","0.1583","0.43","-3.93","-0.1648"],["2025-09","AHC","25478","0.1593","0.1246","-4.5","1.9","0.1047"],["2025-09","닥터지","31249","0.1954","0.1528","-0.5","-2.35","-0.1646"],["2025-09","_비교(복수 브랜드)","0","","0.0","","",""],["2025-09","_논브랜드","44617","","0.2182","","","-0.2139"],["2025-10","달바","44295","0.318","0.2367","2.86","4.79","-0.0293"],["2025-10","헤라","26778","0.1922","0.1431","3.88","0.98","-0.1965"],["2025-10","자작나무","26410","0.1896","0.1411","-1.29","-5.32","-0.3004"],["2025-10","AHC","17480","0.1255","0.0934","-3.39","1.88","-0.0938"],["2025-10","닥터지","24348","0.1748","0.1301","-2.07","-2.33","-0.2509"],["2025-10","_비교(복수 브랜드)","0","","0.0","","",""],["2025-10","_논브랜드","47831","","0.2556","","","-0.3366"],["2025-11","달바","47749","0.3292","0.2402","1.12","3.55","-0.0114"],["2025-11","헤라","23890","0.1647","0.1202","-2.75","-2.25","-0.1827"],["2025-11","자작나무","32681","0.2253","0.1644","3.57","0.09","-0.2686"],["2025-11","AHC","16422","0.1132","0.0826","-1.23","1.78","-0.0361"],["2025-11","닥터지","24306","0.1676","0.1223","-0.72","-3.17","-0.2672"],["2025-11","_비교(복수 브랜드)","0","","0.0","","",""],["2025-11","_논브랜드","53732","","0.2703","","","-0.3071"],["2025-12","달바","44211","0.3167","0.2277","-1.25","1.08","0.0078"],["2025-12","헤라","24323","0.1743","0.1253","0.95","-1.72","-0.1415"],["2025-12","자작나무","31492","0.2256","0.1622","0.03","-0.72","-0.1704"],["2025-12","AHC","16691","0.1196","0.0859","0.64","3.8","0.1388"],["2025-12","닥터지","22869","0.1638","0.1178","-0.37","-2.43","-0.2166"],["2025-12","_비교(복수 브랜드)","0","","0.0","","",""],["2025-12","_논브랜드","54609","","0.2812","","","-0.1642"],["2026-01","달바","43886","0.296","0.2075","-2.07","-1.25","0.0016"],["2026-01","헤라","36676","0.2474","0.1734","7.31","4.26","-0.0256"],["2026-01","자작나무","28541","0.1925","0.1349","-3.31","-2.89","-0.0855"],["2026-01","AHC","15770","0.1064","0.0746","-1.32","3.11","0.2943"],["2026-01","닥터지","23384","0.1577","0.1106","-0.61","-3.22","-0.1823"],["2026-01","_비교(복수 브랜드)","0","","0.0","","",""],["2026-01","_논브랜드","63254","","0.2991","","","-0.0449"],["2026-02","달바","50335","0.3053","0.214","0.92","-0.33","-0.0338"],["2026-02","헤라","38676","0.2346","0.1644","-1.28","2.57","0.0595"],["2026-02","자작나무","32711","0.1984","0.1391","0.59","-1.33","-0.1007"],["2026-02","AHC","17772","0.1078","0.0756","0.14","2.83","0.3685"],["2026-02","닥터지","25398","0.154","0.108","-0.37","-3.73","-0.1896"],["2026-02","_비교(복수 브랜드)","0","","0.0","","",""],["2026-02","_논브랜드","70332","","0.299","","","-0.0299"],["2026-03","달바","67434","0.2779","0.1951","-2.74","0.19","-0.0387"],["2026-03","헤라","49653","0.2046","0.1436","-3.0","3.26","0.1419"],["2026-03","자작나무","48154","0.1984","0.1393","0.0","-0.02","-0.0819"],["2026-03","AHC","35645","0.1469","0.1031","3.91","-0.1","0.1107"],["2026-03","닥터지","41799","0.1722","0.1209","1.82","-3.32","-0.1972"],["2026-03","_비교(복수 브랜드)","0","","0.0","","",""],["2026-03","_논브랜드","102982","","0.2979","","","-0.0828"],["2026-04","달바","66427","0.2153","0.1487","-6.25","-1.76","-0.0938"],["2026-04","헤라","51981","0.1685","0.1163","-3.61","2.74","0.0952"],["2026-04","자작나무","56210","0.1822","0.1258","-1.62","-0.16","-0.0868"],["2026-04","AHC","68868","0.2232","0.1541","7.64","2.12","0.0116"],["2026-04","닥터지","65018","0.2108","0.1455","3.85","-2.95","-0.2121"],["2026-04","_비교(복수 브랜드)","0","","0.0","","",""],["2026-04","_논브랜드","138308","","0.3095","","","-0.0799"],["2026-05","달바","67750","0.2142","0.1412","-0.11","-2.92","-0.1481"],["2026-05","헤라","48918","0.1546","0.102","-1.38","1.81","0.0695"],["2026-05","자작나무","64868","0.2051","0.1352","2.29","2.49","-0.0476"],["2026-05","AHC","76455","0.2417","0.1594","1.85","1.99","-0.0257"],["2026-05","닥터지","58324","0.1844","0.1216","-2.64","-3.37","-0.222"],["2026-05","_비교(복수 브랜드)","0","","0.0","","",""],["2026-05","_논브랜드","163380","","0.3406","","","-0.0266"],["2026-06","달바","60527","0.2236","0.146","0.94","0.57","-0.2067"],["2026-06","헤라","38800","0.1433","0.0936","-1.13","1.71","-0.0213"],["2026-06","자작나무","57946","0.214","0.1398","0.9","-1.43","-0.1473"],["2026-06","AHC","61982","0.229","0.1495","-1.28","-0.62","-0.1118"],["2026-06","닥터지","51463","0.1901","0.1241","0.57","-0.23","-0.2391"],["2026-06","_비교(복수 브랜드)","0","","0.0","","",""],["2026-06","_논브랜드","143830","","0.347","","","-0.0032"],["2026-07","달바","50427","0.2219","0.145","-0.17","1.25","-0.2371"],["2026-07","헤라","32473","0.1429","0.0934","-0.04","2.47","-0.097"],["2026-07","자작나무","47554","0.2093","0.1368","-0.48","1.41","-0.1925"],["2026-07","AHC","51212","0.2253","0.1473","-0.36","-5.71","-0.2619"],["2026-07","닥터지","45593","0.2006","0.1311","1.05","0.59","-0.2643"],["2026-07","_비교(복수 브랜드)","0","","0.0","","",""],["2026-07","_논브랜드","120475","","0.3465","","","-0.0397"]],"types":["text","tag","num","share","share","dec2","dec2","pct"],"sort":0}]</script>
+<script type="application/json" id="data">[{"rows":[["달바","brand","613213","613213","0.2377","0.2377","0.1503","1","1","no"],["헤라","brand","554815","554815","0.2151","0.2151","0.136","2","2","no"],["자작나무","brand","514392","514392","0.1994","0.1994","0.1261","3","3","no"],["AHC","brand","448953","448953","0.174","0.174","0.1101","4","4","no"],["닥터지","brand","448482","448482","0.1738","0.1738","0.1099","5","5","no"],["_비교(복수 브랜드)","multi","0","0","","","0.0","","",""],["_논브랜드","nonbrand","1499326","1499326","","","0.3676","","",""]],"types":["text","tag","num","num","share","share","share","num","num","text"],"sort":2},{"rows":[["2024-10","달바","44714","0.253","0.164","2.55","-0.51","-0.008"],["2024-10","헤라","40587","0.2296","0.1489","3.03","-3.37","-0.1153"],["2024-10","자작나무","40590","0.2297","0.1489","-0.13","4.99",""],["2024-10","AHC","18048","0.1021","0.0662","-3.27","1.22","0.1504"],["2024-10","닥터지","32801","0.1856","0.1203","-2.17","-2.33","-0.1169"],["2024-10","_비교(복수 브랜드)","0","","0.0","","",""],["2024-10","_논브랜드","95837","","0.3516","","","-0.0013"],["2024-11","달바","44991","0.2759","0.1801","2.29","-1.01","-0.0774"],["2024-11","헤라","38164","0.234","0.1528","0.44","-2.25","-0.1451"],["2024-11","자작나무","34720","0.2129","0.139","-1.67","2.87","0.2045"],["2024-11","AHC","14983","0.0919","0.06","-1.02","1.24","0.0955"],["2024-11","닥터지","30216","0.1853","0.121","-0.03","-0.86","-0.1223"],["2024-11","_비교(복수 브랜드)","0","","0.0","","",""],["2024-11","_논브랜드","86738","","0.3472","","","-0.0299"],["2024-12","달바","45493","0.2865","0.194","1.06","-2.01","-0.1211"],["2024-12","헤라","37725","0.2376","0.1609","0.35","-2.05","-0.1763"],["2024-12","자작나무","35130","0.2212","0.1498","0.83","4.71","0.1289"],["2024-12","AHC","12465","0.0785","0.0532","-1.34","0.76","0.0361"],["2024-12","닥터지","27979","0.1762","0.1193","-0.91","-1.41","-0.1573"],["2024-12","_비교(복수 브랜드)","0","","0.0","","",""],["2024-12","_논브랜드","75684","","0.3228","","","-0.0773"],["2025-01","달바","45142","0.2873","0.1873","0.08","-1.32","-0.1663"],["2025-01","헤라","39518","0.2515","0.164","1.39","0.33","-0.169"],["2025-01","자작나무","32952","0.2097","0.1367","-1.15","1.61","0.0189"],["2025-01","AHC","11730","0.0747","0.0487","-0.38","-1.11","-0.0943"],["2025-01","닥터지","27791","0.1769","0.1153","0.07","0.49","-0.1491"],["2025-01","_비교(복수 브랜드)","0","","0.0","","",""],["2025-01","_논브랜드","83834","","0.3479","","","-0.0984"],["2025-02","달바","52647","0.2877","0.1831","0.04","-0.94","-0.1828"],["2025-02","헤라","46967","0.2567","0.1634","0.52","1.84","-0.1379"],["2025-02","자작나무","36810","0.2012","0.128","-0.85","-0.88","-0.0724"],["2025-02","AHC","14402","0.0787","0.0501","0.41","1.46","-0.0974"],["2025-02","닥터지","32147","0.1757","0.1118","-0.12","-1.47","-0.1802"],["2025-02","_비교(복수 브랜드)","0","","0.0","","",""],["2025-02","_논브랜드","104545","","0.3636","","","-0.1188"],["2025-03","달바","70381","0.2602","0.1641","-2.75","-4.49","-0.2457"],["2025-03","헤라","57081","0.2111","0.1331","-4.56","-0.79","-0.1646"],["2025-03","자작나무","51690","0.1911","0.1205","-1.01","-0.94","-0.1845"],["2025-03","AHC","38900","0.1438","0.0907","6.51","6.29","0.1381"],["2025-03","닥터지","52398","0.1937","0.1222","1.81","-0.06","-0.1883"],["2025-03","_비교(복수 브랜드)","0","","0.0","","",""],["2025-03","_논브랜드","158502","","0.3695","","","-0.1215"],["2025-04","달바","80241","0.222","0.1453","-3.83","-3.77","-0.2264"],["2025-04","헤라","62996","0.1743","0.1141","-3.68","-3.05","-0.1691"],["2025-04","자작나무","64571","0.1786","0.117","-1.25","-1.14","-0.1647"],["2025-04","AHC","70923","0.1962","0.1285","5.24","5.32","0.31"],["2025-04","닥터지","82769","0.229","0.1499","3.52","2.64","-0.0796"],["2025-04","_비교(복수 브랜드)","0","","0.0","","",""],["2025-04","_논브랜드","190580","","0.3452","","","-0.1532"],["2025-05","달바","86039","0.2322","0.1497","1.02","-0.51","-0.2265"],["2025-05","헤라","62984","0.17","0.1096","-0.43","-3.87","-0.25"],["2025-05","자작나무","64913","0.1752","0.1129","-0.34","-0.8","-0.1797"],["2025-05","AHC","79534","0.2146","0.1383","1.84","3.99","0.181"],["2025-05","닥터지","77084","0.208","0.1341","-2.09","1.19","-0.0754"],["2025-05","_비교(복수 브랜드)","0","","0.0","","",""],["2025-05","_논브랜드","204377","","0.3555","","","-0.2091"],["2025-06","달바","79147","0.209","0.1339","-2.32","-3.43","-0.2384"],["2025-06","헤라","58683","0.155","0.0993","-1.5","-1.11","-0.2664"],["2025-06","자작나무","84403","0.2229","0.1428","4.77","2.45","-0.1437"],["2025-06","AHC","86511","0.2285","0.1463","1.38","2.46","0.0276"],["2025-06","닥터지","69894","0.1846","0.1182","-2.34","-0.37","-0.1015"],["2025-06","_비교(복수 브랜드)","0","","0.0","","",""],["2025-06","_논브랜드","212606","","0.3596","","","-0.244"],["2025-07","달바","69049","0.2011","0.1268","-0.8","-2.95","-0.2166"],["2025-07","헤라","50445","0.1469","0.0927","-0.81","-3.09","-0.2583"],["2025-07","자작나무","65472","0.1907","0.1203","-3.23","0.67","-0.0966"],["2025-07","AHC","94223","0.2744","0.1731","4.59","6.71","0.0657"],["2025-07","닥터지","64217","0.187","0.1179","0.24","-1.34","-0.1355"],["2025-07","_비교(복수 브랜드)","0","","0.0","","",""],["2025-07","_논브랜드","201056","","0.3693","","","-0.1861"],["2025-08","달바","66396","0.2556","0.1683","5.46","3.52","-0.1678"],["2025-08","헤라","42731","0.1645","0.1083","1.76","-1.15","-0.2026"],["2025-08","자작나무","50102","0.1929","0.127","0.22","-1.78","-0.0839"],["2025-08","AHC","51482","0.1982","0.1305","-7.62","1.03","0.0475"],["2025-08","닥터지","49021","0.1887","0.1243","0.17","-1.62","-0.1567"],["2025-08","_비교(복수 브랜드)","0","","0.0","","",""],["2025-08","_논브랜드","134734","","0.3416","","","-0.1645"],["2025-09","달바","46265","0.2725","0.1957","1.69","4.5","-0.058"],["2025-09","헤라","33125","0.1951","0.1401","3.06","-0.42","-0.1896"],["2025-09","자작나무","33064","0.1948","0.1398","0.19","-3.62","-0.1524"],["2025-09","AHC","26048","0.1534","0.1102","-4.48","1.86","0.1085"],["2025-09","닥터지","31249","0.1841","0.1322","-0.46","-2.32","-0.1686"],["2025-09","_비교(복수 브랜드)","0","","0.0","","",""],["2025-09","_논브랜드","66694","","0.2821","","","-0.1757"],["2025-10","달바","44295","0.2977","0.2095","2.52","4.47","-0.0293"],["2025-10","헤라","35218","0.2367","0.1666","4.16","0.71","-0.1944"],["2025-10","자작나무","26980","0.1813","0.1276","-1.35","-4.83","-0.291"],["2025-10","AHC","17950","0.1206","0.0849","-3.28","1.85","-0.0883"],["2025-10","닥터지","24348","0.1636","0.1151","-2.04","-2.2","-0.2559"],["2025-10","_비교(복수 브랜드)","0","","0.0","","",""],["2025-10","_논브랜드","62662","","0.2963","","","-0.3188"],["2025-11","달바","47749","0.3085","0.2121","1.08","3.26","-0.0114"],["2025-11","헤라","32300","0.2087","0.1434","-2.8","-2.53","-0.18"],["2025-11","자작나무","33541","0.2167","0.149","3.54","0.38","-0.2588"],["2025-11","AHC","16882","0.1091","0.075","-1.16","1.72","-0.0301"],["2025-11","닥터지","24306","0.157","0.1079","-0.66","-2.83","-0.2652"],["2025-11","_비교(복수 브랜드)","0","","0.0","","",""],["2025-11","_논브랜드","70394","","0.3126","","","-0.3211"],["2025-12","달바","44211","0.2972","0.2009","-1.13","1.07","0.0078"],["2025-12","헤라","32213","0.2166","0.1464","0.79","-2.1","-0.1438"],["2025-12","자작나무","32192","0.2164","0.1463","-0.03","-0.48","-0.1605"],["2025-12","AHC","17261","0.116","0.0784","0.7","3.75","0.145"],["2025-12","닥터지","22869","0.1537","0.1039","-0.33","-2.25","-0.214"],["2025-12","_비교(복수 브랜드)","0","","0.0","","",""],["2025-12","_논브랜드","71295","","0.324","","","-0.2087"],["2026-01","달바","43886","0.2727","0.1807","-2.45","-1.46","0.0016"],["2026-01","헤라","48266","0.2999","0.1987","8.33","4.84","-0.0228"],["2026-01","자작나무","29191","0.1814","0.1202","-3.5","-2.83","-0.0766"],["2026-01","AHC","16210","0.1007","0.0667","-1.53","2.61","0.2852"],["2026-01","닥터지","23384","0.1453","0.0963","-0.84","-3.16","-0.1794"],["2026-01","_비교(복수 브랜드)","0","","0.0","","",""],["2026-01","_논브랜드","81926","","0.3373","","","-0.0919"],["2026-02","달바","50335","0.2833","0.1883","1.06","-0.45","-0.0338"],["2026-02","헤라","50336","0.2833","0.1883","-1.66","2.66","0.0532"],["2026-02","자작나무","33361","0.1877","0.1248","0.64","-1.34","-0.0967"],["2026-02","AHC","18262","0.1028","0.0683","0.21","2.41","0.3403"],["2026-02","닥터지","25398","0.1429","0.095","-0.24","-3.28","-0.185"],["2026-02","_비교(복수 브랜드)","0","","0.0","","",""],["2026-02","_논브랜드","89585","","0.3352","","","-0.0805"],["2026-03","달바","67434","0.2608","0.1721","-2.24","0.06","-0.0387"],["2026-03","헤라","63573","0.2459","0.1622","-3.74","3.48","0.1296"],["2026-03","자작나무","49174","0.1902","0.1255","0.25","-0.09","-0.0801"],["2026-03","AHC","36555","0.1414","0.0933","3.86","-0.24","0.0922"],["2026-03","닥터지","41799","0.1617","0.1066","1.87","-3.21","-0.1937"],["2026-03","_비교(복수 브랜드)","0","","0.0","","",""],["2026-03","_논브랜드","133402","","0.3404","","","-0.121"],["2026-04","달바","66427","0.2042","0.132","-5.66","-1.78","-0.0938"],["2026-04","헤라","66411","0.2041","0.1319","-4.18","2.99","0.0795"],["2026-04","자작나무","57410","0.1765","0.1141","-1.37","-0.21","-0.0858"],["2026-04","AHC","70048","0.2153","0.1392","7.39","1.91","0.0052"],["2026-04","닥터지","65018","0.1999","0.1292","3.82","-2.91","-0.2098"],["2026-04","_비교(복수 브랜드)","0","","0.0","","",""],["2026-04","_논브랜드","178038","","0.3537","","","-0.116"],["2026-05","달바","67750","0.2034","0.1242","-0.08","-2.88","-0.1481"],["2026-05","헤라","63128","0.1895","0.1157","-1.46","1.96","0.0549"],["2026-05","자작나무","66078","0.1984","0.1211","2.19","2.32","-0.047"],["2026-05","AHC","77785","0.2335","0.1426","1.82","1.89","-0.0262"],["2026-05","닥터지","58324","0.1751","0.1069","-2.47","-3.29","-0.222"],["2026-05","_비교(복수 브랜드)","0","","0.0","","",""],["2026-05","_논브랜드","212453","","0.3895","","","-0.0534"],["2026-06","달바","60527","0.2127","0.1278","0.93","0.36","-0.2067"],["2026-06","헤라","50520","0.1775","0.1067","-1.2","2.25","-0.0249"],["2026-06","자작나무","58976","0.2072","0.1245","0.88","-1.57","-0.1469"],["2026-06","AHC","63122","0.2218","0.1333","-1.18","-0.67","-0.1098"],["2026-06","닥터지","51463","0.1808","0.1087","0.57","-0.38","-0.2391"],["2026-06","_비교(복수 브랜드)","0","","0.0","","",""],["2026-06","_논브랜드","189000","","0.3991","","","-0.0462"],["2026-07","달바","50427","0.2113","0.1266","-0.14","1.02","-0.2371"],["2026-07","헤라","42863","0.1796","0.1076","0.21","3.27","-0.0906"],["2026-07","자작나무","48434","0.2029","0.1216","-0.43","1.23","-0.1923"],["2026-07","AHC","52142","0.2185","0.1309","-0.33","-5.59","-0.2583"],["2026-07","닥터지","44793","0.1877","0.1125","0.69","0.07","-0.2681"],["2026-07","_비교(복수 브랜드)","0","","0.0","","",""],["2026-07","_논브랜드","159560","","0.4007","","","-0.0923"],["2026-08","달바","44956","0.2218","0.1347","1.05","-3.38","-0.2735"],["2026-08","헤라","39576","0.1953","0.1186","1.57","3.08","-0.1245"],["2026-08","자작나무","41011","0.2024","0.1229","-0.06","0.95","-0.2578"],["2026-08","AHC","37556","0.1853","0.1125","-3.32","-1.29","-0.3419"],["2026-08","닥터지","39569","0.1952","0.1185","0.76","0.65","-0.2583"],["2026-08","_비교(복수 브랜드)","0","","0.0","","",""],["2026-08","_논브랜드","131145","","0.3929","","","-0.1253"],["2026-09","달바","35413","0.2299","0.1412","0.81","-4.26","-0.2802"],["2026-09","헤라","34050","0.2211","0.1357","2.58","2.59","-0.0777"],["2026-09","자작나무","34350","0.223","0.1369","2.06","2.82","-0.1671"],["2026-09","AHC","21855","0.1419","0.0871","-4.34","-1.16","-0.3505"],["2026-09","닥터지","28366","0.1842","0.1131","-1.11","0.01","-0.2198"],["2026-09","_비교(복수 브랜드)","0","","0.0","","",""],["2026-09","_논브랜드","96846","","0.386","","","-0.0371"]],"types":["text","tag","num","share","share","dec2","dec2","pct"],"sort":0}]</script>
 <script>
 (function(){
   var T=JSON.parse(document.getElementById("data").textContent);

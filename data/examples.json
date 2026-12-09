@@ -35,16 +35,16 @@
   "map-your-market": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
-    "credits": 8464,
+    "credits": 6429,
     "request": "선크림 키워드 유니버스 만들어줘",
-    "calls": "시드 all 100 · intent_finder 3회 5,600(절단 확인용 1회 포함) · ads_metrics 1,444 · 추세 all 1,320"
+    "calls": "intent_finder 2회 4,100 · keyword_info 4회 2,329"
   },
   "separate-buyers-from-browsers": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
     "credits": 1984,
     "request": "선크림 검색 중 살 사람 비중 알려줘",
@@ -53,16 +53,16 @@
   "spot-trends": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
-    "credits": 120,
+    "credits": 142,
     "request": "선크림 요즘 뜨는 키워드 찾아줘",
-    "calls": "trend_finder 1회 80 · keyword_info 2회 40"
+    "calls": "trend_finder 1회 82 · keyword_info 2회 60"
   },
   "compare-markets-across-countries": {
     "seed": "선크림",
     "gl": "kr·us·jp",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
     "credits": 189,
     "request": "선크림 한국·미국·일본 시장 비교해줘",
@@ -71,65 +71,65 @@
   "benchmark-competitors": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
-    "credits": 715,
+    "credits": 785,
     "request": "선크림 브랜드 5개 월별 점유율 비교해줘",
-    "calls": "keyword_info 2회 715"
+    "calls": "keyword_info 2회 785"
   },
   "validate-product-ideas": {
     "seed": "무기자차 톤업 선스틱",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
-    "credits": 574,
+    "credits": 561,
     "request": "\"무기자차 톤업 선스틱\" 수요 있을까?",
-    "calls": "keyword_info 3회 300 · intent_finder 6회 274"
+    "calls": "keyword_info 3회 309 · intent_finder 6회 252"
   },
   "decode-search-intent": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
-    "credits": 1739,
+    "credits": 1818,
     "request": "선크림 검색 의도 분석해줘",
-    "calls": "intent_finder 3회 690 · keyword_info 2회 1,049"
+    "calls": "keyword_info 2회 1,128 · intent_finder 3회 690"
   },
   "find-customer-needs": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
-    "credits": 3023,
+    "credits": 3014,
     "request": "선크림 고객 불편·니즈 찾아줘",
-    "calls": "keyword_info 4회 1,589 · intent_finder 13회 1,434"
+    "calls": "keyword_info 4회 1,594 · intent_finder 13회 1,420"
   },
   "track-search-share": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
-    "credits": 5506,
+    "credits": 5455,
     "request": "선크림 브랜드 검색 점유율 뽑아줘",
-    "calls": "intent_finder 8회 1,708 · keyword_info 2회 3,798"
+    "calls": "keyword_info 2회 3,731 · intent_finder 8회 1,724"
   },
   "discover-sub-markets": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
-    "credits": 4957,
+    "credits": 4960,
     "request": "선크림 주변 하위 시장 찾아줘",
-    "calls": "keyword_info 3회 149 · cluster_finder 2회 4,808"
+    "calls": "cluster_finder 2회 4,860 · keyword_info 2회 100"
   },
   "trace-search-journey": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-09-30",
+    "date": "2026-12-09",
     "server": "운영",
-    "credits": 2825,
+    "credits": 3195,
     "request": "선크림 검색 앞뒤로 뭘 찾는지 보여줘",
-    "calls": "keyword_info 1회 5 · path_finder 2회 2,820"
+    "calls": "path_finder 3회 3,190 · keyword_info 1회 5"
   },
   "plug-into-your-ai-agents": {
     "seed": "",

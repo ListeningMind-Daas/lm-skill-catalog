@@ -30,26 +30,33 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <div class="eyebrow">trace-search-journey · 실행 결과</div>
 <h1>선크림·선스틱 검색 여정</h1>
 <div class="q">“선크림 검색 앞뒤로 뭘 찾는지 보여줘”</div>
-<div class="meta">운영 서버 실측 · 이번 생성 크레딧 <b>2,825</b> (응답 cost_detail 합) · 호출 3건</div>
-<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="r0">여정 리포트</button><button role="tab" aria-selected="false" data-tab="r1">스킬 원문 요약</button><button role="tab" aria-selected="false" data-tab="t0">앞뒤 전이 (68)</button><button role="tab" aria-selected="false" data-tab="t1">두 걸음 흐름 (15)</button><button role="tab" aria-selected="false" data-tab="t2">경로 속 키워드 (67)</button></div>
-<section class="panel md" id="p-r0"><h1>선크림 검색 앞뒤로 무엇을 찾는가 — 세션 인접 검색 여정 (한국)</h1>
+<div class="meta">운영 서버 실측 · 이번 생성 크레딧 <b>3,195</b> (응답 cost_detail 합) · 호출 4건</div>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="r0">여정 리포트</button><button role="tab" aria-selected="false" data-tab="r1">스킬 원문 요약</button><button role="tab" aria-selected="false" data-tab="t0">앞뒤 전이 (78)</button><button role="tab" aria-selected="false" data-tab="t1">두 걸음 흐름 (20)</button><button role="tab" aria-selected="false" data-tab="t2">경로 속 키워드 (73)</button></div>
+<section class="panel md" id="p-r0"><h1>선크림 검색 앞뒤로 무엇을 찾는가: 세션 인접 검색 여정 (한국)</h1>
 <blockquote>
-<p>질문: «선크림 검색 앞뒤로 뭘 찾는지 보여줘»<br>시장: 한국(gl=kr) · 조회일 2026-09-30 · 데이터 시점 <code>time_point</code> = curr (조회 시점의 최신 월 단위 스냅샷 — 실시간이 아니다) [실제 데이터]<br>도구: trace-search-journey v0.2.1 (lm-skills 1.6.0) · 운영 서버</p>
+<p>질문: «선크림 검색 앞뒤로 뭘 찾는지 보여줘»<br>시장: 한국(gl=kr) · 조회일 2026-12-09 · 데이터 시점 <code>time_point</code> = curr(조회 시점의 최신 월 단위 스냅샷, 실시간 아님) [실제 데이터]<br>도구: trace-search-journey v0.4.0 · 운영 서버</p>
 </blockquote>
-<p><strong>읽기 전에</strong> — 이 리포트는 같은 검색 세션 안에서 <strong>바로 앞뒤로 붙어 나온 검색어의 집계</strong>다. 한 사람의 구매 여정, 전환율, 이탈률, 며칠 뒤의 행동, 성·연령별 차이는 이 데이터에 없다. «A 다음에 B»는 반환된 경로에서 A 바로 뒤에 B가 붙은 경로 수이며, 사람이 A를 거쳐 B로 이동해 샀다는 뜻이 아니다. 검색은 관심 신호이지 구매가 아니다.</p>
+<p><strong>읽기 전에</strong></p>
+<ul>
+<li>이 리포트는 같은 검색 세션 안에서 바로 앞뒤로 붙어 나온 검색어를 센 집계입니다.</li>
+<li>한 사람의 구매 여정, 전환율, 이탈률, 며칠 뒤의 행동, 성·연령별 차이는 이 데이터에 없습니다.</li>
+<li>«A 다음에 B»는 반환된 경로에서 A 바로 뒤에 B가 붙은 경로 수이며, 사람이 A를 거쳐 B로 이동해 샀다는 뜻이 아닙니다.</li>
+</ul>
 <h2>1. 한눈에 보기</h2>
 <ul>
-<li><strong>선크림 바로 다음 검색</strong>은 세 갈래로 나뉜다 — «선크림 바르지마라» 5경로 · «선크림 추천» 5경로 · «선크림 종류» 5경로 (시드 뒤 인접 16건 중, 반환 20경로 기준) [실제 데이터 · 로컬 집계]. 고르는 검색(추천·종류)과 쓰는 법 검색(바르지마라→바르는법→지우는법)이 비슷한 비중으로 붙었다.</li>
-<li><strong>선스틱 바로 다음 검색</strong>은 «선스틱 선크림 차이» 13 · «선스틱 다이소» 10 · «선스틱 나무위키» 9경로 (시드 뒤 인접 33건 중, 반환 40경로 기준) [실제 데이터 · 로컬 집계]. 선스틱과 선크림의 차이를 확인하는 검색과 다이소 채널 검색이 앞에 섰다.</li>
-<li>선스틱 뒤 두 걸음: «선스틱 선크림 차이» → «선크림 추천» 13경로 · «선스틱 다이소» → «다이소 선크림» 10경로 · «선스틱 나무위키» → «선크림 추천» 9경로 [실제 데이터 · 로컬 집계]. 차이·백과 검색 다음 걸음이 모두 «선크림 추천»으로 모인다.</li>
-<li><strong>앞 검색</strong>은 표본이 작다 — 선크림 앞 인접 4건, 선스틱 앞 인접 7건. 선스틱 바로 앞에서 가장 많은 검색어는 «올리브영 선쿠션 추천»(5건)이다 (선쿠션·선팩트 추천에서 선스틱으로 붙는 경로) [실제 데이터 · 로컬 집계].</li>
-<li><strong>판정 보류</strong>: 두 시드 모두 반환 경로 수가 요청 limit에 닿았다(절단). 위 비중은 반환분 기준이며 «선크림 검색 앞뒤 전체»로 일반화하지 않는다. 두 시드의 limit이 달라(20·40) 서로 비중·순위를 나란히 비교하지 않는다 [가정].</li>
+<li>선크림 바로 다음 검색은 «선크림 추천»이 가장 많습니다. 시드 뒤 인접 24건 중 17경로(71%)이고 서로 다른 줄기 11개에 걸쳐 나옵니다 [실제 데이터 · 로컬 집계].</li>
+<li>선크림 뒤 두 번째 갈래는 «선크림 올리브 영» 7경로이며, 모두 한 줄기(서로 다른 줄기 1개)에서 갈라진 것이라 세션 빈도로 읽지 않습니다 [실제 데이터 · 로컬 집계].</li>
+<li>그 줄기의 다음 걸음은 «다이소 선크림» 7경로이고, 그 뒤에 사건·논란·디시·더쿠 같은 확인 검색이 갈라져 붙습니다 [실제 데이터]. 채널 검색 뒤에 평판 확인 검색이 이어지는 모양으로 보입니다(해석).</li>
+<li>선스틱 바로 다음 검색은 «남자 선스틱 추천» 13경로, «선스틱 순위» 9경로 순입니다(시드 뒤 인접 24건 중). 두 갈래 모두 다음 걸음은 «덱스 선스틱»입니다 [실제 데이터 · 로컬 집계].</li>
+<li>다만 선스틱 상위 두 갈래의 서로 다른 줄기는 각각 2개, 1개뿐이어서, 반환 경로가 소수의 줄기에 몰려 있습니다 [실제 데이터]. «가장 흔한 다음 검색»으로 단정하지 않습니다 [추정].</li>
+<li>앞 검색은 표본이 작습니다(선크림 앞 인접 6건, 선스틱 앞 인접 6건). 선크림 바로 앞은 «한국 일본 메이크업 차이» 3경로, 선스틱 바로 앞은 «선스프레이 얼굴» 3경로가 가장 많습니다 [실제 데이터 · 로컬 집계].</li>
+<li>세 시드 모두 반환 경로 수가 요청 limit에 닿아(절단) 위 비중은 반환분 기준입니다. 선크림·선스틱은 같은 limit(30)으로 불렀고, 파일럿 «선크림 추천»은 limit 10이라 두 시드와 나란히 비교하지 않습니다 [가정].</li>
 </ul>
 <h2>2. 시드별 바로 다음 · 바로 앞 검색</h2>
-<h3>선크림 (요청 limit 20 · 반환 20경로 · 절단 — 반환분 기준)</h3>
+<h3>선크림 (요청 limit 30 · 반환 30경로 · 절단, 반환분 기준)</h3>
 <ul>
-<li>경로 길이 3~5단계 · 시드 위치: 처음 16 · 중간 0 · 끝 4 [실제 데이터]</li>
-<li>응답 속 시드 표기: «썬크림» 20 [실제 데이터]</li>
+<li>경로 길이 3~5단계 · 시드 위치: 처음 24 · 중간 0 · 끝 6 [실제 데이터]</li>
+<li>공통 줄기(앞 3걸음, 정규화 표기): 서로 다른 줄기 17개 · 가장 큰 줄기 7/30경로 «선크림 → 선크림올리브영 → 다이소선크림» [실제 데이터 · 로컬 집계]</li>
 </ul>
 <table>
 <thead>
@@ -59,59 +66,51 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <th>단계 [추정]</th>
 <th align="right">인접 경로 수</th>
 <th align="right">방향 내 비중</th>
+<th align="right">서로 다른 줄기</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>바로 다음</td>
-<td>선크림 바르지마라</td>
-<td>사용·방법</td>
-<td align="right">5</td>
-<td align="right">31%</td>
-</tr>
-<tr>
-<td>바로 다음</td>
 <td>선크림 추천</td>
 <td>탐색·추천</td>
-<td align="right">5</td>
-<td align="right">31%</td>
+<td align="right">17</td>
+<td align="right">71%</td>
+<td align="right">11</td>
 </tr>
 <tr>
 <td>바로 다음</td>
-<td>선크림 종류</td>
-<td>탐색·추천</td>
-<td align="right">5</td>
-<td align="right">31%</td>
-</tr>
-<tr>
-<td>바로 다음</td>
-<td>선크림 pa++++</td>
-<td>속성·성분</td>
+<td>선크림 올리브 영</td>
+<td>구매·채널</td>
+<td align="right">7</td>
+<td align="right">29%</td>
 <td align="right">1</td>
-<td align="right">6%</td>
-</tr>
-<tr>
-<td>바로 앞</td>
-<td>식물나라 선 미스트</td>
-<td>제형</td>
-<td align="right">2</td>
-<td align="right">50%</td>
-</tr>
-<tr>
-<td>바로 앞</td>
-<td>어바웃미 선크림</td>
-<td>브랜드·제품명</td>
-<td align="right">1</td>
-<td align="right">25%</td>
 </tr>
 <tr>
 <td>바로 앞</td>
 <td>한국 일본 메이크업 차이</td>
 <td>비교·검증</td>
+<td align="right">3</td>
+<td align="right">50%</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>바로 앞</td>
+<td>키엘 아쿠아 젤 선크림</td>
+<td>브랜드·제품명</td>
+<td align="right">2</td>
+<td align="right">33%</td>
 <td align="right">1</td>
-<td align="right">25%</td>
+</tr>
+<tr>
+<td>바로 앞</td>
+<td>르네셀 선크림</td>
+<td>브랜드·제품명</td>
+<td align="right">1</td>
+<td align="right">17%</td>
+<td align="right">1</td>
 </tr>
 </tbody></table>
-<p>두 걸음 뒤까지 (시드 → 다음 → 그다음, 상위 5) [실제 데이터 · 로컬 집계]</p>
+<p>두 걸음 뒤까지(시드 → 다음 → 그다음, 상위 5) [실제 데이터 · 로컬 집계]</p>
 <table>
 <thead>
 <tr>
@@ -121,35 +120,35 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </tr>
 </thead>
 <tbody><tr>
-<td>선크림 종류</td>
-<td>유기자차 선크림</td>
+<td>선크림 올리브 영</td>
+<td>다이소 선크림</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>선크림 추천</td>
+<td>피부과 선크림 추천</td>
 <td align="right">4</td>
 </tr>
 <tr>
-<td>선크림 바르지마라</td>
-<td>선크림 바르는법</td>
-<td align="right">3</td>
+<td>선크림 추천</td>
+<td>민감성피부 선크림 추천</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>선크림 추천</td>
+<td>선크림 추천 순위</td>
+<td align="right">2</td>
 </tr>
 <tr>
 <td>선크림 추천</td>
 <td>선크림 추천 디시</td>
 <td align="right">1</td>
 </tr>
-<tr>
-<td>선크림 추천</td>
-<td>남자 선크림 추천 디시</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td>선크림 추천</td>
-<td>선크림 추천 #남자</td>
-<td align="right">1</td>
-</tr>
 </tbody></table>
-<h3>선스틱 (요청 limit 40 · 반환 40경로 · 절단 — 반환분 기준)</h3>
+<h3>선스틱 (요청 limit 30 · 반환 30경로 · 절단, 반환분 기준)</h3>
 <ul>
-<li>경로 길이 3~4단계 · 시드 위치: 처음 33 · 중간 0 · 끝 7 [실제 데이터]</li>
-<li>응답 속 시드 표기: «선스틱» 40 [실제 데이터]</li>
+<li>경로 길이 3~7단계 · 시드 위치: 처음 24 · 중간 0 · 끝 6 [실제 데이터]</li>
+<li>공통 줄기(앞 3걸음, 정규화 표기): 서로 다른 줄기 10개 · 가장 큰 줄기 12/30경로 «선스틱 → 남자선스틱추천 → 덱스선스틱» [실제 데이터 · 로컬 집계]</li>
 </ul>
 <table>
 <thead>
@@ -159,59 +158,67 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <th>단계 [추정]</th>
 <th align="right">인접 경로 수</th>
 <th align="right">방향 내 비중</th>
+<th align="right">서로 다른 줄기</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>바로 다음</td>
-<td>선스틱 선크림 차이</td>
-<td>비교·검증</td>
+<td>남자 선스틱 추천</td>
+<td>탐색·추천</td>
 <td align="right">13</td>
-<td align="right">39%</td>
+<td align="right">54%</td>
+<td align="right">2</td>
 </tr>
 <tr>
 <td>바로 다음</td>
-<td>선스틱 다이소</td>
-<td>구매·채널</td>
-<td align="right">10</td>
-<td align="right">30%</td>
-</tr>
-<tr>
-<td>바로 다음</td>
-<td>선스틱 나무위키</td>
-<td>비교·검증</td>
+<td>선스틱 순위</td>
+<td>탐색·추천</td>
 <td align="right">9</td>
-<td align="right">27%</td>
+<td align="right">38%</td>
+<td align="right">1</td>
 </tr>
 <tr>
 <td>바로 다음</td>
 <td>선스틱 추천</td>
 <td>탐색·추천</td>
-<td align="right">1</td>
-<td align="right">3%</td>
+<td align="right">2</td>
+<td align="right">8%</td>
+<td align="right">2</td>
 </tr>
 <tr>
 <td>바로 앞</td>
-<td>올리브영 선쿠션 추천</td>
-<td>구매·채널</td>
-<td align="right">5</td>
-<td align="right">71%</td>
+<td>선스프레이 얼굴</td>
+<td>제형</td>
+<td align="right">3</td>
+<td align="right">50%</td>
+<td align="right">2</td>
 </tr>
 <tr>
 <td>바로 앞</td>
-<td>선로션 선크림 차이</td>
-<td>비교·검증</td>
-<td align="right">1</td>
-<td align="right">14%</td>
-</tr>
-<tr>
-<td>바로 앞</td>
-<td>sunblock</td>
+<td>썬 팩트</td>
 <td>제형</td>
 <td align="right">1</td>
-<td align="right">14%</td>
+<td align="right">17%</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>바로 앞</td>
+<td>선크림 티어 리스트</td>
+<td>미분류</td>
+<td align="right">1</td>
+<td align="right">17%</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>바로 앞</td>
+<td>선스크린 선크림 차이</td>
+<td>비교·검증</td>
+<td align="right">1</td>
+<td align="right">17%</td>
+<td align="right">1</td>
 </tr>
 </tbody></table>
-<p>두 걸음 뒤까지 (시드 → 다음 → 그다음, 상위 5) [실제 데이터 · 로컬 집계]</p>
+<p>두 걸음 뒤까지(시드 → 다음 → 그다음, 상위 5) [실제 데이터 · 로컬 집계]</p>
 <table>
 <thead>
 <tr>
@@ -221,91 +228,153 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </tr>
 </thead>
 <tbody><tr>
-<td>선스틱 선크림 차이</td>
-<td>선크림 추천</td>
-<td align="right">13</td>
+<td>남자 선스틱 추천</td>
+<td>덱스 선스틱</td>
+<td align="right">12</td>
 </tr>
 <tr>
-<td>선스틱 다이소</td>
-<td>다이소 선크림</td>
-<td align="right">10</td>
-</tr>
-<tr>
-<td>선스틱 나무위키</td>
-<td>선크림 추천</td>
+<td>선스틱 순위</td>
+<td>덱스 선스틱</td>
 <td align="right">9</td>
+</tr>
+<tr>
+<td>남자 선스틱 추천</td>
+<td>오브제 선스틱</td>
+<td align="right">1</td>
 </tr>
 <tr>
 <td>선스틱 추천</td>
 <td>ahc 선스틱</td>
 <td align="right">1</td>
 </tr>
+<tr>
+<td>선스틱 추천</td>
+<td>토코보 선스틱</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+<h3>선크림 추천 (요청 limit 10 · 반환 10경로 · 절단, 반환분 기준 · 파일럿)</h3>
+<ul>
+<li>경로 길이 3~6단계 · 시드 위치: 처음 6 · 중간 0 · 끝 4 [실제 데이터]</li>
+<li>공통 줄기(앞 3걸음, 정규화 표기): 서로 다른 줄기 6개 · 가장 큰 줄기 4/10경로 «선크림추천 → 피부과선크림추천 → 디렉터파이선크림» [실제 데이터 · 로컬 집계]</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>방향</th>
+<th>검색어</th>
+<th>단계 [추정]</th>
+<th align="right">인접 경로 수</th>
+<th align="right">방향 내 비중</th>
+<th align="right">서로 다른 줄기</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>바로 다음</td>
+<td>피부과 선크림 추천</td>
+<td>탐색·추천</td>
+<td align="right">6</td>
+<td align="right">100%</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>바로 앞</td>
+<td>선크림</td>
+<td>미분류</td>
+<td align="right">4</td>
+<td align="right">100%</td>
+<td align="right">4</td>
+</tr>
+</tbody></table>
+<p>두 걸음 뒤까지(시드 → 다음 → 그다음, 상위 5) [실제 데이터 · 로컬 집계]</p>
+<table>
+<thead>
+<tr>
+<th>다음</th>
+<th>그다음</th>
+<th align="right">경로 수</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>피부과 선크림 추천</td>
+<td>디렉터파이 선크림</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>피부과 선크림 추천</td>
+<td>화장품 추천</td>
+<td align="right">2</td>
+</tr>
 </tbody></table>
 <h2>3. 단계로 묶어 보기 [추정 · 규칙 분류]</h2>
-<p>검색어를 단계 사전(정규식 규칙 7단계)으로 분류해 시드를 뺀 출현 경로 수를 합했다. 사전의 정의·순서를 바꾸면 숫자가 바뀐다 [가정]. 단계는 «고르는 순서»가 아니라 검색어 성격의 묶음이다.</p>
+<ul>
+<li>검색어를 단계 사전(정규식 규칙 7단계)으로 분류해 시드를 뺀 출현 경로 수를 합한 표입니다.</li>
+<li>사전의 정의·순서를 바꾸면 숫자가 바뀝니다 [가정]. 단계는 고르는 순서가 아니라 검색어 성격의 묶음입니다.</li>
+</ul>
 <table>
 <thead>
 <tr>
 <th>단계</th>
-<th align="right">선크림 (limit 20)</th>
-<th align="right">선스틱 (limit 40)</th>
+<th align="right">선크림 (limit 30)</th>
+<th align="right">선스틱 (limit 30)</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>사용·방법</td>
-<td align="right">14</td>
+<td align="right">1</td>
 <td align="right">0</td>
 </tr>
 <tr>
 <td>구매·채널</td>
-<td align="right">0</td>
-<td align="right">37</td>
+<td align="right">25</td>
+<td align="right">3</td>
 </tr>
 <tr>
 <td>비교·검증</td>
-<td align="right">2</td>
-<td align="right">23</td>
+<td align="right">3</td>
+<td align="right">7</td>
 </tr>
 <tr>
 <td>탐색·추천</td>
-<td align="right">17</td>
-<td align="right">45</td>
+<td align="right">31</td>
+<td align="right">48</td>
 </tr>
 <tr>
 <td>속성·성분</td>
-<td align="right">7</td>
-<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">3</td>
 </tr>
 <tr>
 <td>대상·상황</td>
 <td align="right">1</td>
-<td align="right">2</td>
+<td align="right">0</td>
 </tr>
 <tr>
 <td>제형</td>
-<td align="right">5</td>
-<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">40</td>
 </tr>
 <tr>
 <td>브랜드·제품명</td>
-<td align="right">2</td>
+<td align="right">8</td>
 <td align="right">0</td>
 </tr>
 <tr>
 <td>미분류</td>
-<td align="right">1</td>
-<td align="right">0</td>
+<td align="right">2</td>
+<td align="right">5</td>
 </tr>
 </tbody></table>
 <ul>
-<li>선크림 반환분에서는 탐색·추천과 사용·방법이 앞섰고, 선스틱 반환분에서는 탐색·추천·구매·채널(다이소·올리브영)·비교·검증이 앞섰다. limit이 달라 두 열의 크기를 비교하지 않는다 [추정].</li>
+<li>선크림 반환분에서는 탐색·추천(31)과 구매·채널(25)이 앞섭니다. 구매·채널 출현 25 중 20은 «선크림 → 선크림올리브영 → 다이소선크림» 줄기의 7경로에서 나옵니다 [추정].</li>
+<li>선스틱 반환분에서는 탐색·추천(48)과 제형(40)이 앞섭니다. 제형 출현은 «덱스 선스틱» «ahc 선스틱» «오브제 선스틱»처럼 제품명이 붙은 선스틱 검색이 사전의 «스틱» 규칙에 걸린 것입니다 [추정].</li>
 </ul>
 <h2>4. 숫자를 읽을 때의 주의</h2>
 <ul>
-<li>선크림: 반환 20경로 중 4경로가 같은 앞 세 걸음(«선크림 → 선크림종류 → 유기자차선크림», 정규화 표기)을 공유한다(뒤쪽만 갈라지거나 거기서 끝난다) [실제 데이터]. 반환 경로는 공통 줄기에서 끝만 갈라지는 형태가 많아, 인접 경로 수는 «세션 빈도»라기보다 «그 줄기 아래 갈래 수»에 가깝게 커질 수 있다 [추정].</li>
-<li>선스틱: 반환 40경로 중 13경로가 같은 앞 세 걸음(«선스틱 → 선스틱선크림차이 → 선크림추천», 정규화 표기)을 공유한다(뒤쪽만 갈라지거나 거기서 끝난다) [실제 데이터]. 반환 경로는 공통 줄기에서 끝만 갈라지는 형태가 많아, 인접 경로 수는 «세션 빈도»라기보다 «그 줄기 아래 갈래 수»에 가깝게 커질 수 있다 [추정].</li>
-<li>«선크림» 요청의 응답은 시드를 «썬크림» 20경로 표기로 돌려줬다 [실제 데이터]. 단계 사전의 변형치환(썬→선)으로 같은 검색어로 묶어 셌다 — 이 치환이 없으면 시드가 경로에서 한 번도 잡히지 않는다 [가정: 변형치환 규칙].</li>
-<li>경로의 끝은 이탈이 아니라 세션·데이터의 끝일 수 있어 이탈률을 계산하지 않았다.</li>
+<li>선크림: 반환 30경로 중 7경로가 같은 앞 세 걸음(«선크림 → 선크림올리브영 → 다이소선크림», 정규화 표기)을 공유합니다 [실제 데이터]. 이런 경우 인접 경로 수는 세션 빈도보다 그 줄기 아래 갈래 수에 가깝게 커질 수 있습니다 [추정].</li>
+<li>선스틱: 반환 30경로 중 12경로가 같은 앞 세 걸음(«선스틱 → 남자선스틱추천 → 덱스선스틱», 정규화 표기)을 공유합니다 [실제 데이터]. 이런 경우 인접 경로 수는 세션 빈도보다 그 줄기 아래 갈래 수에 가깝게 커질 수 있습니다 [추정].</li>
+<li>선크림 응답의 시드 표기는 모두 «선크림»이었고, 앞 검색 «키엘 썬크림»처럼 경로 안의 «썬» 표기는 단계 사전의 변형치환(썬→선)으로 묶어 셌습니다 [가정: 변형치환 규칙].</li>
+<li>경로의 끝은 이탈이 아니라 세션·데이터의 끝일 수 있어 이탈률을 계산하지 않았습니다.</li>
 </ul>
 <h2>5. 호출과 크레딧 (응답 cost_detail 합산)</h2>
 <table>
@@ -330,31 +399,41 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tr>
 <td align="right">2</td>
 <td>path_finder</td>
-<td>STEP 2 파일럿 선크림 limit 20</td>
-<td align="right">1500</td>
-<td align="right">1170</td>
-<td align="right">20</td>
+<td>STEP 2 파일럿 선크림 추천 limit 10</td>
+<td align="right">650</td>
+<td align="right">570</td>
+<td align="right">10</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td>path_finder</td>
-<td>STEP 3 본 호출 선스틱 limit 40 (계획 2290)</td>
-<td align="right">3250</td>
-<td align="right">1650</td>
-<td align="right">40</td>
+<td>STEP 3 본 호출 선크림 limit 30 (계획 1610)</td>
+<td align="right">1610</td>
+<td align="right">1490</td>
+<td align="right">30</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>path_finder</td>
+<td>STEP 3 본 호출 선스틱 limit 30 (계획 1610)</td>
+<td align="right">1610</td>
+<td align="right">1130</td>
+<td align="right">30</td>
 </tr>
 <tr>
 <td align="right"></td>
 <td></td>
 <td><strong>합계</strong></td>
 <td align="right"></td>
-<td align="right"><strong>2825</strong></td>
+<td align="right"><strong>3195</strong></td>
 <td align="right"></td>
 </tr>
 </tbody></table>
 <ul>
-<li>이번 분석 소진 2825크레딧 [실제 데이터] · 이 도구 상한 4,500 · 남은 1675. path_finder 과금은 <code>50 + 40 × 경로 안 고유 키워드 수</code>와 두 호출 모두 일치했다(선크림 고유 28 → 1170, 선스틱 고유 40 → 1650) [실제 데이터].</li>
-<li>계획 대비: 선스틱 계획 2290(파일럿 경로당 고유 키워드 비율 r=1.4 · limit 40) → 실측 1650 (실측 r=1.00) — 계획이 과대였다 [추정 → 실제 데이터].</li>
+<li>이번 분석 소진은 3,195크레딧입니다(상한 4,237 · 남은 1,042) [실제 데이터].</li>
+<li>path_finder 과금은 세 호출 모두 <code>50 + 40 × 경로 안 고유 키워드 수</code>와 같았습니다(선크림 고유 36 → 1490, 선스틱 고유 27 → 1130, 선크림 추천 고유 13 → 570) [실제 데이터].</li>
+<li>선크림 계획 1610(파일럿 비율 r=1.3 · limit 30) 대비 실측은 1490(실측 r=1.20)입니다. 계획이 실측보다 컸습니다 [추정 → 실제 데이터].</li>
+<li>선스틱 계획 1610(파일럿 비율 r=1.3 · limit 30) 대비 실측은 1130(실측 r=0.90)입니다. 계획이 실측보다 컸습니다 [추정 → 실제 데이터].</li>
 </ul>
 <h2>6. 출발 후보와 예산 결정</h2>
 <table>
@@ -364,86 +443,87 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <th>요청 표기</th>
 <th align="right">최근 3개월 평균 검색량(건)</th>
 <th>게이트 1,000</th>
-<th>도구 판정(5후보 계획)</th>
+<th>도구 판정</th>
 <th>이번 결정</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>선크림</td>
 <td>선크림</td>
-<td align="right">65186</td>
-<td>통과</td>
-<td>pilot_done</td>
-<td>파일럿(limit 20)으로 수집</td>
-</tr>
-<tr>
-<td>선크림 추천</td>
-<td>선크림 추천</td>
-<td align="right">39550</td>
+<td align="right">42,546</td>
 <td>통과</td>
 <td>call</td>
-<td>수집 범위 밖 — 호출 안 함</td>
-</tr>
-<tr>
-<td>무기자차 선크림</td>
-<td>무기자차 선크림</td>
-<td align="right">28773</td>
-<td>통과</td>
-<td>hold_budget</td>
-<td>수집 범위 밖 — 호출 안 함</td>
+<td>본 호출(limit 30)</td>
 </tr>
 <tr>
 <td>선스틱</td>
 <td>선스틱</td>
-<td align="right">27550</td>
+<td align="right">12,360</td>
 <td>통과</td>
-<td>hold_budget</td>
-<td>본 호출(limit 40)</td>
+<td>call</td>
+<td>본 호출(limit 30)</td>
+</tr>
+<tr>
+<td>선크림 추천</td>
+<td>선크림 추천</td>
+<td align="right">28,703</td>
+<td>통과</td>
+<td>pilot_done</td>
+<td>파일럿(limit 10)</td>
+</tr>
+<tr>
+<td>무기자차 선크림</td>
+<td>무기자차 선크림</td>
+<td align="right">17,206</td>
+<td>통과</td>
+<td>hold_not_selected</td>
+<td>수집 범위 밖</td>
 </tr>
 <tr>
 <td>아기 선크림</td>
 <td>아기 선크림</td>
-<td align="right">7613</td>
+<td align="right">3,780</td>
 <td>통과</td>
-<td>hold_budget</td>
-<td>수집 범위 밖 — 호출 안 함</td>
+<td>hold_not_selected</td>
+<td>수집 범위 밖</td>
 </tr>
 <tr>
 <td>썬크림</td>
-<td>—</td>
-<td align="right">68973</td>
+<td>없음</td>
+<td align="right">40,860</td>
 <td>통과</td>
 <td>hold_unrequested</td>
-<td>출발 후보 아님</td>
+<td>출발 후보 아님(표기변형)</td>
 </tr>
 <tr>
 <td>무기자차 썬크림</td>
-<td>—</td>
-<td align="right">7036</td>
+<td>없음</td>
+<td align="right">4,703</td>
 <td>통과</td>
 <td>hold_unrequested</td>
-<td>출발 후보 아님</td>
+<td>출발 후보 아님(표기변형)</td>
 </tr>
 </tbody></table>
 <ul>
-<li>검색량은 keyword_info <code>ads_metrics</code>의 <code>volume_avg</code> [실제 데이터] · 게이트 1,000은 도구 기본값 [가정].</li>
-<li>이번 수집 범위는 «선크림» 기본 + 예산이 허락하면 «선스틱»으로 정해져 있었다. 도구의 5후보 계획은 볼륨 순으로 «선크림 추천»을 본 호출로 골랐으나, 범위에 맞춰 선크림·선스틱 두 후보만으로 예산 게이트를 다시 돌려 선스틱을 불렀다(선스틱 계획 2,290 ≤ 남은 예산 3,325).</li>
-<li>선크림을 선스틱과 같은 limit 40으로 다시 부르는 것은 계획 2290 &gt; 선스틱 호출 뒤 남은 예산 1675보다 커서 하지 않았다 — 두 시드의 limit 불일치는 이 때문이다 [추정: 계획 비용].</li>
-<li>«썬크림»(요청하지 않은 변형 행, 검색량이 선크림보다 큼)은 출발 후보가 아니라 표기변형이다. path_finder는 선크림 요청에 이 표기로 경로를 돌려줬다.</li>
+<li>검색량은 keyword_info <code>ads_metrics</code>의 <code>volume_avg</code>입니다 [실제 데이터]. 게이트 1,000은 도구 기본값입니다 [가정].</li>
+<li>수집 범위는 «선크림» 기본에 «선스틱»을 더한 두 시드이며, 두 시드를 <code>--seeds 선크림,선스틱 --seeds-only</code>로 고정해 같은 본 limit으로 불렀습니다.</li>
+<li>파일럿은 고정 시드가 아닌 게이트 통과 후보 중 검색량이 가장 큰 «선크림 추천»을 limit 10으로 불렀습니다. 고정 시드가 파일럿 limit에 묶이지 않게 하려는 스킬 절차입니다.</li>
+<li>본 limit 30은 상한 4,237 안에서 두 시드 계획 합이 들어가고, r이 계획보다 커지는 경우에 대비해 여유를 남기는 값으로 정했습니다 [가정].</li>
+<li>«선크림 추천»을 본 limit으로 다시 부르는 계획 1610은 본 호출 계획 뒤 남는 예산 442보다 커서 다시 부르지 않았습니다 [추정: 계획 비용].</li>
 </ul>
 <h2>7. 라벨 규약</h2>
 <ul>
-<li>[실제 데이터] 경로 원본 · 인접 경로 수 · 시드 위치 · cost_detail · volume_avg</li>
+<li>[실제 데이터] 경로 원본 · 인접 경로 수 · 시드 위치 · 공통 줄기 수 · cost_detail · volume_avg</li>
 <li>[추정] 단계 분류·단계 분포(규칙 사전) · 계획 비용 · 경로 구조 해석</li>
-<li>[가정] 단계 정의와 순서 · 변형치환(썬→선, 올영→올리브영) · limit 20/40 · 볼륨 게이트 1,000</li>
+<li>[가정] 단계 정의와 순서 · 변형치환(썬→선, 올영→올리브영) · limit 10/30 · 볼륨 게이트 1,000 · 줄기 길이(앞 3걸음)</li>
 <li>[데이터 공백] 절단 너머의 경로 · 인구통계 · 구매·전환</li>
 </ul>
 <p>산출 파일: <code>out/journey_edges_sunscreen-kr.csv</code>(인접 전이) · <code>out/journey_nodes_sunscreen-kr.csv</code>(검색어별 출현) · <code>out/journey_next2_sunscreen-kr.csv</code>(두 걸음 순서) · <code>out/journey_summary_sunscreen-kr.md</code>(도구 요약) · <code>path_plan.csv</code>(예산 계획)</p>
 </section>
 <section class="panel md" id="p-r1" hidden><h1>검색 여정 요약 — sunscreen-kr</h1>
 <ul>
-<li>조회일: 2026-09-30 · 데이터 시점: <code>time_point</code> = curr (월 그레인 스냅샷 · 조회일과 다르다) [실제 데이터]</li>
-<li>이 표는 <strong>세션 인접 검색</strong>의 집계다. 개인 여정·구매·전환이 아니다.</li>
+<li>조회일: 2026-12-09 · 데이터 시점: <code>time_point</code> = curr (월 그레인 스냅샷 · 조회일과 다름) [실제 데이터]</li>
+<li>이 표는 <strong>세션 인접 검색</strong>의 집계입니다. 개인 여정·구매·전환이 아닙니다.</li>
 </ul>
 <h2>호출과 크레딧 [실제 데이터: 반환·절단·고유 키워드·실측 크레딧 · 추정: 식 재계산]</h2>
 <table>
@@ -465,41 +545,91 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <td>선크림</td>
 <td>kr</td>
 <td>curr</td>
-<td align="right">20</td>
-<td align="right">20</td>
-<td align="right">20</td>
+<td align="right">30</td>
+<td align="right">30</td>
+<td align="right">30</td>
 <td>예 — 반환분 기준</td>
-<td align="right">28</td>
-<td align="right">1170</td>
-<td align="right">1170</td>
+<td align="right">36</td>
+<td align="right">1490</td>
+<td align="right">1490</td>
 </tr>
 <tr>
 <td>선스틱</td>
 <td>kr</td>
 <td>curr</td>
-<td align="right">40</td>
-<td align="right">40</td>
-<td align="right">40</td>
+<td align="right">30</td>
+<td align="right">30</td>
+<td align="right">30</td>
 <td>예 — 반환분 기준</td>
-<td align="right">40</td>
-<td align="right">1650</td>
-<td align="right">1650</td>
+<td align="right">27</td>
+<td align="right">1130</td>
+<td align="right">1130</td>
+</tr>
+<tr>
+<td>선크림 추천</td>
+<td>kr</td>
+<td>curr</td>
+<td align="right">10</td>
+<td align="right">10</td>
+<td align="right">10</td>
+<td>예 — 반환분 기준</td>
+<td align="right">13</td>
+<td align="right">570</td>
+<td align="right">570</td>
 </tr>
 </tbody></table>
 <ul>
-<li>이번 분석 path_finder 소진(실측 합): 2820 [실제 데이터] · 식 재계산 합: 2820 [추정]</li>
-<li>⚠️ 요청 limit이 시드마다 다르다(20, 40) — 반환 규모가 달라 시드 간 비중·순위를 나란히 비교하지 않는다 [가정]</li>
-<li>⚠️ 절단: 선크림, 선스틱 — 반환 경로 수가 limit에 닿았다. 아래 비중은 <strong>반환분 기준</strong>이며 이 시드의 경로 전체로 일반화하지 않는다. limit을 올려도 수렴 여부는 비용을 치러야 알 수 있다.</li>
+<li>이번 분석 path_finder 소진(실측 합): 3190 [실제 데이터] · 식 재계산 합: 3190 [추정]</li>
+<li>⚠️ 요청 limit이 시드마다 다릅니다(10, 30). 반환 규모가 달라 시드 간 비중·순위를 나란히 비교하지 않습니다 [가정]</li>
+<li>⚠️ 절단: 선크림, 선스틱, 선크림 추천 . 반환 경로 수가 limit에 닿았습니다. 아래 비중은 <strong>반환분 기준</strong>이며 이 시드의 경로 전체로 일반화하지 않습니다. limit을 올려도 수렴 여부는 비용을 치러야 알 수 있습니다.</li>
 </ul>
 <h2>보류한 출발 후보 (path_plan.csv)</h2>
+<table>
+<thead>
+<tr>
+<th>후보</th>
+<th align="right">volume_avg</th>
+<th>판정</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>무기자차 선크림</td>
+<td align="right">17206</td>
+<td>hold_not_selected</td>
+<td>--seeds 밖 후보 — 이번 계획에서 부르지 않음(사용자 지정 범위)</td>
+</tr>
+<tr>
+<td>아기 선크림</td>
+<td align="right">3780</td>
+<td>hold_not_selected</td>
+<td>--seeds 밖 후보 — 이번 계획에서 부르지 않음(사용자 지정 범위)</td>
+</tr>
+<tr>
+<td>썬크림</td>
+<td align="right">40860</td>
+<td>hold_unrequested</td>
+<td>요청하지 않은 변형 행 — 출발 후보 아님</td>
+</tr>
+<tr>
+<td>무기자차 썬크림</td>
+<td align="right">4703</td>
+<td>hold_unrequested</td>
+<td>요청하지 않은 변형 행 — 출발 후보 아님</td>
+</tr>
+</tbody></table>
 <ul>
-<li>없음</li>
+<li>volume_avg는 [실제 데이터], 판정은 가정 (게이트·예산), 볼륨 없음·합쳐짐·미반환은 [데이터 공백]입니다. 비수기 조회라면 hold_volume 후보는 계절 탓일 수 있습니다</li>
 </ul>
 <h2>선크림</h2>
 <ul>
-<li><p>사용 경로 20 · 시드가 경로 안에 있는 경로 20 · 표기변형 인접(전이에서 제외) 0건 [실제 데이터 · 로컬 집계]</p>
+<li><p>사용 경로 30 · 시드가 경로 안에 있는 경로 30 · 표기변형 인접(전이에서 제외) 0건 [실제 데이터 · 로컬 집계]</p>
 </li>
-<li><p>시드 «선크림»(단계: 미분류) 자신은 아래 단계 분포·단계 간 전이에서 뺐다 — 출현 20경로. 시드 전후는 «바로 다음/앞 검색» 표로 본다</p>
+<li><p>공통 줄기(앞 3걸음, 정규화 표기): 서로 다른 줄기 17개 · 가장 큰 줄기 7/30경로 «선크림 → 선크림 올리브 영 → 다이소 선크림» [실제 데이터 · 로컬 집계]</p>
+</li>
+<li><p>⚠️ 경로 여러 개가 같은 줄기를 공유하고 끝만 갈라집니다. 인접 수(path_count)는 «세션 빈도»보다 «그 줄기 아래 갈래 수»로 커질 수 있습니다. 순위를 말할 때 CSV의 stem_count(그 인접이 나온 서로 다른 줄기 수)를 함께 봅니다 [추정]</p>
+</li>
+<li><p>시드 «선크림»(단계: 미분류) 자신은 아래 단계 분포·단계 간 전이에서 뺐습니다(출현 30경로). 시드 전후는 «바로 다음/앞 검색» 표로 봅니다</p>
 </li>
 </ul>
 <h3>단계 분포 (시드 제외 · 키워드 출현 경로 수 합 기준) [추정 · 규칙 분류]</h3>
@@ -512,38 +642,38 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>탐색·추천</td>
-<td align="right">17</td>
+<td align="right">31</td>
 </tr>
 <tr>
-<td>사용·방법</td>
-<td align="right">14</td>
-</tr>
-<tr>
-<td>속성·성분</td>
-<td align="right">7</td>
-</tr>
-<tr>
-<td>제형</td>
-<td align="right">5</td>
-</tr>
-<tr>
-<td>비교·검증</td>
-<td align="right">2</td>
+<td>구매·채널</td>
+<td align="right">25</td>
 </tr>
 <tr>
 <td>브랜드·제품명</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>비교·검증</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>미분류</td>
 <td align="right">2</td>
+</tr>
+<tr>
+<td>사용·방법</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>속성·성분</td>
+<td align="right">1</td>
 </tr>
 <tr>
 <td>대상·상황</td>
 <td align="right">1</td>
 </tr>
-<tr>
-<td>미분류</td>
-<td align="right">1</td>
-</tr>
 </tbody></table>
-<h3>단계 간 전이 상위 (시드가 낀 인접 20건 제외 · 남은 29건 기준) [추정 · 규칙 분류]</h3>
+<h3>단계 간 전이 상위 (시드가 낀 인접 30건 제외 · 남은 42건 기준) [추정 · 규칙 분류]</h3>
 <table>
 <thead>
 <tr>
@@ -553,54 +683,49 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </tr>
 </thead>
 <tbody><tr>
-<td>사용·방법 → 사용·방법</td>
-<td align="right">8</td>
-<td align="right">27.6%</td>
-</tr>
-<tr>
 <td>탐색·추천 → 탐색·추천</td>
-<td align="right">6</td>
-<td align="right">20.7%</td>
+<td align="right">14</td>
+<td align="right">33.3%</td>
 </tr>
 <tr>
-<td>탐색·추천 → 속성·성분</td>
-<td align="right">4</td>
-<td align="right">13.8%</td>
+<td>구매·채널 → 구매·채널</td>
+<td align="right">13</td>
+<td align="right">31.0%</td>
 </tr>
 <tr>
-<td>제형 → 제형</td>
-<td align="right">3</td>
-<td align="right">10.3%</td>
-</tr>
-<tr>
-<td>속성·성분 → 속성·성분</td>
-<td align="right">2</td>
-<td align="right">6.9%</td>
-</tr>
-<tr>
-<td>속성·성분 → 비교·검증</td>
-<td align="right">1</td>
-<td align="right">3.4%</td>
-</tr>
-<tr>
-<td>속성·성분 → 탐색·추천</td>
-<td align="right">1</td>
-<td align="right">3.4%</td>
-</tr>
-<tr>
-<td>사용·방법 → 대상·상황</td>
-<td align="right">1</td>
-<td align="right">3.4%</td>
-</tr>
-<tr>
-<td>대상·상황 → 사용·방법</td>
-<td align="right">1</td>
-<td align="right">3.4%</td>
+<td>탐색·추천 → 구매·채널</td>
+<td align="right">5</td>
+<td align="right">11.9%</td>
 </tr>
 <tr>
 <td>브랜드·제품명 → 브랜드·제품명</td>
+<td align="right">3</td>
+<td align="right">7.1%</td>
+</tr>
+<tr>
+<td>탐색·추천 → 브랜드·제품명</td>
+<td align="right">2</td>
+<td align="right">4.8%</td>
+</tr>
+<tr>
+<td>미분류 → 비교·검증</td>
+<td align="right">2</td>
+<td align="right">4.8%</td>
+</tr>
+<tr>
+<td>브랜드·제품명 → 사용·방법</td>
 <td align="right">1</td>
-<td align="right">3.4%</td>
+<td align="right">2.4%</td>
+</tr>
+<tr>
+<td>탐색·추천 → 속성·성분</td>
+<td align="right">1</td>
+<td align="right">2.4%</td>
+</tr>
+<tr>
+<td>대상·상황 → 비교·검증</td>
+<td align="right">1</td>
+<td align="right">2.4%</td>
 </tr>
 </tbody></table>
 <h3>시드 바로 다음 검색 상위 [실제 데이터 · 로컬 집계]</h3>
@@ -610,26 +735,19 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <th>키워드</th>
 <th>단계</th>
 <th align="right">인접 수</th>
+<th align="right">서로 다른 줄기</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>선크림 바르지마라</td>
-<td>사용·방법</td>
-<td align="right">5</td>
-</tr>
-<tr>
 <td>선크림 추천</td>
 <td>탐색·추천</td>
-<td align="right">5</td>
+<td align="right">17</td>
+<td align="right">11</td>
 </tr>
 <tr>
-<td>선크림 종류</td>
-<td>탐색·추천</td>
-<td align="right">5</td>
-</tr>
-<tr>
-<td>선크림 pa++++</td>
-<td>속성·성분</td>
+<td>선크림 올리브 영</td>
+<td>구매·채널</td>
+<td align="right">7</td>
 <td align="right">1</td>
 </tr>
 </tbody></table>
@@ -640,29 +758,37 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <th>키워드</th>
 <th>단계</th>
 <th align="right">인접 수</th>
+<th align="right">서로 다른 줄기</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>식물나라 선 미스트</td>
-<td>제형</td>
-<td align="right">2</td>
+<td>한국 일본 메이크업 차이</td>
+<td>비교·검증</td>
+<td align="right">3</td>
+<td align="right">3</td>
 </tr>
 <tr>
-<td>어바웃미 선크림</td>
+<td>키엘 아쿠아 젤 선크림</td>
 <td>브랜드·제품명</td>
+<td align="right">2</td>
 <td align="right">1</td>
 </tr>
 <tr>
-<td>한국 일본 메이크업 차이</td>
-<td>비교·검증</td>
+<td>르네셀 선크림</td>
+<td>브랜드·제품명</td>
+<td align="right">1</td>
 <td align="right">1</td>
 </tr>
 </tbody></table>
 <h2>선스틱</h2>
 <ul>
-<li><p>사용 경로 40 · 시드가 경로 안에 있는 경로 40 · 표기변형 인접(전이에서 제외) 1건 [실제 데이터 · 로컬 집계]</p>
+<li><p>사용 경로 30 · 시드가 경로 안에 있는 경로 30 · 표기변형 인접(전이에서 제외) 0건 [실제 데이터 · 로컬 집계]</p>
 </li>
-<li><p>시드 «선스틱»(단계: 제형) 자신은 아래 단계 분포·단계 간 전이에서 뺐다 — 출현 40경로. 시드 전후는 «바로 다음/앞 검색» 표로 본다</p>
+<li><p>공통 줄기(앞 3걸음, 정규화 표기): 서로 다른 줄기 10개 · 가장 큰 줄기 12/30경로 «선스틱 → 남자 선스틱 추천 → 덱스 선스틱» [실제 데이터 · 로컬 집계]</p>
+</li>
+<li><p>⚠️ 경로 여러 개가 같은 줄기를 공유하고 끝만 갈라집니다. 인접 수(path_count)는 «세션 빈도»보다 «그 줄기 아래 갈래 수»로 커질 수 있습니다. 순위를 말할 때 CSV의 stem_count(그 인접이 나온 서로 다른 줄기 수)를 함께 봅니다 [추정]</p>
+</li>
+<li><p>시드 «선스틱»(단계: 제형) 자신은 아래 단계 분포·단계 간 전이에서 뺐습니다(출현 30경로). 시드 전후는 «바로 다음/앞 검색» 표로 봅니다</p>
 </li>
 </ul>
 <h3>단계 분포 (시드 제외 · 키워드 출현 경로 수 합 기준) [추정 · 규칙 분류]</h3>
@@ -675,26 +801,30 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>탐색·추천</td>
-<td align="right">45</td>
-</tr>
-<tr>
-<td>구매·채널</td>
-<td align="right">37</td>
-</tr>
-<tr>
-<td>비교·검증</td>
-<td align="right">23</td>
+<td align="right">48</td>
 </tr>
 <tr>
 <td>제형</td>
-<td align="right">4</td>
+<td align="right">40</td>
 </tr>
 <tr>
-<td>대상·상황</td>
-<td align="right">2</td>
+<td>비교·검증</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>미분류</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>속성·성분</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>구매·채널</td>
+<td align="right">3</td>
 </tr>
 </tbody></table>
-<h3>단계 간 전이 상위 (시드가 낀 인접 40건 제외 · 남은 71건 기준) [추정 · 규칙 분류]</h3>
+<h3>단계 간 전이 상위 (시드가 낀 인접 30건 제외 · 남은 76건 기준) [추정 · 규칙 분류]</h3>
 <table>
 <thead>
 <tr>
@@ -704,49 +834,54 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </tr>
 </thead>
 <tbody><tr>
-<td>비교·검증 → 탐색·추천</td>
-<td align="right">22</td>
-<td align="right">31.0%</td>
-</tr>
-<tr>
-<td>구매·채널 → 구매·채널</td>
-<td align="right">19</td>
-<td align="right">26.8%</td>
-</tr>
-<tr>
-<td>탐색·추천 → 탐색·추천</td>
-<td align="right">18</td>
-<td align="right">25.4%</td>
-</tr>
-<tr>
-<td>탐색·추천 → 구매·채널</td>
-<td align="right">6</td>
-<td align="right">8.5%</td>
+<td>탐색·추천 → 제형</td>
+<td align="right">30</td>
+<td align="right">39.5%</td>
 </tr>
 <tr>
 <td>제형 → 탐색·추천</td>
-<td align="right">2</td>
-<td align="right">2.8%</td>
+<td align="right">12</td>
+<td align="right">15.8%</td>
 </tr>
 <tr>
-<td>탐색·추천 → 제형</td>
-<td align="right">1</td>
-<td align="right">1.4%</td>
+<td>탐색·추천 → 탐색·추천</td>
+<td align="right">6</td>
+<td align="right">7.9%</td>
 </tr>
 <tr>
-<td>대상·상황 → 비교·검증</td>
-<td align="right">1</td>
-<td align="right">1.4%</td>
+<td>제형 → 비교·검증</td>
+<td align="right">5</td>
+<td align="right">6.6%</td>
+</tr>
+<tr>
+<td>비교·검증 → 탐색·추천</td>
+<td align="right">5</td>
+<td align="right">6.6%</td>
+</tr>
+<tr>
+<td>제형 → 속성·성분</td>
+<td align="right">3</td>
+<td align="right">3.9%</td>
+</tr>
+<tr>
+<td>속성·성분 → 제형</td>
+<td align="right">3</td>
+<td align="right">3.9%</td>
 </tr>
 <tr>
 <td>구매·채널 → 제형</td>
-<td align="right">1</td>
-<td align="right">1.4%</td>
+<td align="right">3</td>
+<td align="right">3.9%</td>
 </tr>
 <tr>
-<td>대상·상황 → 탐색·추천</td>
-<td align="right">1</td>
-<td align="right">1.4%</td>
+<td>제형 → 제형</td>
+<td align="right">2</td>
+<td align="right">2.6%</td>
+</tr>
+<tr>
+<td>탐색·추천 → 구매·채널</td>
+<td align="right">2</td>
+<td align="right">2.6%</td>
 </tr>
 </tbody></table>
 <h3>시드 바로 다음 검색 상위 [실제 데이터 · 로컬 집계]</h3>
@@ -756,27 +891,26 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <th>키워드</th>
 <th>단계</th>
 <th align="right">인접 수</th>
+<th align="right">서로 다른 줄기</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>선스틱 선크림 차이</td>
-<td>비교·검증</td>
+<td>남자 선스틱 추천</td>
+<td>탐색·추천</td>
 <td align="right">13</td>
+<td align="right">2</td>
 </tr>
 <tr>
-<td>선스틱 다이소</td>
-<td>구매·채널</td>
-<td align="right">10</td>
-</tr>
-<tr>
-<td>선스틱 나무위키</td>
-<td>비교·검증</td>
+<td>선스틱 순위</td>
+<td>탐색·추천</td>
 <td align="right">9</td>
+<td align="right">1</td>
 </tr>
 <tr>
 <td>선스틱 추천</td>
 <td>탐색·추천</td>
-<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">2</td>
 </tr>
 </tbody></table>
 <h3>시드 바로 앞 검색 상위 [실제 데이터 · 로컬 집계]</h3>
@@ -786,22 +920,142 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <th>키워드</th>
 <th>단계</th>
 <th align="right">인접 수</th>
+<th align="right">서로 다른 줄기</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>올리브영 선쿠션 추천</td>
-<td>구매·채널</td>
-<td align="right">5</td>
+<td>선스프레이 얼굴</td>
+<td>제형</td>
+<td align="right">3</td>
+<td align="right">2</td>
 </tr>
 <tr>
-<td>선로션 선크림 차이</td>
+<td>썬 팩트</td>
+<td>제형</td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>선크림 티어 리스트</td>
+<td>미분류</td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>선스크린 선크림 차이</td>
+<td>비교·검증</td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+<h2>선크림 추천</h2>
+<ul>
+<li><p>사용 경로 10 · 시드가 경로 안에 있는 경로 10 · 표기변형 인접(전이에서 제외) 0건 [실제 데이터 · 로컬 집계]</p>
+</li>
+<li><p>공통 줄기(앞 3걸음, 정규화 표기): 서로 다른 줄기 6개 · 가장 큰 줄기 4/10경로 «선크림 추천 → 피부과 선크림 추천 → 디렉터파이 선크림» [실제 데이터 · 로컬 집계]</p>
+</li>
+<li><p>⚠️ 경로 여러 개가 같은 줄기를 공유하고 끝만 갈라집니다. 인접 수(path_count)는 «세션 빈도»보다 «그 줄기 아래 갈래 수»로 커질 수 있습니다. 순위를 말할 때 CSV의 stem_count(그 인접이 나온 서로 다른 줄기 수)를 함께 봅니다 [추정]</p>
+</li>
+<li><p>시드 «선크림 추천»(단계: 탐색·추천) 자신은 아래 단계 분포·단계 간 전이에서 뺐습니다(출현 10경로). 시드 전후는 «바로 다음/앞 검색» 표로 봅니다</p>
+</li>
+</ul>
+<h3>단계 분포 (시드 제외 · 키워드 출현 경로 수 합 기준) [추정 · 규칙 분류]</h3>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th align="right">출현 합</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>탐색·추천</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>브랜드·제품명</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>미분류</td>
+<td align="right">7</td>
+</tr>
+<tr>
 <td>비교·검증</td>
 <td align="right">1</td>
 </tr>
+</tbody></table>
+<h3>단계 간 전이 상위 (시드가 낀 인접 10건 제외 · 남은 17건 기준) [추정 · 규칙 분류]</h3>
+<table>
+<thead>
 <tr>
-<td>sunblock</td>
-<td>제형</td>
+<th>from → to</th>
+<th align="right">인접 수</th>
+<th align="right">비중</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>탐색·추천 → 브랜드·제품명</td>
+<td align="right">6</td>
+<td align="right">35.3%</td>
+</tr>
+<tr>
+<td>탐색·추천 → 탐색·추천</td>
+<td align="right">3</td>
+<td align="right">17.6%</td>
+</tr>
+<tr>
+<td>브랜드·제품명 → 탐색·추천</td>
+<td align="right">3</td>
+<td align="right">17.6%</td>
+</tr>
+<tr>
+<td>미분류 → 미분류</td>
+<td align="right">3</td>
+<td align="right">17.6%</td>
+</tr>
+<tr>
+<td>브랜드·제품명 → 브랜드·제품명</td>
 <td align="right">1</td>
+<td align="right">5.9%</td>
+</tr>
+<tr>
+<td>비교·검증 → 미분류</td>
+<td align="right">1</td>
+<td align="right">5.9%</td>
+</tr>
+</tbody></table>
+<h3>시드 바로 다음 검색 상위 [실제 데이터 · 로컬 집계]</h3>
+<table>
+<thead>
+<tr>
+<th>키워드</th>
+<th>단계</th>
+<th align="right">인접 수</th>
+<th align="right">서로 다른 줄기</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>피부과 선크림 추천</td>
+<td>탐색·추천</td>
+<td align="right">6</td>
+<td align="right">2</td>
+</tr>
+</tbody></table>
+<h3>시드 바로 앞 검색 상위 [실제 데이터 · 로컬 집계]</h3>
+<table>
+<thead>
+<tr>
+<th>키워드</th>
+<th>단계</th>
+<th align="right">인접 수</th>
+<th align="right">서로 다른 줄기</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>선크림</td>
+<td>미분류</td>
+<td align="right">4</td>
+<td align="right">4</td>
 </tr>
 </tbody></table>
 <h2>라벨</h2>
@@ -810,26 +1064,27 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <li>[추정] 단계 분류(단계 사전 규칙) · 단계 분포 · 단계 간 전이</li>
 <li>[가정] 단계 정의와 순서 · 변형치환 규칙 · limit · 볼륨 게이트</li>
 <li>[데이터 공백] 빈 응답 · 시드 미포함 경로 · 방향별 인접 없음</li>
+<li>공통 줄기 수·stem_count는 [실제 데이터 · 로컬 집계], 줄기 길이(앞 걸음 수)는 [가정]</li>
 </ul>
 </section>
 <section class="panel" id="p-t0" hidden data-table="0">
- <div class="tools"><input type="search" placeholder="앞 검색 검색"><select data-f="2"><option value="">출발 전체</option><option>선스틱</option><option>선크림</option></select><select data-f="3"><option value="">위치 전체</option><option>post_seed</option><option>pre_seed</option></select><span class="count"></span></div>
+ <div class="tools"><input type="search" placeholder="앞 검색 검색"><select data-f="2"><option value="">출발 전체</option><option>선스틱</option><option>선크림</option><option>선크림 추천</option></select><select data-f="3"><option value="">위치 전체</option><option>post_seed</option><option>pre_seed</option></select><span class="count"></span></div>
  <div class="scroll"><table class="u"><thead><tr><th data-k="0">앞 검색</th><th data-k="1">뒤 검색</th><th data-k="2">출발</th><th data-k="3">위치</th><th data-k="4">앞 단계</th><th data-k="5">뒤 단계</th><th data-k="6" class="n">경로 수</th><th data-k="7" class="n">방향 내 비중</th></tr></thead><tbody></tbody></table></div>
- <p class="foot">path_finder 세션 인접 경로(선크림 limit 20 · 선스틱 limit 40, 둘 다 절단) — 비중은 돌려받은 경로 기준. 원본: out/journey_edges_sunscreen-kr.csv</p>
+ <p class="foot">path_finder 세션 인접 경로(선크림 · 선스틱 limit 30, 둘 다 절단) — 비중은 돌려받은 경로 기준. 원본: out/journey_edges_sunscreen-kr.csv</p>
 </section>
 <section class="panel" id="p-t1" hidden data-table="1">
- <div class="tools"><input type="search" placeholder="다음 검색 검색"><select data-f="2"><option value="">출발 전체</option><option>선스틱</option><option>선크림</option></select><span class="count"></span></div>
+ <div class="tools"><input type="search" placeholder="다음 검색 검색"><select data-f="2"><option value="">출발 전체</option><option>선스틱</option><option>선크림</option><option>선크림 추천</option></select><span class="count"></span></div>
  <div class="scroll"><table class="u"><thead><tr><th data-k="0">다음 검색</th><th data-k="1">그다음 검색</th><th data-k="2">출발</th><th data-k="3" class="n">경로 수</th></tr></thead><tbody></tbody></table></div>
  <p class="foot"> 원본: out/journey_next2_sunscreen-kr.csv</p>
 </section>
 <section class="panel" id="p-t2" hidden data-table="2">
- <div class="tools"><input type="search" placeholder="키워드 검색"><select data-f="1"><option value="">출발 전체</option><option>선스틱</option><option>선크림</option></select><select data-f="2"><option value="">단계 전체</option><option>구매·채널</option><option>대상·상황</option><option>미분류</option><option>브랜드·제품명</option><option>비교·검증</option><option>사용·방법</option><option>속성·성분</option><option>제형</option><option>탐색·추천</option></select><span class="count"></span></div>
+ <div class="tools"><input type="search" placeholder="키워드 검색"><select data-f="1"><option value="">출발 전체</option><option>선스틱</option><option>선크림</option><option>선크림 추천</option></select><select data-f="2"><option value="">단계 전체</option><option>구매·채널</option><option>대상·상황</option><option>미분류</option><option>브랜드·제품명</option><option>비교·검증</option><option>사용·방법</option><option>속성·성분</option><option>제형</option><option>탐색·추천</option></select><span class="count"></span></div>
  <div class="scroll"><table class="u"><thead><tr><th data-k="0">키워드</th><th data-k="1">출발</th><th data-k="2">단계</th><th data-k="3" class="n">등장 경로</th><th data-k="4" class="n">경로 비중</th><th data-k="5" class="n">시드 앞</th><th data-k="6" class="n">시드 뒤</th></tr></thead><tbody></tbody></table></div>
  <p class="foot"> 원본: out/journey_nodes_sunscreen-kr.csv</p>
 </section>
-<p class="foot">trace-search-journey 스킬 산출물을 그대로 옮긴 페이지 — 수치는 스킬 스크립트와 응답 원장에서 나왔다. 동봉 파일: stages.json · out/journey_edges_sunscreen-kr.csv · out/journey_nodes_sunscreen-kr.csv · path_plan.csv · request.md</p>
+<p class="foot">trace-search-journey 스킬 산출물을 그대로 옮긴 페이지 — 수치는 스킬 스크립트와 응답 원장에서 나왔습니다. 동봉 파일: stages.json · out/journey_edges_sunscreen-kr.csv · out/journey_nodes_sunscreen-kr.csv · path_plan.csv · request.md</p>
 </div>
-<script type="application/json" id="data">[{"rows":[["썬크림","선크림 바르지마라","선크림","post_seed","미분류","사용·방법","5","0.102"],["썬크림","선크림 추천","선크림","post_seed","미분류","탐색·추천","5","0.102"],["썬크림","선크림 종류","선크림","post_seed","미분류","탐색·추천","5","0.102"],["선크림 종류","유기자차 선크림","선크림","post_seed","탐색·추천","속성·성분","4","0.0816"],["선크림 바르지마라","선크림 바르는법","선크림","post_seed","사용·방법","사용·방법","3","0.0612"],["선크림 바르는법","선크림 지우는법","선크림","post_seed","사용·방법","사용·방법","2","0.0408"],["식물나라 선스프레이","식물나라 선 미스트","선크림","pre_seed","제형","제형","2","0.0408"],["식물나라 선 미스트","썬크림","선크림","pre_seed","제형","미분류","2","0.0408"],["선크림 추천","선크림 추천 디시","선크림","post_seed","탐색·추천","탐색·추천","1","0.0204"],["선크림 추천","남자 선크림 추천 디시","선크림","post_seed","탐색·추천","탐색·추천","1","0.0204"],["선크림 추천","선크림 추천 #남자","선크림","post_seed","탐색·추천","탐색·추천","1","0.0204"],["유기자차 선크림","무기자차 유기자차 차이","선크림","post_seed","속성·성분","비교·검증","1","0.0204"],["선크림 지우는법","선크림 세안","선크림","post_seed","사용·방법","사용·방법","1","0.0204"],["유기자차 선크림","무기자차 선크림 추천","선크림","post_seed","속성·성분","탐색·추천","1","0.0204"],["선크림 추천","건성 선크림 추천","선크림","post_seed","탐색·추천","탐색·추천","1","0.0204"],["유기자차 선크림","혼합자차 선크림","선크림","post_seed","속성·성분","속성·성분","1","0.0204"],["선크림 바르지마라","실내 선크림","선크림","post_seed","사용·방법","대상·상황","1","0.0204"],["실내 선크림","썬크림 안 바르면","선크림","post_seed","대상·상황","사용·방법","1","0.0204"],["썬크림 안 바르면","선크림 매일 바르면","선크림","post_seed","사용·방법","사용·방법","1","0.0204"],["선크림 종류","무기자차 선크림 추천","선크림","post_seed","탐색·추천","탐색·추천","1","0.0204"],["썬크림","선크림 pa++++","선크림","post_seed","미분류","속성·성분","1","0.0204"],["선크림 pa++++","spf 50 ++","선크림","post_seed","속성·성분","속성·성분","1","0.0204"],["선크림 추천","선크림 추천더쿠","선크림","post_seed","탐색·추천","탐색·추천","1","0.0204"],["선크림 바르지마라","선크림 지우는법","선크림","post_seed","사용·방법","사용·방법","1","0.0204"],["어바웃미","어바웃미 선크림","선크림","pre_seed","브랜드·제품명","브랜드·제품명","1","0.0204"],["어바웃미 선크림","썬크림","선크림","pre_seed","브랜드·제품명","미분류","1","0.0204"],["일본 화장","한국 일본 메이크업 차이","선크림","pre_seed","미분류","비교·검증","1","0.0204"],["한국 일본 메이크업 차이","썬크림","선크림","pre_seed","비교·검증","미분류","1","0.0204"],["자외선 차단 스프레이","식물나라 선스프레이","선크림","pre_seed","제형","제형","1","0.0204"],["선스틱","선스틱 선크림 차이","선스틱","post_seed","제형","비교·검증","13","0.1171"],["선스틱 선크림 차이","선크림 추천","선스틱","post_seed","비교·검증","탐색·추천","13","0.1171"],["선스틱","선스틱 다이소","선스틱","post_seed","제형","구매·채널","10","0.0901"],["선스틱 다이소","다이소 선크림","선스틱","post_seed","구매·채널","구매·채널","10","0.0901"],["선스틱","선스틱 나무위키","선스틱","post_seed","제형","비교·검증","9","0.0811"],["선스틱 나무위키","선크림 추천","선스틱","post_seed","비교·검증","탐색·추천","9","0.0811"],["올리브영 선쿠션 추천","선스틱","선스틱","pre_seed","구매·채널","제형","5","0.045"],["선쿠션 추천","올리브영 선쿠션 추천","선스틱","pre_seed","탐색·추천","구매·채널","3","0.027"],["선크림 추천","선크림 추천 순위","선스틱","post_seed","탐색·추천","탐색·추천","2","0.018"],["선크림 추천","여자 선크림 추천","선스틱","post_seed","탐색·추천","탐색·추천","2","0.018"],["선크림 추천","선크림 추천더쿠","선스틱","post_seed","탐색·추천","탐색·추천","2","0.018"],["선크림 추천","남자 선크림 추천 디시","선스틱","post_seed","탐색·추천","탐색·추천","2","0.018"],["선크림 추천","선크림 추천 #남자","선스틱","post_seed","탐색·추천","탐색·추천","2","0.018"],["선크림 추천","선크림 추천 올리브 영","선스틱","post_seed","탐색·추천","구매·채널","2","0.018"],["선크림 추천","선크림 추천 디시","선스틱","post_seed","탐색·추천","탐색·추천","2","0.018"],["선크림 추천","건성 선크림 추천","선스틱","post_seed","탐색·추천","탐색·추천","2","0.018"],["선스틱","선스틱 추천","선스틱","post_seed","제형","탐색·추천","1","0.009"],["선스틱 추천","ahc 선스틱","선스틱","post_seed","탐색·추천","제형","1","0.009"],["다이소 선크림","다이 소 선크림 논란","선스틱","post_seed","구매·채널","구매·채널","1","0.009"],["다이소 선크림","다이소 워터프루프 선크림","선스틱","post_seed","구매·채널","구매·채널","1","0.009"],["다이소 선크림","다이소 선크림 후기","선스틱","post_seed","구매·채널","구매·채널","1","0.009"],["다이소 선크림","다이소 선크림 유튜버","선스틱","post_seed","구매·채널","구매·채널","1","0.009"],["다이소 선크림","다이 소 선크림 민 동성","선스틱","post_seed","구매·채널","구매·채널","1","0.009"],["다이소 선크림","다이소 선크림 추천 디시","선스틱","post_seed","구매·채널","구매·채널","1","0.009"],["다이소 선크림","다이소 선크림 무기자차","선스틱","post_seed","구매·채널","구매·채널","1","0.009"],["다이소 선크림","다이 소 선크림 사건","선스틱","post_seed","구매·채널","구매·채널","1","0.009"],["다이소 선크림","다이 소 선크림 저격","선스틱","post_seed","구매·채널","구매·채널","1","0.009"],["선크림 추천","피부과 선크림 추천","선스틱","post_seed","탐색·추천","탐색·추천","1","0.009"],["선크림 추천","선크림 추천 무기 자차","선스틱","post_seed","탐색·추천","탐색·추천","1","0.009"],["선크림 추천","자외선 차단 선크림 추천","선스틱","post_seed","탐색·추천","탐색·추천","1","0.009"],["선크림 추천","명품 선크림 추천","선스틱","post_seed","탐색·추천","탐색·추천","1","0.009"],["스포츠 썬크림","선로션 선크림 차이","선스틱","pre_seed","대상·상황","비교·검증","1","0.009"],["선로션 선크림 차이","선스틱","선스틱","pre_seed","비교·검증","제형","1","0.009"],["선크림 아마존","sunblock","선스틱","pre_seed","구매·채널","제형","1","0.009"],["sunblock","선스틱","선스틱","pre_seed","제형","제형","1","0.009"],["남자 썬크림쿠션","선쿠션 추천","선스틱","pre_seed","대상·상황","탐색·추천","1","0.009"],["팩트 선크림","선쿠션 추천","선스틱","pre_seed","제형","탐색·추천","1","0.009"],["선팩트 추천","올리브영 선쿠션 추천","선스틱","pre_seed","탐색·추천","구매·채널","1","0.009"],["썬팩트","선쿠션 추천","선스틱","pre_seed","제형","탐색·추천","1","0.009"]],"types":["text","text","tag","text","text","text","num","share"],"sort":6},{"rows":[["선크림 종류","유기자차 선크림","선크림","4"],["선크림 바르지마라","선크림 바르는법","선크림","3"],["선크림 추천","선크림 추천 디시","선크림","1"],["선크림 추천","남자 선크림 추천 디시","선크림","1"],["선크림 추천","선크림 추천 #남자","선크림","1"],["선크림 추천","건성 선크림 추천","선크림","1"],["선크림 바르지마라","실내 선크림","선크림","1"],["선크림 종류","무기자차 선크림 추천","선크림","1"],["선크림 pa++++","spf 50 ++","선크림","1"],["선크림 추천","선크림 추천더쿠","선크림","1"],["선크림 바르지마라","선크림 지우는법","선크림","1"],["선스틱 선크림 차이","선크림 추천","선스틱","13"],["선스틱 다이소","다이소 선크림","선스틱","10"],["선스틱 나무위키","선크림 추천","선스틱","9"],["선스틱 추천","ahc 선스틱","선스틱","1"]],"types":["text","text","tag","num"],"sort":3},{"rows":[["썬크림","선크림","미분류","20","1.0","0","0"],["선크림 바르지마라","선크림","사용·방법","5","0.25","0","5"],["선크림 추천","선크림","탐색·추천","5","0.25","0","5"],["선크림 종류","선크림","탐색·추천","5","0.25","0","5"],["유기자차 선크림","선크림","속성·성분","4","0.2","0","4"],["선크림 바르는법","선크림","사용·방법","3","0.15","0","3"],["선크림 지우는법","선크림","사용·방법","3","0.15","0","3"],["무기자차 선크림 추천","선크림","탐색·추천","2","0.1","0","2"],["식물나라 선스프레이","선크림","제형","2","0.1","2","0"],["식물나라 선 미스트","선크림","제형","2","0.1","2","0"],["선크림 추천 디시","선크림","탐색·추천","1","0.05","0","1"],["남자 선크림 추천 디시","선크림","탐색·추천","1","0.05","0","1"],["선크림 추천 #남자","선크림","탐색·추천","1","0.05","0","1"],["무기자차 유기자차 차이","선크림","비교·검증","1","0.05","0","1"],["선크림 세안","선크림","사용·방법","1","0.05","0","1"],["건성 선크림 추천","선크림","탐색·추천","1","0.05","0","1"],["혼합자차 선크림","선크림","속성·성분","1","0.05","0","1"],["실내 선크림","선크림","대상·상황","1","0.05","0","1"],["썬크림 안 바르면","선크림","사용·방법","1","0.05","0","1"],["선크림 매일 바르면","선크림","사용·방법","1","0.05","0","1"],["선크림 pa++++","선크림","속성·성분","1","0.05","0","1"],["spf 50 ++","선크림","속성·성분","1","0.05","0","1"],["선크림 추천더쿠","선크림","탐색·추천","1","0.05","0","1"],["어바웃미","선크림","브랜드·제품명","1","0.05","1","0"],["어바웃미 선크림","선크림","브랜드·제품명","1","0.05","1","0"],["일본 화장","선크림","미분류","1","0.05","1","0"],["한국 일본 메이크업 차이","선크림","비교·검증","1","0.05","1","0"],["자외선 차단 스프레이","선크림","제형","1","0.05","1","0"],["선스틱","선스틱","제형","40","1.0","0","0"],["선크림 추천","선스틱","탐색·추천","22","0.55","0","22"],["선스틱 선크림 차이","선스틱","비교·검증","13","0.325","0","13"],["선스틱 다이소","선스틱","구매·채널","10","0.25","0","10"],["다이소 선크림","선스틱","구매·채널","10","0.25","0","10"],["선스틱 나무위키","선스틱","비교·검증","9","0.225","0","9"],["올리브영 선쿠션 추천","선스틱","구매·채널","5","0.125","5","0"],["선쿠션 추천","선스틱","탐색·추천","3","0.075","3","0"],["선크림 추천 순위","선스틱","탐색·추천","2","0.05","0","2"],["여자 선크림 추천","선스틱","탐색·추천","2","0.05","0","2"],["선크림 추천더쿠","선스틱","탐색·추천","2","0.05","0","2"],["남자 선크림 추천 디시","선스틱","탐색·추천","2","0.05","0","2"],["선크림 추천 #남자","선스틱","탐색·추천","2","0.05","0","2"],["선크림 추천 올리브 영","선스틱","구매·채널","2","0.05","0","2"],["선크림 추천 디시","선스틱","탐색·추천","2","0.05","0","2"],["건성 선크림 추천","선스틱","탐색·추천","2","0.05","0","2"],["선스틱 추천","선스틱","탐색·추천","1","0.025","0","1"],["ahc 선스틱","선스틱","제형","1","0.025","0","1"],["다이 소 선크림 논란","선스틱","구매·채널","1","0.025","0","1"],["다이소 워터프루프 선크림","선스틱","구매·채널","1","0.025","0","1"],["다이소 선크림 후기","선스틱","구매·채널","1","0.025","0","1"],["다이소 선크림 유튜버","선스틱","구매·채널","1","0.025","0","1"],["다이 소 선크림 민 동성","선스틱","구매·채널","1","0.025","0","1"],["다이소 선크림 추천 디시","선스틱","구매·채널","1","0.025","0","1"],["다이소 선크림 무기자차","선스틱","구매·채널","1","0.025","0","1"],["다이 소 선크림 사건","선스틱","구매·채널","1","0.025","0","1"],["다이 소 선크림 저격","선스틱","구매·채널","1","0.025","0","1"],["피부과 선크림 추천","선스틱","탐색·추천","1","0.025","0","1"],["선크림 추천 무기 자차","선스틱","탐색·추천","1","0.025","0","1"],["자외선 차단 선크림 추천","선스틱","탐색·추천","1","0.025","0","1"],["명품 선크림 추천","선스틱","탐색·추천","1","0.025","0","1"],["스포츠 썬크림","선스틱","대상·상황","1","0.025","1","0"],["선로션 선크림 차이","선스틱","비교·검증","1","0.025","1","0"],["선크림 아마존","선스틱","구매·채널","1","0.025","1","0"],["sunblock","선스틱","제형","1","0.025","1","0"],["남자 썬크림쿠션","선스틱","대상·상황","1","0.025","1","0"],["팩트 선크림","선스틱","제형","1","0.025","1","0"],["선팩트 추천","선스틱","탐색·추천","1","0.025","1","0"],["썬팩트","선스틱","제형","1","0.025","1","0"]],"types":["text","tag","tag","num","share","num","num"],"sort":3}]</script>
+<script type="application/json" id="data">[{"rows":[["선크림","선크림 추천","선크림","post_seed","미분류","탐색·추천","17","0.2361"],["선크림","선크림 올리브 영","선크림","post_seed","미분류","구매·채널","7","0.0972"],["선크림 올리브 영","다이소 선크림","선크림","post_seed","구매·채널","구매·채널","7","0.0972"],["선크림 추천","피부과 선크림 추천","선크림","post_seed","탐색·추천","탐색·추천","4","0.0556"],["한국 일본 메이크업 차이","선크림","선크림","pre_seed","비교·검증","미분류","3","0.0417"],["피부과 선크림 추천","디렉터파이 선크림","선크림","post_seed","탐색·추천","브랜드·제품명","2","0.0278"],["선크림 추천","올리브영 선크림 추천","선크림","post_seed","탐색·추천","구매·채널","2","0.0278"],["선크림 추천","민감성피부 선크림 추천","선크림","post_seed","탐색·추천","탐색·추천","2","0.0278"],["선크림 추천","선크림 추천 순위","선크림","post_seed","탐색·추천","탐색·추천","2","0.0278"],["키엘 선크림","키엘 아쿠아 젤 선크림","선크림","pre_seed","브랜드·제품명","브랜드·제품명","2","0.0278"],["키엘 아쿠아 젤 선크림","선크림","선크림","pre_seed","브랜드·제품명","미분류","2","0.0278"],["다이소 선크림","다이 소 선크림 사건","선크림","post_seed","구매·채널","구매·채널","1","0.0139"],["다이소 선크림","다이소 선크림 추천","선크림","post_seed","구매·채널","구매·채널","1","0.0139"],["다이소 선크림","다이 소 선크림 남자","선크림","post_seed","구매·채널","구매·채널","1","0.0139"],["다이소 선크림","다이소 선크림 논란","선크림","post_seed","구매·채널","구매·채널","1","0.0139"],["다이소 선크림","다이소 선크림 디시","선크림","post_seed","구매·채널","구매·채널","1","0.0139"],["다이소 선크림","다이소 선크림 더쿠","선크림","post_seed","구매·채널","구매·채널","1","0.0139"],["선크림 추천","선크림 추천 디시","선크림","post_seed","탐색·추천","탐색·추천","1","0.0139"],["선크림 추천","선크림 추천 #남자","선크림","post_seed","탐색·추천","탐색·추천","1","0.0139"],["디렉터파이 선크림","선크림 바르지마라","선크림","post_seed","브랜드·제품명","사용·방법","1","0.0139"],["민감성피부 선크림 추천","무기자차 선크림","선크림","post_seed","탐색·추천","속성·성분","1","0.0139"],["선크림 추천","지성피부 선크림 추천","선크림","post_seed","탐색·추천","탐색·추천","1","0.0139"],["피부과 선크림 추천","화장품 추천","선크림","post_seed","탐색·추천","탐색·추천","1","0.0139"],["선크림 추천","몸 선크림 추천","선크림","post_seed","탐색·추천","탐색·추천","1","0.0139"],["선크림 추천 순위","톤업 선크림 추천","선크림","post_seed","탐색·추천","탐색·추천","1","0.0139"],["선크림 추천","올리브영 선크림 추천 남자","선크림","post_seed","탐색·추천","구매·채널","1","0.0139"],["선크림 추천","올리브영 남자 선크림 추천 디시","선크림","post_seed","탐색·추천","구매·채널","1","0.0139"],["선크림 추천","올리브영 선크림 추천 디시","선크림","post_seed","탐색·추천","구매·채널","1","0.0139"],["일본 여자 메이크업","한국 일본 메이크업 차이","선크림","pre_seed","대상·상황","비교·검증","1","0.0139"],["일본 화장","한국 일본 메이크업 차이","선크림","pre_seed","미분류","비교·검증","1","0.0139"],["일본 메이크업","한국 일본 메이크업 차이","선크림","pre_seed","미분류","비교·검증","1","0.0139"],["르네셀","르네셀 선크림","선크림","pre_seed","브랜드·제품명","브랜드·제품명","1","0.0139"],["르네셀 선크림","선크림","선크림","pre_seed","브랜드·제품명","미분류","1","0.0139"],["선스틱","남자 선스틱 추천","선스틱","post_seed","제형","탐색·추천","13","0.1226"],["남자 선스틱 추천","덱스 선스틱","선스틱","post_seed","탐색·추천","제형","12","0.1132"],["덱스 선스틱","선스틱 추천","선스틱","post_seed","제형","탐색·추천","12","0.1132"],["선스틱","선스틱 순위","선스틱","post_seed","제형","탐색·추천","9","0.0849"],["선스틱 순위","덱스 선스틱","선스틱","post_seed","탐색·추천","제형","9","0.0849"],["덱스 선스틱","오브제 선스틱 후기","선스틱","post_seed","제형","비교·검증","5","0.0472"],["오브제 선스틱 후기","선스틱 추천","선스틱","post_seed","비교·검증","탐색·추천","5","0.0472"],["선스틱 추천","ahc 선스틱","선스틱","post_seed","탐색·추천","제형","3","0.0283"],["선스틱 추천","토코보 선스틱","선스틱","post_seed","탐색·추천","제형","3","0.0283"],["토코보 선스틱","무기자차 선스틱","선스틱","post_seed","제형","속성·성분","3","0.0283"],["무기자차 선스틱","ahc 선스틱","선스틱","post_seed","속성·성분","제형","3","0.0283"],["선스프레이 얼굴","선스틱","선스틱","pre_seed","제형","제형","3","0.0283"],["선스틱","선스틱 추천","선스틱","post_seed","제형","탐색·추천","2","0.0189"],["선스틱 추천","무기자차 선스틱 추천","선스틱","post_seed","탐색·추천","탐색·추천","2","0.0189"],["선스틱 추천","쿨링 선스틱 추천","선스틱","post_seed","탐색·추천","탐색·추천","2","0.0189"],["덱스 선스틱","ahc 선스틱","선스틱","post_seed","제형","제형","2","0.0189"],["뿌리는 선크림","선스프레이 얼굴","선스틱","pre_seed","미분류","제형","2","0.0189"],["남자 선스틱 추천","오브제 선스틱","선스틱","post_seed","탐색·추천","제형","1","0.0094"],["선스틱 추천","건성 선 스틱 추천","선스틱","post_seed","탐색·추천","탐색·추천","1","0.0094"],["선스틱 추천","선스틱 선크림 차이","선스틱","post_seed","탐색·추천","비교·검증","1","0.0094"],["선스틱 추천","선스틱 추천 디시","선스틱","post_seed","탐색·추천","탐색·추천","1","0.0094"],["선스틱 추천","올리브영 선스틱 추천","선스틱","post_seed","탐색·추천","구매·채널","1","0.0094"],["올리브영 선스틱 추천","오브제 선스틱","선스틱","post_seed","구매·채널","제형","1","0.0094"],["선스틱 추천","올리브영 선스틱 추천 디시","선스틱","post_seed","탐색·추천","구매·채널","1","0.0094"],["올리브영 선스틱 추천 디시","오브제 선스틱","선스틱","post_seed","구매·채널","제형","1","0.0094"],["쿨링 선스틱 추천","오브제 선스틱","선스틱","post_seed","탐색·추천","제형","1","0.0094"],["다이소 선스프레이","선스프레이 얼굴","선스틱","pre_seed","구매·채널","제형","1","0.0094"],["선팩트 추천","썬 팩트","선스틱","pre_seed","탐색·추천","제형","1","0.0094"],["썬 팩트","선스틱","선스틱","pre_seed","제형","제형","1","0.0094"],["안밀리는 선크림","선크림 티어 리스트","선스틱","pre_seed","미분류","미분류","1","0.0094"],["선크림 티어 리스트","선스틱","선스틱","pre_seed","미분류","제형","1","0.0094"],["선블럭","선스크린 선크림 차이","선스틱","pre_seed","미분류","비교·검증","1","0.0094"],["선스크린 선크림 차이","선스틱","선스틱","pre_seed","비교·검증","제형","1","0.0094"],["선크림 추천","피부과 선크림 추천","선크림 추천","post_seed","탐색·추천","탐색·추천","6","0.2222"],["피부과 선크림 추천","디렉터파이 선크림","선크림 추천","post_seed","탐색·추천","브랜드·제품명","4","0.1481"],["선크림","선크림 추천","선크림 추천","pre_seed","미분류","탐색·추천","4","0.1481"],["디렉터파이 선크림","톤업 선크림 추천","선크림 추천","post_seed","브랜드·제품명","탐색·추천","3","0.1111"],["피부과 선크림 추천","화장품 추천","선크림 추천","post_seed","탐색·추천","탐색·추천","2","0.0741"],["톤업 선크림 추천","달바 톤업 선크림","선크림 추천","post_seed","탐색·추천","브랜드·제품명","2","0.0741"],["화장품 추천","기초화장품 추천","선크림 추천","post_seed","탐색·추천","탐색·추천","1","0.037"],["달바 톤업 선크림","달바 톤업 선크림 눈 시림","선크림 추천","post_seed","브랜드·제품명","브랜드·제품명","1","0.037"],["여름 파우더","선크림","선크림 추천","pre_seed","미분류","미분류","1","0.037"],["항산화 크림","선크림","선크림 추천","pre_seed","미분류","미분류","1","0.037"],["썬크림 비교","선크림","선크림 추천","pre_seed","비교·검증","미분류","1","0.037"],["일본 한국화장","선크림","선크림 추천","pre_seed","미분류","미분류","1","0.037"]],"types":["text","text","tag","text","text","text","num","share"],"sort":6},{"rows":[["선크림 올리브 영","다이소 선크림","선크림","7"],["선크림 추천","피부과 선크림 추천","선크림","4"],["선크림 추천","민감성피부 선크림 추천","선크림","2"],["선크림 추천","선크림 추천 순위","선크림","2"],["선크림 추천","선크림 추천 디시","선크림","1"],["선크림 추천","선크림 추천 #남자","선크림","1"],["선크림 추천","올리브영 선크림 추천","선크림","1"],["선크림 추천","올영 선크림 추천","선크림","1"],["선크림 추천","지성피부 선크림 추천","선크림","1"],["선크림 추천","몸 선크림 추천","선크림","1"],["선크림 추천","올리브영 선크림 추천 남자","선크림","1"],["선크림 추천","올리브영 남자 선크림 추천 디시","선크림","1"],["선크림 추천","올리브영 선크림 추천 디시","선크림","1"],["남자 선스틱 추천","덱스 선스틱","선스틱","12"],["선스틱 순위","덱스 선스틱","선스틱","9"],["남자 선스틱 추천","오브제 선스틱","선스틱","1"],["선스틱 추천","ahc 선스틱","선스틱","1"],["선스틱 추천","토코보 선스틱","선스틱","1"],["피부과 선크림 추천","디렉터파이 선크림","선크림 추천","4"],["피부과 선크림 추천","화장품 추천","선크림 추천","2"]],"types":["text","text","tag","num"],"sort":3},{"rows":[["선크림","선크림","미분류","30","1.0","0","0"],["선크림 추천","선크림","탐색·추천","17","0.5667","0","17"],["선크림 올리브 영","선크림","구매·채널","7","0.2333","0","7"],["다이소 선크림","선크림","구매·채널","7","0.2333","0","7"],["피부과 선크림 추천","선크림","탐색·추천","4","0.1333","0","4"],["한국 일본 메이크업 차이","선크림","비교·검증","3","0.1","3","0"],["디렉터파이 선크림","선크림","브랜드·제품명","2","0.0667","0","2"],["올리브영 선크림 추천","선크림","구매·채널","2","0.0667","0","2"],["민감성피부 선크림 추천","선크림","탐색·추천","2","0.0667","0","2"],["선크림 추천 순위","선크림","탐색·추천","2","0.0667","0","2"],["키엘 선크림","선크림","브랜드·제품명","2","0.0667","2","0"],["키엘 아쿠아 젤 선크림","선크림","브랜드·제품명","2","0.0667","2","0"],["다이 소 선크림 사건","선크림","구매·채널","1","0.0333","0","1"],["다이소 선크림 추천","선크림","구매·채널","1","0.0333","0","1"],["다이 소 선크림 남자","선크림","구매·채널","1","0.0333","0","1"],["다이소 선크림 논란","선크림","구매·채널","1","0.0333","0","1"],["다이소 선크림 디시","선크림","구매·채널","1","0.0333","0","1"],["다이소 선크림 더쿠","선크림","구매·채널","1","0.0333","0","1"],["선크림 추천 디시","선크림","탐색·추천","1","0.0333","0","1"],["선크림 추천 #남자","선크림","탐색·추천","1","0.0333","0","1"],["선크림 바르지마라","선크림","사용·방법","1","0.0333","0","1"],["무기자차 선크림","선크림","속성·성분","1","0.0333","0","1"],["지성피부 선크림 추천","선크림","탐색·추천","1","0.0333","0","1"],["화장품 추천","선크림","탐색·추천","1","0.0333","0","1"],["몸 선크림 추천","선크림","탐색·추천","1","0.0333","0","1"],["톤업 선크림 추천","선크림","탐색·추천","1","0.0333","0","1"],["올리브영 선크림 추천 남자","선크림","구매·채널","1","0.0333","0","1"],["올리브영 남자 선크림 추천 디시","선크림","구매·채널","1","0.0333","0","1"],["올리브영 선크림 추천 디시","선크림","구매·채널","1","0.0333","0","1"],["일본 여자 메이크업","선크림","대상·상황","1","0.0333","1","0"],["일본 화장","선크림","미분류","1","0.0333","1","0"],["일본 메이크업","선크림","미분류","1","0.0333","1","0"],["르네셀","선크림","브랜드·제품명","1","0.0333","1","0"],["르네셀 선크림","선크림","브랜드·제품명","1","0.0333","1","0"],["선스틱","선스틱","제형","30","1.0","0","0"],["덱스 선스틱","선스틱","제형","21","0.7","0","21"],["선스틱 추천","선스틱","탐색·추천","19","0.6333","0","19"],["남자 선스틱 추천","선스틱","탐색·추천","13","0.4333","0","13"],["선스틱 순위","선스틱","탐색·추천","9","0.3","0","9"],["ahc 선스틱","선스틱","제형","8","0.2667","0","8"],["오브제 선스틱 후기","선스틱","비교·검증","5","0.1667","0","5"],["오브제 선스틱","선스틱","제형","4","0.1333","0","4"],["토코보 선스틱","선스틱","제형","3","0.1","0","3"],["무기자차 선스틱","선스틱","속성·성분","3","0.1","0","3"],["선스프레이 얼굴","선스틱","제형","3","0.1","3","0"],["무기자차 선스틱 추천","선스틱","탐색·추천","2","0.0667","0","2"],["쿨링 선스틱 추천","선스틱","탐색·추천","2","0.0667","0","2"],["뿌리는 선크림","선스틱","미분류","2","0.0667","2","0"],["건성 선 스틱 추천","선스틱","탐색·추천","1","0.0333","0","1"],["선스틱 선크림 차이","선스틱","비교·검증","1","0.0333","0","1"],["선스틱 추천 디시","선스틱","탐색·추천","1","0.0333","0","1"],["올리브영 선스틱 추천","선스틱","구매·채널","1","0.0333","0","1"],["올리브영 선스틱 추천 디시","선스틱","구매·채널","1","0.0333","0","1"],["다이소 선스프레이","선스틱","구매·채널","1","0.0333","1","0"],["선팩트 추천","선스틱","탐색·추천","1","0.0333","1","0"],["썬 팩트","선스틱","제형","1","0.0333","1","0"],["안밀리는 선크림","선스틱","미분류","1","0.0333","1","0"],["선크림 티어 리스트","선스틱","미분류","1","0.0333","1","0"],["선블럭","선스틱","미분류","1","0.0333","1","0"],["선스크린 선크림 차이","선스틱","비교·검증","1","0.0333","1","0"],["선크림 추천","선크림 추천","탐색·추천","10","1.0","0","0"],["피부과 선크림 추천","선크림 추천","탐색·추천","6","0.6","0","6"],["디렉터파이 선크림","선크림 추천","브랜드·제품명","4","0.4","0","4"],["선크림","선크림 추천","미분류","4","0.4","4","0"],["톤업 선크림 추천","선크림 추천","탐색·추천","3","0.3","0","3"],["화장품 추천","선크림 추천","탐색·추천","2","0.2","0","2"],["달바 톤업 선크림","선크림 추천","브랜드·제품명","2","0.2","0","2"],["기초화장품 추천","선크림 추천","탐색·추천","1","0.1","0","1"],["달바 톤업 선크림 눈 시림","선크림 추천","브랜드·제품명","1","0.1","0","1"],["여름 파우더","선크림 추천","미분류","1","0.1","1","0"],["항산화 크림","선크림 추천","미분류","1","0.1","1","0"],["썬크림 비교","선크림 추천","비교·검증","1","0.1","1","0"],["일본 한국화장","선크림 추천","미분류","1","0.1","1","0"]],"types":["text","tag","tag","num","share","num","num"],"sort":3}]</script>
 <script>
 (function(){
   var T=JSON.parse(document.getElementById("data").textContent);

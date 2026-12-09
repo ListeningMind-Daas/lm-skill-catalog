@@ -30,40 +30,43 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <div class="eyebrow">find-customer-needs · 실행 결과</div>
 <h1>선크림 고객 니즈 3축 (기능·속성·불편)</h1>
 <div class="q">“선크림 고객 불편·니즈 찾아줘”</div>
-<div class="meta">운영 서버 실측 · 이번 생성 크레딧 <b>3,023</b> (응답 cost_detail 합) · 호출 17건</div>
-<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="r0">니즈 리포트</button><button role="tab" aria-selected="false" data-tab="r1">스킬 원문 리포트</button><button role="tab" aria-selected="false" data-tab="t0">니즈 우선순위 (31)</button><button role="tab" aria-selected="false" data-tab="t1">검색어 분해 (533)</button></div>
-<section class="panel md" id="p-r0"><h1>선크림 고객 불편·니즈 — 검색어 3축 분해 (한국)</h1>
+<div class="meta">운영 서버 실측 · 이번 생성 크레딧 <b>3,014</b> (응답 cost_detail 합) · 호출 17건</div>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="r0">니즈 리포트</button><button role="tab" aria-selected="false" data-tab="r1">스킬 원문 리포트</button><button role="tab" aria-selected="false" data-tab="t0">니즈 우선순위 (31)</button><button role="tab" aria-selected="false" data-tab="t1">검색어 분해 (530)</button></div>
+<section class="panel md" id="p-r0"><h1>선크림 고객 불편·니즈 검색어 3축 분해 (한국)</h1>
 <blockquote>
-<p>질의: «선크림 고객 불편·니즈 찾아줘» · 스킬 find-customer-needs v1.2.1 · 시장 한국(gl=kr) · 운영 서버
-순위는 로드맵 결정이 아니라 <strong>검토 후보</strong>다. 검색은 관심 신호이지 만족도·구매가 아니며, 검색량 단위는 건(사람 수 아님)이다.</p>
+<p>질의: «선크림 고객 불편·니즈 찾아줘» · 스킬 find-customer-needs v1.3.0 · 시장 한국(gl=kr) · 운영 서버 · 조회일 2026-12-09
+순위는 로드맵 결정이 아니라 <strong>검토 후보</strong>입니다. 검색은 관심 신호이며 만족도·구매가 아닙니다. 검색량 단위는 건(사람 수 아님)입니다.</p>
 </blockquote>
+<h2>핵심 결과</h2>
+<ul>
+<li>논브랜드 불편(Pain) 검색 가운데 12개월 검색량이 가장 큰 항목은 <strong>세안·지우기 부담</strong>(92,188 ~ 127,228건 · Pain 논브랜드 내 37%)입니다 [추정].</li>
+<li>그다음 순서는 백탁 60,982건 · 눈시림 50,663건 · 끈적임 15,244건 · 트러블·모공 막힘 14,598건입니다(하한 기준) [추정].</li>
+<li>논브랜드 검색량 합(하한)은 Pain 249,290건 · Feature 1,575,734건 · Attribute 417,547건이며, 불편을 직접 말하는 검색은 기능 검색의 약 6분의 1 규모입니다 [추정].</li>
+<li>추세가 계산된 논브랜드 Pain 항목 7개는 모두 전년 같은 석 달보다 줄고 있고, 7개 모두 카테고리 기준선(-10.7%)보다 더 크게 줄고 있습니다 [추정].</li>
+<li>기준선보다 강하게 움직이는 기능·속성 항목은 톤업·커버(브랜드 0%), 사용 대상(아기·남성·임산부)(논브랜드 +8%), 화장 궁합(논브랜드 -1%), 수분·촉촉(논브랜드 +12%), 수분·촉촉(브랜드 0%), 순한·진정(브랜드 +172%), 피부 타입(지성·건성)(브랜드 +30%)입니다 [추정].</li>
+</ul>
+<p><strong>판정</strong>: 불편 항목의 상대 크기 순서는 검토 후보로 쓸 수 있습니다. 다만 수집 범위 판정이 «보류»(절단)이고 분류율이 절반 아래라서, «선크림 불편은 이것이 전부»라는 결론은 내리지 않습니다.</p>
 <h2>읽기 전에</h2>
 <ul>
-<li><strong>데이터 기준월 2026-08 · 조회일 2026-09-30 · 지연 약 1개월</strong> — 기준월은 응답의 월별 검색량 최신 월에서 읽었다 [실제 데이터]</li>
-<li>추세 = 전년 동기 3개월 비교 (2026-05<del>2026-07 vs 2025-05</del>2025-07) · 마지막 달(2026-08)은 아직 채워지는 중일 수 있어 제외 · 마지막 달 미완결 의심 3건 [추정]</li>
-<li>카테고리 기준선(«선크림» 대표 검색어) 전년 동기 <strong>-10.9%</strong> [실제 데이터 계산] — 항목 추세는 이 값과 함께 읽는다</li>
-<li><strong>수집 범위: 보류</strong> — 확장 호출 13건 중 4건(선크림, 선스틱, 무기자차 선크림, 톤업 선크림)이 반환 상한 100에 닿았다(절단). 더 받을 수 있었는데 받지 않은 검색어가 있을 수 있어 «수집이 충분하다»고 판정하지 않는다 [데이터 공백]</li>
-<li>분류율(검색량 기준) 하한 기준 45.1% ~ 상한 기준 41.8% · 논브랜드 비중 하한 기준 27.7% ~ 상한 기준 31.3% [추정]</li>
-<li>이번 분석 소진 <strong>3,023 크레딧</strong> (호출 17건 · 응답 cost_detail 합산 · 사전 추정 합 4,579) [실제 데이터]</li>
+<li><strong>데이터 기준월 2026-10 · 조회일 2026-12-09 · 지연 약 2개월</strong>입니다. 기준월은 응답의 월별 검색량 최신 월에서 읽었습니다 [실제 데이터].</li>
+<li>추세는 전년 동기 3개월 비교(2026-07<del>2026-09 vs 2025-07</del>2025-09)입니다. 마지막 달(2026-10)은 값이 아직 채워지는 중일 수 있어 제외했고, 마지막 달 미완결 의심은 19/116행입니다 [추정].</li>
+<li>카테고리 기준선(«선크림» 검색어)의 전년 동기는 **-10.7%**입니다 [실제 데이터 계산]. 항목 추세는 이 값과 함께 읽습니다.</li>
+<li>같은 표기 그룹의 «썬크림»은 같은 창에서 +19.6%로, 기준선 «선크림»(-10.7%)과 반대로 움직입니다 [실제 데이터 계산]. 기준선을 어느 표기로 잡느냐에 따라 «기준선 대비» 판정이 달라질 수 있습니다(해석).</li>
+<li><strong>수집 범위는 보류</strong>입니다. 확장 호출 13건 중 4건(선크림, 선스틱, 무기자차 선크림, 톤업 선크림)이 반환 상한 100에 닿았습니다(절단). 받지 않은 검색어가 더 있을 수 있어 수집이 충분하다고 판정하지 않습니다 [데이터 공백].</li>
+<li>보완 라운드(불편 탐침)의 신규 검색량 기여는 0.3%이지만, 절단이 남아 있어 수렴으로 보지 않습니다 [추정].</li>
+<li>분류율(검색량 기준)은 하한 기준 45.2% ~ 상한 기준 41.9%이고, 논브랜드 비중은 하한 기준 27.6% ~ 상한 기준 31.2%입니다 [추정].</li>
+<li>이번 분석 소진은 <strong>3,014 크레딧</strong>(호출 17건 · 응답 cost_detail 합산 · 호출 전 추정 합 4,584)입니다 [실제 데이터].</li>
 </ul>
-<h2>핵심 결과</h2>
-<ol>
-<li>논브랜드 불편(Pain) 검색 중 12개월 검색량이 가장 큰 항목은 <strong>세안·지우기 부담</strong>(66,772<del>102,412건 · Pain 논브랜드 내 30%</del>39%) [추정]. 그다음은 백탁 61,276건 · 눈시림 51,559건 · 트러블·모공 막힘 15,238건 (하한 기준) [추정].</li>
-<li>논브랜드 검색량 합(하한)은 Pain 225,288건 · Feature 1,540,032건 · Attribute 407,992건이다 [추정]. 불편을 직접 말하는 검색은 기능 검색의 약 1/7 규모다 — 긴 꼬리에 있어 탐침어로 따로 모았다.</li>
-<li>추세가 계산된 Pain 항목 7개 중 5개가 카테고리 기준선(-10.9%)보다 더 줄었고, 2개(백탁, 단점·불만)는 기준선과 같이 움직였다 [추정]. 불편 검색이 줄었다고 불편이 해소됐다고 단정하지 않는다 — 제품 개선·표현 변화·검색 채널 이동을 이 데이터로 가를 수 없다.</li>
-<li>기준선보다 강하게 움직인 기능·속성 항목: 자차 방식(무기·유기)(논브랜드 +0%) · 톤업·커버(브랜드 -1%) · 사용 대상(아기·남성·임산부)(논브랜드 +2%) · 수분·촉촉(논브랜드 +16%) · 순한·진정(브랜드 +24%) · 피부 타입(지성·건성)(브랜드 +21%) [추정].</li>
-</ol>
-<p><strong>판정</strong>: 불편 항목의 <strong>상대 크기 순서</strong>는 검토 후보로 쓸 수 있다. 다만 수집 범위가 «보류»(절단)이고 분류율이 절반 아래라 «선크림 불편은 이것뿐»이라는 결론은 내리지 않는다. 왜 그 불편이 검색되는지(특정 제품·계절·성분 이슈)는 검색결과 화면으로 따로 확인해야 한다.</p>
 <h2>축별 니즈 순위</h2>
-<p>라벨: 검색량·월별 검색량 원값 [실제 데이터] · 축·항목 분류와 하한/상한 합산·비중·기준선 대비 [추정] · 게이트·판정 임계(±20%, 기준선 대비 ±10%) [가정] · 추세 «—» [데이터 공백]. 판정 «잠정»은 추세가 잡힌 검색량이 항목의 50% 미만이라는 뜻이다.</p>
-<h3>불편(Pain) · 논브랜드 — 카테고리 일반 불편</h3>
+<p>표의 순위는 축 × 브랜드 범위 안에서 12개월 검색량 하한 순입니다. 추세는 순위를 바꾸지 않고 옆 칸에 붙였습니다. 상한 기준에서 순위가 바뀌는 항목은 순위 칸 괄호에 적었습니다(전체 4개). 판정 임계는 ±20%, 기준선 대비 임계는 ±10%입니다 [가정].</p>
+<h3>불편(Pain) · 논브랜드</h3>
 <table>
 <thead>
 <tr>
 <th align="right">순위</th>
 <th>니즈 항목</th>
-<th align="right">12개월 검색량 (하한~상한)</th>
-<th align="right">축 내 비중</th>
+<th align="right">12개월 검색량(건 · 하한 ~ 상한)</th>
+<th align="right">축 내 비중(하한)</th>
 <th align="right">전년 동기</th>
 <th>판정</th>
 <th>기준선 대비</th>
@@ -73,92 +76,96 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tbody><tr>
 <td align="right">1</td>
 <td>세안·지우기 부담</td>
-<td align="right">66,772 ~ 102,412</td>
-<td align="right">30% / 39%</td>
-<td align="right">-29%</td>
+<td align="right">92,188 ~ 127,228</td>
+<td align="right">37%</td>
+<td align="right">-32%</td>
 <td>하락</td>
-<td>-20% 기준선보다 약함</td>
-<td>선크림 세안 · 무기자차 선크림 세안 · 무기자차 선크림 클렌징</td>
+<td>-23% 기준선보다 약함</td>
+<td>선크림 세안 · 선크림 세안제 · 무기자차 선크림 세안</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>백탁</td>
-<td align="right">61,276 ~ 61,276</td>
-<td align="right">27% / 23%</td>
-<td align="right">-15%</td>
-<td>보합</td>
-<td>-5% 기준선과 같이 움직임</td>
+<td align="right">60,982 ~ 60,982</td>
+<td align="right">24%</td>
+<td align="right">-22%</td>
+<td>하락</td>
+<td>-13% 기준선보다 약함</td>
 <td>백탁없는 선크림 · 선크림 백탁 · 선크림 백탁현상</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td>눈시림</td>
-<td align="right">51,559 ~ 51,559</td>
-<td align="right">23% / 20%</td>
-<td align="right">-45%</td>
+<td align="right">50,663 ~ 50,663</td>
+<td align="right">20%</td>
+<td align="right">-47%</td>
 <td>하락</td>
-<td>-38% 기준선보다 약함</td>
+<td>-41% 기준선보다 약함</td>
 <td>눈시림 없는 선크림 · 선크림 눈시림 · 선크림 눈 시림 성분</td>
 </tr>
 <tr>
 <td align="right">4</td>
-<td>트러블·모공 막힘</td>
-<td align="right">15,238 ~ 15,238</td>
-<td align="right">7% / 6%</td>
-<td align="right">-41%</td>
+<td>끈적임</td>
+<td align="right">15,244 ~ 15,244</td>
+<td align="right">6%</td>
+<td align="right">-34%</td>
 <td>하락</td>
-<td>-34% 기준선보다 약함</td>
-<td>선크림 트러블 · 모공 안막는 선크림 · 논코메도제닉 무기자차 선크림</td>
+<td>-26% 기준선보다 약함</td>
+<td>끈적임 없는 선크림 · 끈적임 없는 선스틱 · 끈적임 없는 바디 선크림</td>
 </tr>
 <tr>
 <td align="right">5</td>
-<td>끈적임</td>
-<td align="right">14,926 ~ 14,926</td>
-<td align="right">7% / 6%</td>
-<td align="right">-31%</td>
+<td>트러블·모공 막힘</td>
+<td align="right">14,598 ~ 14,598</td>
+<td align="right">6%</td>
+<td align="right">-51%</td>
 <td>하락</td>
-<td>-22% 기준선보다 약함</td>
-<td>끈적임 없는 선크림 · 끈적임 없는 선스틱 · 끈적임 없는 선크림 추천</td>
+<td>-45% 기준선보다 약함</td>
+<td>선크림 트러블 · 모공 안막는 선크림 · 트러블 선크림</td>
 </tr>
 <tr>
 <td align="right">6</td>
 <td>밀림</td>
-<td align="right">7,746 ~ 7,746</td>
-<td align="right">3% / 3%</td>
-<td align="right">-37%</td>
+<td align="right">7,848 ~ 7,848</td>
+<td align="right">3%</td>
+<td align="right">-26%</td>
 <td>하락</td>
-<td>-29% 기준선보다 약함</td>
+<td>-17% 기준선보다 약함</td>
 <td>선크림 밀림 · 선크림 때밀림 · 선크림 화장 밀림</td>
 </tr>
 <tr>
 <td align="right">7</td>
 <td>단점·불만</td>
-<td align="right">4,250 ~ 4,250</td>
-<td align="right">2% / 2%</td>
-<td align="right">-16%</td>
-<td>보합</td>
-<td>-6% 기준선과 같이 움직임</td>
+<td align="right">4,321 ~ 4,321</td>
+<td align="right">2%</td>
+<td align="right">-31%</td>
+<td>하락</td>
+<td>-23% 기준선보다 약함</td>
 <td>선스틱 단점 · 무기자차 선크림 단점 · 유기자차 선크림 단점</td>
 </tr>
 <tr>
 <td align="right">8</td>
 <td>건조함</td>
-<td align="right">3,521 ~ 3,521</td>
-<td align="right">2% / 1%</td>
-<td align="right">— (시계열 없음 8)</td>
+<td align="right">3,446 ~ 3,446</td>
+<td align="right">1%</td>
+<td align="right">계산 불가</td>
 <td>—</td>
 <td>—</td>
 <td>선크림 건조 · 선크림 건조함 · 선크림 바르면 건조</td>
 </tr>
 </tbody></table>
+<ul>
+<li>계산 불가 항목(건조함)은 2단 조회 대상(그룹 검색량 1,200건 이상)에 드는 그룹이 없어 시계열이 없습니다 [데이터 공백].</li>
+<li>세안·지우기 부담 항목은 «선크림 세안»·«선크림 세안제»처럼 지우는 방법과 세안제를 찾는 검색으로 이루어져 있어, 불편 호소와 사용 방법 질문이 섞여 있습니다(해석).</li>
+</ul>
 <h3>기능(Feature) · 논브랜드</h3>
 <table>
 <thead>
 <tr>
 <th align="right">순위</th>
 <th>니즈 항목</th>
-<th align="right">12개월 검색량 (하한~상한)</th>
-<th align="right">축 내 비중</th>
+<th align="right">12개월 검색량(건 · 하한 ~ 상한)</th>
+<th align="right">축 내 비중(하한)</th>
 <th align="right">전년 동기</th>
 <th>판정</th>
 <th>기준선 대비</th>
@@ -168,38 +175,38 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tbody><tr>
 <td align="right">1</td>
 <td>톤업·커버</td>
-<td align="right">568,496 ~ 711,436</td>
-<td align="right">37% / 41%</td>
-<td align="right">-15%</td>
+<td align="right">574,270 ~ 720,750</td>
+<td align="right">36%</td>
+<td align="right">-9%</td>
 <td>보합</td>
-<td>-4% 기준선과 같이 움직임</td>
+<td>+2% 기준선과 같이 움직임</td>
 <td>톤업 선크림 · 파데프리 선크림 · 톤업 선크림 추천</td>
 </tr>
 <tr>
-<td align="right">2</td>
-<td>자차 방식(무기·유기)</td>
-<td align="right">441,597 ~ 503,247</td>
-<td align="right">29% / 29%</td>
-<td align="right">+0%</td>
-<td>보합</td>
-<td>+13% 기준선보다 강함</td>
-<td>무기자차 선크림 · 유기자차 선크림 · 무기자차 선크림 추천</td>
+<td align="right">2 (순위 2→3)</td>
+<td>제형(스틱·쿠션 등)</td>
+<td align="right">457,335 ~ 457,335</td>
+<td align="right">29%</td>
+<td align="right">-26%</td>
+<td>하락</td>
+<td>-17% 기준선보다 약함</td>
+<td>선스틱 · 선스틱 추천 · 아기 선스틱</td>
 </tr>
 <tr>
-<td align="right">3</td>
-<td>제형(스틱·쿠션 등)</td>
-<td align="right">430,829 ~ 430,829</td>
-<td align="right">28% / 25%</td>
-<td align="right">-20%</td>
-<td>하락</td>
-<td>-10% 기준선보다 약함</td>
-<td>선스틱 · 선스틱 추천 · 아기 선스틱</td>
+<td align="right">3 (순위 3→2)</td>
+<td>자차 방식(무기·유기)</td>
+<td align="right">446,109 ~ 510,849</td>
+<td align="right">28%</td>
+<td align="right">-2%</td>
+<td>보합</td>
+<td>+10% 기준선과 같이 움직임</td>
+<td>무기자차 선크림 · 무기자차 선크림 추천 · 유기자차 선크림</td>
 </tr>
 <tr>
 <td align="right">4</td>
 <td>워터프루프</td>
-<td align="right">99,110 ~ 99,110</td>
-<td align="right">6% / 6%</td>
+<td align="right">98,020 ~ 98,020</td>
+<td align="right">6%</td>
 <td align="right">-19%</td>
 <td>보합</td>
 <td>-9% 기준선과 같이 움직임</td>
@@ -212,8 +219,8 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tr>
 <th align="right">순위</th>
 <th>니즈 항목</th>
-<th align="right">12개월 검색량 (하한~상한)</th>
-<th align="right">축 내 비중</th>
+<th align="right">12개월 검색량(건 · 하한 ~ 상한)</th>
+<th align="right">축 내 비중(하한)</th>
 <th align="right">전년 동기</th>
 <th>판정</th>
 <th>기준선 대비</th>
@@ -223,73 +230,72 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tbody><tr>
 <td align="right">1</td>
 <td>사용 대상(아기·남성·임산부)</td>
-<td align="right">222,680 ~ 331,900</td>
-<td align="right">55% / 56%</td>
-<td align="right">+2%</td>
+<td align="right">229,130 ~ 334,550</td>
+<td align="right">55%</td>
+<td align="right">+8%</td>
 <td>보합</td>
-<td>+15% 기준선보다 강함</td>
+<td>+21% 기준선보다 강함</td>
 <td>남자 썬크림 · 아기 선크림 · 남자 선크림 추천</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>해외 제품</td>
-<td align="right">60,990 ~ 104,110</td>
-<td align="right">15% / 18%</td>
-<td align="right">-7%</td>
+<td align="right">60,640 ~ 103,750</td>
+<td align="right">15%</td>
+<td align="right">-13%</td>
 <td>보합</td>
-<td>+4% 기준선과 같이 움직임</td>
+<td>-2% 기준선과 같이 움직임</td>
 <td>일본 선크림</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td>사용 부위(바디·얼굴)</td>
-<td align="right">50,910 ~ 81,010</td>
-<td align="right">12% / 14%</td>
-<td align="right">-18%</td>
-<td>보합</td>
-<td>-8% 기준선과 같이 움직임</td>
+<td align="right">51,140 ~ 81,650</td>
+<td align="right">12%</td>
+<td align="right">-27%</td>
+<td>하락</td>
+<td>-18% 기준선보다 약함</td>
 <td>바디 선크림</td>
 </tr>
 <tr>
-<td align="right">4</td>
+<td align="right">4 (순위 4→5)</td>
 <td>화장 궁합</td>
-<td align="right">37,670 ~ 37,670</td>
-<td align="right">9% / 6%</td>
-<td align="right">-7%</td>
+<td align="right">39,870 ~ 39,870</td>
+<td align="right">10%</td>
+<td align="right">-1%</td>
 <td>보합</td>
-<td>+5% 기준선과 같이 움직임</td>
+<td>+11% 기준선보다 강함</td>
 <td>화잘먹 선크림</td>
 </tr>
 <tr>
-<td align="right">5</td>
+<td align="right">5 (순위 5→4)</td>
 <td>수분·촉촉</td>
-<td align="right">31,460 ~ 31,460</td>
-<td align="right">8% / 5%</td>
-<td align="right">+16%</td>
+<td align="right">32,820 ~ 53,530</td>
+<td align="right">8%</td>
+<td align="right">+12%</td>
 <td>보합</td>
-<td>+30% 기준선보다 강함</td>
+<td>+26% 기준선보다 강함</td>
 <td>수분 선크림</td>
 </tr>
 <tr>
 <td align="right">6</td>
 <td>모공 케어</td>
-<td align="right">4,282 ~ 4,282</td>
-<td align="right">1% / 1%</td>
-<td align="right">— (시계열 없음 5)</td>
+<td align="right">3,947 ~ 3,947</td>
+<td align="right">1%</td>
+<td align="right">계산 불가</td>
 <td>—</td>
 <td>—</td>
 <td>모공 선크림 · 선크림 모공 · 선크림 모공 디시</td>
 </tr>
 </tbody></table>
-<p>브랜드 범위 표는 <strong>그 브랜드 제품에 대한</strong> 니즈다. 카테고리 일반 니즈로 옮겨 말하지 않는다.</p>
 <h3>불편(Pain) · 브랜드 포함</h3>
 <table>
 <thead>
 <tr>
 <th align="right">순위</th>
 <th>니즈 항목</th>
-<th align="right">12개월 검색량 (하한~상한)</th>
-<th align="right">축 내 비중</th>
+<th align="right">12개월 검색량(건 · 하한 ~ 상한)</th>
+<th align="right">축 내 비중(하한)</th>
 <th align="right">전년 동기</th>
 <th>판정</th>
 <th>기준선 대비</th>
@@ -299,42 +305,46 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tbody><tr>
 <td align="right">1</td>
 <td>눈시림</td>
-<td align="right">9,417 ~ 9,417</td>
-<td align="right">56% / 56%</td>
-<td align="right">— (게이트 미달 1 · 시계열 없음 17 (합산 게이트 미달 · 전년 창 890))</td>
+<td align="right">8,848 ~ 8,848</td>
+<td align="right">54%</td>
+<td align="right">계산 불가</td>
 <td>—</td>
 <td>—</td>
-<td>달바 선크림 눈시림 · 비오레 선크림 눈시림 · 닥터지 선크림 눈시림</td>
+<td>달바 선크림 눈시림 · 비오레 선크림 눈시림 · 자작나무 선크림 눈시림</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>트러블·모공 막힘</td>
-<td align="right">4,762 ~ 4,762</td>
-<td align="right">29% / 29%</td>
-<td align="right">+22%</td>
+<td align="right">5,548 ~ 5,548</td>
+<td align="right">34%</td>
+<td align="right">+48%</td>
 <td>상승</td>
-<td>+37% 기준선보다 강함</td>
+<td>+66% 기준선보다 강함</td>
 <td>후시다인 더마 트러블 징크 카밍 선크림 · 후시다인 더마 트러블 선크림</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td>백탁</td>
-<td align="right">2,513 ~ 2,513</td>
-<td align="right">15% / 15%</td>
-<td align="right">— (시계열 없음 7)</td>
+<td align="right">2,129 ~ 2,129</td>
+<td align="right">13%</td>
+<td align="right">계산 불가</td>
 <td>—</td>
 <td>—</td>
 <td>다이 소 백탁 없는 선크림 · 닥터지 선크림 백탁 · 올리브영 백탁 없는 선크림</td>
 </tr>
 </tbody></table>
+<ul>
+<li>브랜드 범위 표는 그 브랜드 제품에 대한 니즈이며, 카테고리 일반 니즈로 옮겨 읽지 않습니다.</li>
+<li>트러블·모공 막힘(브랜드 +48%)은 대표 검색어가 제품명에 «트러블»이 들어간 검색어라서, 불편 호소보다 특정 제품 탐색에 가깝습니다(해석).</li>
+</ul>
 <h3>기능(Feature) · 브랜드 포함</h3>
 <table>
 <thead>
 <tr>
 <th align="right">순위</th>
 <th>니즈 항목</th>
-<th align="right">12개월 검색량 (하한~상한)</th>
-<th align="right">축 내 비중</th>
+<th align="right">12개월 검색량(건 · 하한 ~ 상한)</th>
+<th align="right">축 내 비중(하한)</th>
 <th align="right">전년 동기</th>
 <th>판정</th>
 <th>기준선 대비</th>
@@ -344,19 +354,19 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tbody><tr>
 <td align="right">1</td>
 <td>제형(스틱·쿠션 등)</td>
-<td align="right">1,348,946 ~ 1,348,946</td>
-<td align="right">49% / 49%</td>
-<td align="right">-22%</td>
+<td align="right">1,312,475 ~ 1,312,475</td>
+<td align="right">48%</td>
+<td align="right">-48%</td>
 <td>하락</td>
-<td>-12% 기준선보다 약함</td>
-<td>ahc 선스틱 · 덱스 선스틱 · 오브제 선스틱</td>
+<td>-42% 기준선보다 약함</td>
+<td>ahc 선스틱 · 오브제 선스틱 · 덱스 선스틱</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>톤업·커버</td>
-<td align="right">1,149,210 ~ 1,149,210</td>
-<td align="right">41% / 41%</td>
-<td align="right">-1%</td>
+<td align="right">1,150,566 ~ 1,150,566</td>
+<td align="right">42%</td>
+<td align="right">0%</td>
 <td>보합</td>
 <td>+11% 기준선보다 강함</td>
 <td>달바 톤업 선크림 · 헤라 톤업 선크림 · 이니스프리 톤업 선크림</td>
@@ -364,21 +374,21 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tr>
 <td align="right">3</td>
 <td>자차 방식(무기·유기)</td>
-<td align="right">234,664 ~ 234,664</td>
-<td align="right">8% / 8%</td>
-<td align="right">+27%</td>
+<td align="right">244,702 ~ 244,702</td>
+<td align="right">9%</td>
+<td align="right">+33%</td>
 <td>잠정</td>
-<td>+43% 잠정</td>
+<td>+49% 잠정</td>
 <td>에스트라 무기자차 선크림 · 자작나무 무기자차 선크림 · 구달 무기자차 선크림</td>
 </tr>
 <tr>
 <td align="right">4</td>
 <td>차단 지수(SPF·PA)</td>
-<td align="right">37,710 ~ 37,710</td>
-<td align="right">1% / 1%</td>
-<td align="right">-34%</td>
+<td align="right">35,490 ~ 35,490</td>
+<td align="right">1%</td>
+<td align="right">-53%</td>
 <td>하락</td>
-<td>-26% 기준선보다 약함</td>
+<td>-47% 기준선보다 약함</td>
 <td>바나나보트 선크림 100</td>
 </tr>
 </tbody></table>
@@ -388,8 +398,8 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tr>
 <th align="right">순위</th>
 <th>니즈 항목</th>
-<th align="right">12개월 검색량 (하한~상한)</th>
-<th align="right">축 내 비중</th>
+<th align="right">12개월 검색량(건 · 하한 ~ 상한)</th>
+<th align="right">축 내 비중(하한)</th>
 <th align="right">전년 동기</th>
 <th>판정</th>
 <th>기준선 대비</th>
@@ -399,186 +409,140 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tbody><tr>
 <td align="right">1</td>
 <td>수분·촉촉</td>
-<td align="right">283,980 ~ 283,980</td>
-<td align="right">79% / 79%</td>
-<td align="right">-14%</td>
+<td align="right">320,880 ~ 320,880</td>
+<td align="right">75%</td>
+<td align="right">0%</td>
 <td>보합</td>
-<td>-4% 기준선과 같이 움직임</td>
-<td>자작나무 수분 선크림 · 라운드랩 자작나무 수분 선크림</td>
+<td>+12% 기준선보다 강함</td>
+<td>자작나무 수분 선크림 · 라운드랩 자작나무 수분 선크림 · 쌀 세라 수분 선크림</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>순한·진정</td>
-<td align="right">40,020 ~ 40,020</td>
-<td align="right">11% / 11%</td>
-<td align="right">+24%</td>
+<td align="right">72,563 ~ 72,563</td>
+<td align="right">17%</td>
+<td align="right">+172%</td>
 <td>상승</td>
-<td>+39% 기준선보다 강함</td>
-<td>구달 어성초 선크림</td>
+<td>+204% 기준선보다 강함</td>
+<td>구달 어성초 선크림 · 마일드랩 선크림</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td>피부 타입(지성·건성)</td>
-<td align="right">34,140 ~ 34,140</td>
-<td align="right">10% / 10%</td>
-<td align="right">+21%</td>
+<td align="right">35,550 ~ 35,550</td>
+<td align="right">8%</td>
+<td align="right">+30%</td>
 <td>상승</td>
-<td>+35% 기준선보다 강함</td>
+<td>+46% 기준선보다 강함</td>
 <td>이니스프리 노세범 선크림</td>
 </tr>
 <tr>
 <td align="right">4</td>
 <td>모공 케어</td>
-<td align="right">508 ~ 508</td>
-<td align="right">0% / 0%</td>
-<td align="right">— (시계열 없음 1)</td>
+<td align="right">408 ~ 408</td>
+<td align="right">0%</td>
+<td align="right">계산 불가</td>
 <td>—</td>
 <td>—</td>
 <td>오드로이 모공수축 선크림</td>
 </tr>
 </tbody></table>
-<h2>교차확인 — 키워드 단위 재계산</h2>
-<p>추세가 계산된 그룹 대표 검색어의 전년 동기 값을 trend_yoy.py(마지막 달 제외 열)로 다시 계산해 대조했다: 일치 81건 · 불일치 0건 [실제 데이터 계산].</p>
-<h2>어떻게 모았나</h2>
-<ul>
-<li>시드 7개(카테고리어·기능/속성어·불편 탐침어 3축) → 연관 검색어 확장(시드당 1호출 · 반환 상한 100) → 불편 탐침어 6개로 보완 라운드 1회<ul>
-<li>1차 시드: 선크림 · 선스틱 · 무기자차 선크림 · 톤업 선크림 · 선크림 백탁 · 선크림 눈시림 · 선크림 트러블</li>
-<li>보완 라운드 불편 탐침어: 선크림 끈적임 · 선크림 밀림 · 선크림 단점 · 선크림 건조 · 선스틱 단점 · 선크림 모공</li>
-<li>불편 탐침어는 검색량 하한 10으로, 나머지는 50으로 불렀다 [가정]. 불편이 0건이면 «불편이 없다»가 아니라 «탐침하지 않았다»일 수 있다.</li>
-</ul>
-</li>
-</ul>
+<h2>교차확인 (검색어 단위 재계산)</h2>
+<p>항목 합산 추세와 대표 검색어 한 개의 추세(trend_yoy.py · 마지막 달 제외 창)를 견주었습니다. 비교한 7개 항목 중 7개에서 방향이 같습니다 [실제 데이터 계산].</p>
 <table>
 <thead>
 <tr>
-<th>라운드</th>
-<th>시드</th>
-<th align="right">반환 수 / 상한</th>
-<th>절단</th>
-<th align="right">크레딧</th>
+<th>니즈 항목(논브랜드 Pain)</th>
+<th align="right">항목 합산 전년 동기</th>
+<th>대표 검색어</th>
+<th align="right">검색어 단위 전년 동기(마지막 달 제외)</th>
+<th>방향</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>1차</td>
-<td>선크림</td>
-<td align="right">100 / 100</td>
-<td>절단</td>
-<td align="right">230</td>
+<td>세안·지우기 부담</td>
+<td align="right">-32%</td>
+<td>선크림 세안</td>
+<td align="right">-43%</td>
+<td>일치</td>
 </tr>
 <tr>
-<td>1차</td>
-<td>선스틱</td>
-<td align="right">100 / 100</td>
-<td>절단</td>
-<td align="right">230</td>
+<td>백탁</td>
+<td align="right">-22%</td>
+<td>백탁없는 선크림</td>
+<td align="right">-6%</td>
+<td>일치</td>
 </tr>
 <tr>
-<td>1차</td>
-<td>무기자차 선크림</td>
-<td align="right">100 / 100</td>
-<td>절단</td>
-<td align="right">230</td>
+<td>눈시림</td>
+<td align="right">-47%</td>
+<td>눈시림 없는 선크림</td>
+<td align="right">-63%</td>
+<td>일치</td>
 </tr>
 <tr>
-<td>1차</td>
-<td>톤업 선크림</td>
-<td align="right">100 / 100</td>
-<td>절단</td>
-<td align="right">230</td>
+<td>끈적임</td>
+<td align="right">-34%</td>
+<td>끈적임 없는 선크림</td>
+<td align="right">-17%</td>
+<td>일치</td>
 </tr>
 <tr>
-<td>1차</td>
-<td>선크림 백탁</td>
-<td align="right">34 / 100</td>
-<td>—</td>
-<td align="right">98</td>
-</tr>
-<tr>
-<td>1차</td>
-<td>선크림 눈시림</td>
-<td align="right">34 / 100</td>
-<td>—</td>
-<td align="right">98</td>
-</tr>
-<tr>
-<td>1차</td>
+<td>트러블·모공 막힘</td>
+<td align="right">-51%</td>
 <td>선크림 트러블</td>
-<td align="right">15 / 100</td>
-<td>—</td>
-<td align="right">60</td>
+<td align="right">-54%</td>
+<td>일치</td>
 </tr>
 <tr>
-<td>보완</td>
-<td>선크림 끈적임</td>
-<td align="right">4 / 100</td>
-<td>—</td>
-<td align="right">38</td>
-</tr>
-<tr>
-<td>보완</td>
+<td>밀림</td>
+<td align="right">-26%</td>
 <td>선크림 밀림</td>
-<td align="right">7 / 100</td>
-<td>—</td>
-<td align="right">44</td>
+<td align="right">-31%</td>
+<td>일치</td>
 </tr>
 <tr>
-<td>보완</td>
-<td>선크림 단점</td>
-<td align="right">3 / 100</td>
-<td>—</td>
-<td align="right">36</td>
-</tr>
-<tr>
-<td>보완</td>
-<td>선크림 건조</td>
-<td align="right">8 / 100</td>
-<td>—</td>
-<td align="right">46</td>
-</tr>
-<tr>
-<td>보완</td>
+<td>단점·불만</td>
+<td align="right">-31%</td>
 <td>선스틱 단점</td>
-<td align="right">2 / 100</td>
-<td>—</td>
-<td align="right">34</td>
-</tr>
-<tr>
-<td>보완</td>
-<td>선크림 모공</td>
-<td align="right">15 / 100</td>
-<td>—</td>
-<td align="right">60</td>
+<td align="right">-31%</td>
+<td>일치</td>
 </tr>
 </tbody></table>
-<p>라운드별 신규 발견 기여(수집 범위 판정 입력):</p>
-<pre><code>S1·시드                    7    2,108,162    2,108,162 100.0%       100.0%
-R1·확장1                 459   11,540,559   13,648,721  88.5%        58.3%   ⚠️ limit
-R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%         1.1%
-</code></pre>
+<h2>다음 순서</h2>
 <ul>
-<li>유니버스 533행 → 표기변형 묶음 506그룹 · 그룹 검색량 합 하한 11,790,069 ~ 상한 13,737,893건 [추정]</li>
-<li>시계열(월별 검색량) 조회 대상 107개 = 카테고리 기준선 1 + 축 분류 그룹 중 12개월 검색량 12,000건 이상 81 + 불편 긴 꼬리(1,200~12,000건) 25 [가정: 게이트]. 나머지 399개 검색어는 추세가 «시계열 없음»으로 남는다 [데이터 공백]</li>
-<li>브랜드 사전 보강(오타 표기 «가희»·«라로제» 추가)과 오탐 수정은 모두 조회가 끝난 뒤 0크레딧으로 다시 조립했다</li>
-<li>조회 후 사전 보정으로 2개(이지워시 선크림, 이지워시 무기자차 선크림)가 미분류로 옮겨졌다(«이지워시»가 «지워»에 걸린 오탐). 이 20크레딧의 시계열은 순위에 쓰이지 않았다</li>
-<li>추세 상태(그룹 수): 게이트 미달 25 · 결측 월 1 · 계산됨 81 · 시계열 없음 399</li>
-<li>브랜드 사전: 같은 날 선크림 키워드 지도 분석의 브랜드 목록에 이번 상위 검색어의 브랜드와 판매 채널(다이소·올리브영·알리)을 더했다. 채널 검색(«다이소 선크림»)은 카테고리 일반 니즈가 아니어서 브랜드 범위로 분리했다 [가정]</li>
-<li>«~없는 선크림»(백탁없는·눈시림 없는·끈적임 없는)처럼 불편을 피하려는 검색은 해당 불편(Pain)으로 셌다 [가정]</li>
+<li>먼저 상위 Pain 세 항목(세안·지우기 부담 · 백탁 · 눈시림)의 대표 검색어를 검색 결과 화면으로 열어, 어떤 제품·상황에서 나온 검색인지 확인합니다.</li>
+<li>그다음 절단된 확장 호출 4건을 더 큰 limit으로 다시 받을지, 그 비용과 함께 정합니다.</li>
+<li>마지막으로 미분류의 사전 공백 후보(roadmap_priority_선크림.md 끝)를 훑어 니즈 표현이 있으면 축 사전에 더하고 0크레딧으로 다시 조립합니다.</li>
+</ul>
+<h2>어떻게 모았나</h2>
+<ul>
+<li>시드는 3축으로 7개를 썼습니다. 카테고리어는 선크림 · 선스틱, 기능·속성어는 무기자차 선크림 · 톤업 선크림, 불편 탐침어는 선크림 백탁 · 선크림 눈시림 · 선크림 트러블입니다.</li>
+<li>시드 7개는 모두 검색량이 있었습니다(keyword_info ads_metrics) [실제 데이터].</li>
+<li>확장은 intent_finder로 시드 1개씩 불렀습니다(limit 100 · 정렬 검색량 · 문턱은 카테고리·기능어 50, 불편 탐침어 10 [가정]).</li>
+<li>보완 라운드에서 불편 탐침어 6개(선크림 끈적임 · 선크림 밀림 · 선크림 단점 · 선크림 건조 · 선스틱 단점 · 선크림 모공)를 존재 검증한 뒤 같은 방식으로 확장했습니다.</li>
+<li>유니버스 전량에 ads_metrics를 붙이고, 2단 대상(기준선 1 + 축 분류 ≥12,000 84 + Pain 긴 꼬리 1,200~12,000 23 = 108)만 월별 검색량(all)을 조회했습니다.</li>
+<li>축 사전은 2026-09-30 같은 요청 분석의 사전을 그대로 쓰고, 이번 유니버스에서 보이는 브랜드·제품명 3개(풀리 · 이지워시 · 전인화)만 더했습니다(0크레딧). 2단 대상은 사전 보강 전후로 같습니다.</li>
+<li>Pain을 사전 맨 위에 두었습니다. «~없는 선크림» 같은 회피형 검색은 해당 불편으로 셉니다 [가정].</li>
+<li>판매 채널(다이소 · 올리브영 등)은 브랜드 범위로 분리해 카테고리 일반 니즈에 섞이지 않게 했습니다 [가정].</li>
+<li>표기변형(선크림/썬크림, 띄어쓰기)은 canonical 그룹으로 묶고 하한(그룹 최댓값) ~ 상한(그룹 합)을 함께 적었습니다 [추정].</li>
 </ul>
 <h2>한계</h2>
 <ul>
-<li>월 단위 데이터이며 1개월 이상 늦다 — 이번 달 이슈의 불편은 아직 없다</li>
-<li>분류는 정규식 사전이 정한다. 제품명에 속성어가 들어간 검색(«자작나무 수분 선크림»·«구달 어성초 선크림»)은 브랜드 범위 속성으로 잡혀, 브랜드 속성 표는 사실상 대표 제품의 검색량이다</li>
-<li>«세안·지우기 부담»에는 «무기자차 선크림 세안»처럼 지우는 방법을 묻는 검색이 섞여 있다 — 불편 호소와 사용법 질문을 사전 규칙으로 가르지 못한다</li>
-<li>«선크림 추천»·«바르는 법»·«유통기한» 같은 구매·사용 정보 검색은 니즈가 아니어서 미분류로 두었다 — 분류율이 절반 아래인 이유다</li>
-<li>검색으로 표현되지 않는 불편(말로 설명하기 어려운 사용감)은 잡히지 않는다. 인구통계로 니즈를 나누지 않았다</li>
-<li>절단된 확장 호출 4건의 반환 상한을 올려 다시 부르면 순위가 바뀔 수 있다</li>
+<li>월 단위 데이터이며 약 2개월 지연이 있습니다. 기준월 이후의 출시·이슈는 반영되지 않습니다.</li>
+<li>검색은 관심 신호입니다. 검색량이 크다는 것이 불만이 크다거나 구매가 많다는 뜻은 아닙니다.</li>
+<li>분류는 정규식 사전이 정합니다. 사전에 없는 표현은 미분류로 남고, 부정 표현을 문맥으로 이해하지 않습니다.</li>
+<li>불편 검색이 줄고 있어도 불편이 해소되었다고 단정하지 않습니다. 제품 변화·표현 변화·검색 채널 이동을 이 데이터로 가를 수 없습니다.</li>
+<li>왜 그 불편이 검색되는지(특정 제품·계절·성분 이슈)는 이 분석으로 답하지 못합니다.</li>
+<li>화장품 표현 규칙에 따라, 이 결과로 특정 제품의 효능을 단정하는 문구를 만들지 않습니다. 광고 문구는 심의 전 초안으로 다룹니다.</li>
 </ul>
 <h2>크레딧 원장</h2>
+<p>이번 분석 소진 합계는 3,014 크레딧이며, 사용자 승인 상한은 4,534 크레딧입니다 [실제 데이터].</p>
 <table>
 <thead>
 <tr>
 <th align="right">#</th>
-<th>커넥터</th>
+<th>호출</th>
 <th>내용</th>
 <th align="right">추정</th>
 <th align="right">실제</th>
@@ -630,24 +594,24 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <td>intent_finder/keyword_list</td>
 <td>STEP 2 R1 선크림 백탁 (limit 100 · 문턱 10)</td>
 <td align="right">230</td>
-<td align="right">98</td>
-<td align="right">34</td>
+<td align="right">90</td>
+<td align="right">30</td>
 </tr>
 <tr>
 <td align="right">7</td>
 <td>intent_finder/keyword_list</td>
 <td>STEP 2 R1 선크림 눈시림 (limit 100 · 문턱 10)</td>
 <td align="right">230</td>
-<td align="right">98</td>
-<td align="right">34</td>
+<td align="right">90</td>
+<td align="right">30</td>
 </tr>
 <tr>
 <td align="right">8</td>
 <td>intent_finder/keyword_list</td>
 <td>STEP 2 R1 선크림 트러블 (limit 100 · 문턱 10)</td>
 <td align="right">230</td>
-<td align="right">60</td>
-<td align="right">15</td>
+<td align="right">58</td>
+<td align="right">14</td>
 </tr>
 <tr>
 <td align="right">9</td>
@@ -662,16 +626,16 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <td>intent_finder/keyword_list</td>
 <td>STEP 2 R2 보완(불편 탐침) 선크림 끈적임 (limit 100 · 문턱 10)</td>
 <td align="right">230</td>
-<td align="right">38</td>
-<td align="right">4</td>
+<td align="right">40</td>
+<td align="right">5</td>
 </tr>
 <tr>
 <td align="right">11</td>
 <td>intent_finder/keyword_list</td>
 <td>STEP 2 R2 보완(불편 탐침) 선크림 밀림 (limit 100 · 문턱 10)</td>
 <td align="right">230</td>
-<td align="right">44</td>
-<td align="right">7</td>
+<td align="right">46</td>
+<td align="right">8</td>
 </tr>
 <tr>
 <td align="right">12</td>
@@ -708,56 +672,77 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <tr>
 <td align="right">16</td>
 <td>keyword_info</td>
-<td>STEP 4 유니버스 전량 ads_metrics (506)</td>
-<td align="right">506</td>
-<td align="right">506</td>
-<td align="right">533</td>
+<td>STEP 4 유니버스 전량 ads_metrics (501)</td>
+<td align="right">501</td>
+<td align="right">501</td>
+<td align="right">530</td>
 </tr>
 <tr>
 <td align="right">17</td>
 <td>keyword_info</td>
-<td>STEP 5 2단 all (M=107 · select_stage2.py)</td>
-<td align="right">1,070</td>
-<td align="right">1,070</td>
-<td align="right">115</td>
-</tr>
-<tr>
-<td align="right"></td>
-<td></td>
-<td><strong>합계</strong></td>
-<td align="right">4,579</td>
-<td align="right"><strong>3,023</strong></td>
-<td align="right"></td>
+<td>STEP 5 2단 all (M=108 · select_stage2.py)</td>
+<td align="right">1,080</td>
+<td align="right">1,080</td>
+<td align="right">117</td>
 </tr>
 </tbody></table>
-<p>이번 분석 소진은 응답 cost_detail.total_cost 합산이다. 계정의 월간 누적 사용량(잔여량 아님)은 마지막 호출 시점 95,374이다 [실제 데이터].</p>
 <h2>산출 파일</h2>
-<ul>
-<li><code>roadmap_priority_선크림.csv</code> — 축 × 브랜드 범위별 니즈 항목 순위(31행). 비율 열(volume_share_*, yoy*, baseline_yoy)은 0~1 소수</li>
-<li><code>voc_decomposition_선크림.csv</code> — 검색어별 축·항목·그룹 검색량·추세(533행)</li>
-<li><code>roadmap_priority_선크림.md</code> — 스킬 스크립트가 낸 원본 리포트</li>
-<li><code>keyword_universe.csv</code> · <code>trend.csv</code> · <code>axes.json</code>(3축 사전) · <code>ledger.json</code>(크레딧 원장)</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>roadmap_priority_선크림.md / .csv</td>
+<td>축 × 브랜드 범위별 니즈 항목 순위(voc_axes.py 출력)</td>
+</tr>
+<tr>
+<td>voc_decomposition_선크림.csv</td>
+<td>검색어별 축·니즈 항목·그룹 검색량·추세</td>
+</tr>
+<tr>
+<td>keyword_universe.csv</td>
+<td>유니버스 전량 지표와 분류</td>
+</tr>
+<tr>
+<td>trend.csv</td>
+<td>검색어 단위 전년 동기 재계산(trend_yoy.py)</td>
+</tr>
+<tr>
+<td>coverage_curve.txt · check_refmonth.txt · select_stage2_after_fix.txt</td>
+<td>수집 범위 · 기준월 · 2단 대상 판정</td>
+</tr>
+<tr>
+<td>axes.json</td>
+<td>이번 분석의 3축 사전</td>
+</tr>
+<tr>
+<td>ledger.json</td>
+<td>호출별 크레딧 원장</td>
+</tr>
+</tbody></table>
 </section>
 <section class="panel md" id="p-r1" hidden><h1>고객 니즈 3축 분해 — 선크림</h1>
 <ul>
-<li>데이터 기준월: <strong>2026-08</strong> · 조회일: <strong>2026-09-30</strong> · 지연: <strong>1개월</strong> (기준월은 응답에서 읽는다)</li>
-<li>추세 비교 창: 2026-05<del>2026-07 vs 2025-05</del>2025-07 · 마지막 달 제외(기본) · 게이트(전년 창) 그룹 3,000건 · 항목 합산 1,000건 [가정]</li>
-<li>마지막 달 미완결 의심: 3/115행 (최신 월 MoM이 전년 같은 구간보다 30%p 이상 나쁨 · check_refmonth.py와 같은 규칙) [추정]</li>
-<li>카테고리 기준선(선크림) 전년 동기: <strong>-11%</strong> [실제 데이터 계산] — 항목 추세를 이 값과 함께 읽는다(«기준선 대비» 열)</li>
-<li>수집 범위 판정: 보류(R1 절단 — 카테고리어·기능어 시드 4건이 limit 100에 도달)</li>
-<li>분류율(canonical 그룹 볼륨 기준 [추정]): 하한 기준 45.1% ~ 상한 기준 41.8% · 논브랜드 비중 하한 기준 27.7% ~ 상한 기준 31.3% · 검색량 미반환 그룹 0개</li>
-<li>그룹 볼륨 합 [추정]: 하한 11,790,069 ~ 상한 13,737,893 — 하한 = 표기변형 그룹 최댓값(변형이 같은 검색의 중복) · 상한 = 그룹 합(변형이 서로 다른 검색). 응답만으로 어느 쪽인지 알 수 없어 둘 다 싣는다</li>
-<li>같은 검색의 중복 행(시계열·지표 일치, build_universe <code>dup_of</code>) 0행은 한 번만 셌다 [추정]</li>
+<li>데이터 기준월: <strong>2026-10</strong> · 조회일: <strong>2026-12-09</strong> · 지연: <strong>2개월</strong> (기준월은 응답에서 읽습니다)</li>
+<li>추세 비교 창: 2026-07<del>2026-09 vs 2025-07</del>2025-09 · 마지막 달 제외(기본) · 게이트(전년 창) 그룹 3,000건 · 항목 합산 1,000건 [가정]</li>
+<li>마지막 달 미완결 의심: 19/117행 (최신 월 MoM이 전년 같은 구간보다 30%p 이상 나쁨 · check_refmonth.py와 같은 규칙) [추정]</li>
+<li>카테고리 기준선(선크림) 전년 동기: <strong>-11%</strong> [실제 데이터 계산] — 항목 추세를 이 값과 함께 읽습니다(«기준선 대비» 열)</li>
+<li>수집 범위 판정: 보류(R1 절단 · R2 기여 0.3%)</li>
+<li>분류율(canonical 그룹 볼륨 기준 [추정]): 하한 기준 45.2% ~ 상한 기준 41.9% · 논브랜드 비중 하한 기준 27.6% ~ 상한 기준 31.2% · 검색량 미반환 그룹 0개</li>
+<li>그룹 볼륨 합 [추정]: 하한 12,013,457 ~ 상한 14,027,868 — 하한 = 표기변형 그룹 최댓값(변형이 같은 검색의 중복) · 상한 = 그룹 합(변형이 서로 다른 검색). 응답만으로 어느 쪽인지 알 수 없어 둘 다 싣습니다</li>
+<li>같은 검색의 중복 행(시계열·지표 일치, build_universe <code>dup_of</code>) 0행은 한 번만 셌습니다 [추정]</li>
 <li>카테고리 경계: 경계 밖(exclude) 0행 · 0건 집계 제외 · 경계 점검 대상 0그룹 [가정]</li>
-<li>순위·판정은 하한 기준 · 상한 기준에서 순위·판정이 뒤집히는 항목 0개(표의 «상한 시 뒤집힘»)</li>
-<li>전년 동기 추세는 그룹 대표 검색어의 시계열로 계산했다 — 하한 기준이며 상한 시계열은 없다</li>
-<li>추세 상태(그룹 수): 게이트 미달 25 · 결측 월 1 · 계산됨 81 · 시계열 없음 399</li>
+<li>순위·판정은 하한 기준 · 상한 기준에서 순위·판정이 뒤집히는 항목 4개(표의 «상한 시 뒤집힘»)</li>
+<li>전년 동기 추세는 그룹 대표 검색어의 시계열로 계산했습니다 — 하한 기준이며 상한 시계열은 없습니다</li>
+<li>추세 상태(그룹 수): 게이트 미달 30 · 결측 월 1 · 계산됨 77 · 시계열 없음 395</li>
 </ul>
 <blockquote>
-<p>검색량 단위는 건(사람 수 아님). 검색은 관심 신호이며 구매·사용·만족도가 아니다.
-불편 검색이 줄었다고 불만이 줄었다고 단정하지 않는다 — 카테고리 전체 검색이 함께 줄었는지 기준선과 비교한다.
-순위는 검색량 순이며 로드맵 결정이 아니라 <strong>검토 후보</strong>다.</p>
+<p>검색량 단위는 건(사람 수 아님). 검색은 관심 신호이며 구매·사용·만족도가 아닙니다.
+불편 검색이 줄었다고 불만이 줄었다고 단정하지 않습니다 — 카테고리 전체 검색이 함께 줄었는지 기준선과 비교합니다.
+순위는 검색량 순이며 로드맵 결정이 아니라 <strong>검토 후보</strong>입니다.</p>
 </blockquote>
 <h2>Pain · 논브랜드</h2>
 <table>
@@ -777,57 +762,90 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <tbody><tr>
 <td align="right">1</td>
 <td>세안·지우기 부담 [추정·분류]</td>
-<td align="right">하한 66,772 ~ 상한 102,412</td>
-<td align="right">30% / 39%</td>
-<td align="right">-29%</td>
+<td align="right">하한 92,188 ~ 상한 127,228</td>
+<td align="right">37% / 45%</td>
+<td align="right">-32%</td>
 <td>하락</td>
-<td>-20% 기준선보다 약함</td>
+<td>-23% 기준선보다 약함</td>
 <td>—</td>
-<td>선크림 세안 · 무기자차 선크림 세안 · 무기자차 선크림 클렌징</td>
+<td>선크림 세안 · 선크림 세안제 · 무기자차 선크림 세안</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>백탁 [추정·분류]</td>
-<td align="right">하한 61,276 ~ 상한 61,276</td>
-<td align="right">27% / 23%</td>
-<td align="right">-15%</td>
-<td>보합</td>
-<td>-5% 기준선과 같이 움직임</td>
+<td align="right">하한 60,982 ~ 상한 60,982</td>
+<td align="right">24% / 21%</td>
+<td align="right">-22%</td>
+<td>하락</td>
+<td>-13% 기준선보다 약함</td>
 <td>—</td>
 <td>백탁없는 선크림 · 선크림 백탁 · 선크림 백탁현상</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td>눈시림 [추정·분류]</td>
-<td align="right">하한 51,559 ~ 상한 51,559</td>
-<td align="right">23% / 20%</td>
-<td align="right">-45%</td>
+<td align="right">하한 50,663 ~ 상한 50,663</td>
+<td align="right">20% / 18%</td>
+<td align="right">-47%</td>
 <td>하락</td>
-<td>-38% 기준선보다 약함</td>
+<td>-41% 기준선보다 약함</td>
 <td>—</td>
 <td>눈시림 없는 선크림 · 선크림 눈시림 · 선크림 눈 시림 성분</td>
 </tr>
 <tr>
 <td align="right">4</td>
-<td>트러블·모공 막힘 [추정·분류]</td>
-<td align="right">하한 15,238 ~ 상한 15,238</td>
-<td align="right">7% / 6%</td>
-<td align="right">-41%</td>
+<td>끈적임 [추정·분류]</td>
+<td align="right">하한 15,244 ~ 상한 15,244</td>
+<td align="right">6% / 5%</td>
+<td align="right">-34%</td>
 <td>하락</td>
-<td>-34% 기준선보다 약함</td>
+<td>-26% 기준선보다 약함</td>
 <td>—</td>
-<td>선크림 트러블 · 모공 안막는 선크림 · 논코메도제닉 무기자차 선크림</td>
+<td>끈적임 없는 선크림 · 끈적임 없는 선스틱 · 끈적임 없는 바디 선크림</td>
 </tr>
 <tr>
 <td align="right">5</td>
-<td>끈적임 [추정·분류]</td>
-<td align="right">하한 14,926 ~ 상한 14,926</td>
-<td align="right">7% / 6%</td>
+<td>트러블·모공 막힘 [추정·분류]</td>
+<td align="right">하한 14,598 ~ 상한 14,598</td>
+<td align="right">6% / 5%</td>
+<td align="right">-51%</td>
+<td>하락</td>
+<td>-45% 기준선보다 약함</td>
+<td>—</td>
+<td>선크림 트러블 · 모공 안막는 선크림 · 트러블 선크림</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>밀림 [추정·분류]</td>
+<td align="right">하한 7,848 ~ 상한 7,848</td>
+<td align="right">3% / 3%</td>
+<td align="right">-26%</td>
+<td>하락</td>
+<td>-17% 기준선보다 약함</td>
+<td>—</td>
+<td>선크림 밀림 · 선크림 때밀림 · 선크림 화장 밀림</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>단점·불만 [추정·분류]</td>
+<td align="right">하한 4,321 ~ 상한 4,321</td>
+<td align="right">2% / 2%</td>
 <td align="right">-31%</td>
 <td>하락</td>
-<td>-22% 기준선보다 약함</td>
+<td>-23% 기준선보다 약함</td>
 <td>—</td>
-<td>끈적임 없는 선크림 · 끈적임 없는 선스틱 · 끈적임 없는 선크림 추천</td>
+<td>선스틱 단점 · 무기자차 선크림 단점 · 유기자차 선크림 단점</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>건조함 [추정·분류]</td>
+<td align="right">하한 3,446 ~ 상한 3,446</td>
+<td align="right">1% / 1%</td>
+<td align="right">— (계산 불가: 시계열 없음 8)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>선크림 건조 · 선크림 건조함 · 선크림 바르면 건조</td>
 </tr>
 </tbody></table>
 <h2>Pain · 브랜드</h2>
@@ -848,31 +866,31 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <tbody><tr>
 <td align="right">1</td>
 <td>눈시림 [추정·분류]</td>
-<td align="right">하한 9,417 ~ 상한 9,417</td>
-<td align="right">56% / 56%</td>
-<td align="right">— (계산 불가: 게이트 미달 1 · 시계열 없음 17 (합산 게이트 미달 · 전년 창 890))</td>
+<td align="right">하한 8,848 ~ 상한 8,848</td>
+<td align="right">54% / 54%</td>
+<td align="right">— (계산 불가: 게이트 미달 1 · 시계열 없음 13 (합산 게이트 미달 · 전년 창 640))</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td>달바 선크림 눈시림 · 비오레 선크림 눈시림 · 닥터지 선크림 눈시림</td>
+<td>달바 선크림 눈시림 · 비오레 선크림 눈시림 · 자작나무 선크림 눈시림</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>트러블·모공 막힘 [추정·분류]</td>
-<td align="right">하한 4,762 ~ 상한 4,762</td>
-<td align="right">29% / 29%</td>
-<td align="right">+22%</td>
+<td align="right">하한 5,548 ~ 상한 5,548</td>
+<td align="right">34% / 34%</td>
+<td align="right">+48%</td>
 <td>상승</td>
-<td>+37% 기준선보다 강함</td>
+<td>+66% 기준선보다 강함</td>
 <td>—</td>
 <td>후시다인 더마 트러블 징크 카밍 선크림 · 후시다인 더마 트러블 선크림</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td>백탁 [추정·분류]</td>
-<td align="right">하한 2,513 ~ 상한 2,513</td>
-<td align="right">15% / 15%</td>
-<td align="right">— (계산 불가: 시계열 없음 7)</td>
+<td align="right">하한 2,129 ~ 상한 2,129</td>
+<td align="right">13% / 13%</td>
+<td align="right">— (계산 불가: 시계열 없음 4)</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -897,41 +915,41 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <tbody><tr>
 <td align="right">1</td>
 <td>톤업·커버 [추정·분류]</td>
-<td align="right">하한 568,496 ~ 상한 711,436</td>
-<td align="right">37% / 41%</td>
-<td align="right">-15%</td>
+<td align="right">하한 574,270 ~ 상한 720,750</td>
+<td align="right">36% / 40%</td>
+<td align="right">-9%</td>
 <td>보합</td>
-<td>-4% 기준선과 같이 움직임</td>
+<td>+2% 기준선과 같이 움직임</td>
 <td>—</td>
 <td>톤업 선크림 · 파데프리 선크림 · 톤업 선크림 추천</td>
 </tr>
 <tr>
 <td align="right">2</td>
-<td>자차 방식(무기·유기) [추정·분류]</td>
-<td align="right">하한 441,597 ~ 상한 503,247</td>
-<td align="right">29% / 29%</td>
-<td align="right">+0%</td>
-<td>보합</td>
-<td>+13% 기준선보다 강함</td>
-<td>—</td>
-<td>무기자차 선크림 · 유기자차 선크림 · 무기자차 선크림 추천</td>
+<td>제형(스틱·쿠션 등) [추정·분류]</td>
+<td align="right">하한 457,335 ~ 상한 457,335</td>
+<td align="right">29% / 26%</td>
+<td align="right">-26%</td>
+<td>하락</td>
+<td>-17% 기준선보다 약함</td>
+<td>⚠ 순위 2→3</td>
+<td>선스틱 · 선스틱 추천 · 아기 선스틱</td>
 </tr>
 <tr>
 <td align="right">3</td>
-<td>제형(스틱·쿠션 등) [추정·분류]</td>
-<td align="right">하한 430,829 ~ 상한 430,829</td>
-<td align="right">28% / 25%</td>
-<td align="right">-20%</td>
-<td>하락</td>
-<td>-10% 기준선보다 약함</td>
-<td>—</td>
-<td>선스틱 · 선스틱 추천 · 아기 선스틱</td>
+<td>자차 방식(무기·유기) [추정·분류]</td>
+<td align="right">하한 446,109 ~ 상한 510,849</td>
+<td align="right">28% / 29%</td>
+<td align="right">-2%</td>
+<td>보합</td>
+<td>+10% 기준선과 같이 움직임</td>
+<td>⚠ 순위 3→2</td>
+<td>무기자차 선크림 · 무기자차 선크림 추천 · 유기자차 선크림</td>
 </tr>
 <tr>
 <td align="right">4</td>
 <td>워터프루프 [추정·분류]</td>
-<td align="right">하한 99,110 ~ 상한 99,110</td>
-<td align="right">6% / 6%</td>
+<td align="right">하한 98,020 ~ 상한 98,020</td>
+<td align="right">6% / 5%</td>
 <td align="right">-19%</td>
 <td>보합</td>
 <td>-9% 기준선과 같이 움직임</td>
@@ -957,20 +975,20 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <tbody><tr>
 <td align="right">1</td>
 <td>제형(스틱·쿠션 등) [추정·분류]</td>
-<td align="right">하한 1,348,946 ~ 상한 1,348,946</td>
-<td align="right">49% / 49%</td>
-<td align="right">-22%</td>
+<td align="right">하한 1,312,475 ~ 상한 1,312,475</td>
+<td align="right">48% / 48%</td>
+<td align="right">-48%</td>
 <td>하락</td>
-<td>-12% 기준선보다 약함</td>
+<td>-42% 기준선보다 약함</td>
 <td>—</td>
-<td>ahc 선스틱 · 덱스 선스틱 · 오브제 선스틱</td>
+<td>ahc 선스틱 · 오브제 선스틱 · 덱스 선스틱</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>톤업·커버 [추정·분류]</td>
-<td align="right">하한 1,149,210 ~ 상한 1,149,210</td>
-<td align="right">41% / 41%</td>
-<td align="right">-1%</td>
+<td align="right">하한 1,150,566 ~ 상한 1,150,566</td>
+<td align="right">42% / 42%</td>
+<td align="right">-0%</td>
 <td>보합</td>
 <td>+11% 기준선보다 강함</td>
 <td>—</td>
@@ -979,22 +997,22 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <tr>
 <td align="right">3</td>
 <td>자차 방식(무기·유기) [추정·분류]</td>
-<td align="right">하한 234,664 ~ 상한 234,664</td>
-<td align="right">8% / 8%</td>
-<td align="right">+27%</td>
+<td align="right">하한 244,702 ~ 상한 244,702</td>
+<td align="right">9% / 9%</td>
+<td align="right">+33%</td>
 <td>잠정</td>
-<td>+43% 잠정</td>
+<td>+49% 잠정</td>
 <td>—</td>
 <td>에스트라 무기자차 선크림 · 자작나무 무기자차 선크림 · 구달 무기자차 선크림</td>
 </tr>
 <tr>
 <td align="right">4</td>
 <td>차단 지수(SPF·PA) [추정·분류]</td>
-<td align="right">하한 37,710 ~ 상한 37,710</td>
+<td align="right">하한 35,490 ~ 상한 35,490</td>
 <td align="right">1% / 1%</td>
-<td align="right">-34%</td>
+<td align="right">-53%</td>
 <td>하락</td>
-<td>-26% 기준선보다 약함</td>
+<td>-47% 기준선보다 약함</td>
 <td>—</td>
 <td>바나나보트 선크림 100</td>
 </tr>
@@ -1017,59 +1035,60 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <tbody><tr>
 <td align="right">1</td>
 <td>사용 대상(아기·남성·임산부) [추정·분류]</td>
-<td align="right">하한 222,680 ~ 상한 331,900</td>
-<td align="right">55% / 56%</td>
-<td align="right">+2%</td>
+<td align="right">하한 229,130 ~ 상한 334,550</td>
+<td align="right">55% / 54%</td>
+<td align="right">+8%</td>
 <td>보합</td>
-<td>+15% 기준선보다 강함</td>
+<td>+21% 기준선보다 강함</td>
 <td>—</td>
 <td>남자 썬크림 · 아기 선크림 · 남자 선크림 추천</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>해외 제품 [추정·분류]</td>
-<td align="right">하한 60,990 ~ 상한 104,110</td>
-<td align="right">15% / 18%</td>
-<td align="right">-7%</td>
+<td align="right">하한 60,640 ~ 상한 103,750</td>
+<td align="right">15% / 17%</td>
+<td align="right">-13%</td>
 <td>보합</td>
-<td>+4% 기준선과 같이 움직임</td>
+<td>-2% 기준선과 같이 움직임</td>
 <td>—</td>
 <td>일본 선크림</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td>사용 부위(바디·얼굴) [추정·분류]</td>
-<td align="right">하한 50,910 ~ 상한 81,010</td>
-<td align="right">12% / 14%</td>
-<td align="right">-18%</td>
-<td>보합</td>
-<td>-8% 기준선과 같이 움직임</td>
+<td align="right">하한 51,140 ~ 상한 81,650</td>
+<td align="right">12% / 13%</td>
+<td align="right">-27%</td>
+<td>하락</td>
+<td>-18% 기준선보다 약함</td>
 <td>—</td>
 <td>바디 선크림</td>
 </tr>
 <tr>
 <td align="right">4</td>
 <td>화장 궁합 [추정·분류]</td>
-<td align="right">하한 37,670 ~ 상한 37,670</td>
-<td align="right">9% / 6%</td>
-<td align="right">-7%</td>
+<td align="right">하한 39,870 ~ 상한 39,870</td>
+<td align="right">10% / 6%</td>
+<td align="right">-1%</td>
 <td>보합</td>
-<td>+5% 기준선과 같이 움직임</td>
-<td>—</td>
+<td>+11% 기준선보다 강함</td>
+<td>⚠ 순위 4→5</td>
 <td>화잘먹 선크림</td>
 </tr>
 <tr>
 <td align="right">5</td>
 <td>수분·촉촉 [추정·분류]</td>
-<td align="right">하한 31,460 ~ 상한 31,460</td>
-<td align="right">8% / 5%</td>
-<td align="right">+16%</td>
+<td align="right">하한 32,820 ~ 상한 53,530</td>
+<td align="right">8% / 9%</td>
+<td align="right">+12%</td>
 <td>보합</td>
-<td>+30% 기준선보다 강함</td>
-<td>—</td>
+<td>+26% 기준선보다 강함</td>
+<td>⚠ 순위 5→4</td>
 <td>수분 선크림</td>
 </tr>
 </tbody></table>
+<p>상위 5개만 실었습니다 — 전체 6개는 roadmap_priority CSV에 있습니다</p>
 <h2>Attribute · 브랜드</h2>
 <table>
 <thead>
@@ -1088,40 +1107,40 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <tbody><tr>
 <td align="right">1</td>
 <td>수분·촉촉 [추정·분류]</td>
-<td align="right">하한 283,980 ~ 상한 283,980</td>
-<td align="right">79% / 79%</td>
-<td align="right">-14%</td>
+<td align="right">하한 320,880 ~ 상한 320,880</td>
+<td align="right">75% / 75%</td>
+<td align="right">-0%</td>
 <td>보합</td>
-<td>-4% 기준선과 같이 움직임</td>
+<td>+12% 기준선보다 강함</td>
 <td>—</td>
-<td>자작나무 수분 선크림 · 라운드랩 자작나무 수분 선크림</td>
+<td>자작나무 수분 선크림 · 라운드랩 자작나무 수분 선크림 · 쌀 세라 수분 선크림</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>순한·진정 [추정·분류]</td>
-<td align="right">하한 40,020 ~ 상한 40,020</td>
-<td align="right">11% / 11%</td>
-<td align="right">+24%</td>
+<td align="right">하한 72,563 ~ 상한 72,563</td>
+<td align="right">17% / 17%</td>
+<td align="right">+172%</td>
 <td>상승</td>
-<td>+39% 기준선보다 강함</td>
+<td>+204% 기준선보다 강함</td>
 <td>—</td>
-<td>구달 어성초 선크림</td>
+<td>구달 어성초 선크림 · 마일드랩 선크림</td>
 </tr>
 <tr>
 <td align="right">3</td>
 <td>피부 타입(지성·건성) [추정·분류]</td>
-<td align="right">하한 34,140 ~ 상한 34,140</td>
-<td align="right">10% / 10%</td>
-<td align="right">+21%</td>
+<td align="right">하한 35,550 ~ 상한 35,550</td>
+<td align="right">8% / 8%</td>
+<td align="right">+30%</td>
 <td>상승</td>
-<td>+35% 기준선보다 강함</td>
+<td>+46% 기준선보다 강함</td>
 <td>—</td>
 <td>이니스프리 노세범 선크림</td>
 </tr>
 <tr>
 <td align="right">4</td>
 <td>모공 케어 [추정·분류]</td>
-<td align="right">하한 508 ~ 상한 508</td>
+<td align="right">하한 408 ~ 상한 408</td>
 <td align="right">0% / 0%</td>
 <td align="right">— (계산 불가: 시계열 없음 1)</td>
 <td>—</td>
@@ -1132,9 +1151,11 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 </tbody></table>
 <h2>카테고리 경계 점검</h2>
 <p>경계 밖(exclude 패턴 — 집계 제외): 없음</p>
-<p>카테고리어를 포함하지 않는 검색어(집계에는 남아 있다 — 인접 카테고리면 exclude에 추가, 맞으면 category_terms 보강): 없음</p>
-<h2>미분류 상위 검색어(하한 순) — 축 사전 보강 후보</h2>
-<p>썬크림(583,810<del>1,141,120), 선크림 추천(367,890</del>367,890), 닥터지 선크림(347,450<del>347,450), 조선미녀 선크림(282,700</del>333,470), 달바 선크림(281,290<del>281,290), 헤라 썬크림(256,890</del>438,270), 다이소 선크림(220,590<del>407,060), 셀퓨전씨 선크림(214,820</del>251,630), 비오레 선크림(191,150<del>227,380), ahc 선크림(181,930</del>212,690), 자작나무 선크림(149,780<del>193,300), 랑콤 선크림(146,650</del>146,650), 구달 선크림(144,100<del>144,100), 에스트라 선크림(138,060</del>168,690), 식물나라 선크림(118,150~143,960)</p>
+<p>카테고리어를 포함하지 않는 검색어(집계에는 남아 있음 — 인접 카테고리면 exclude에 추가, 맞으면 category_terms 보강): 없음</p>
+<h2>미분류 검색어 — 지명 검색과 사전 공백 후보</h2>
+<p>미분류 71그룹 = 지명 검색 64그룹(하한<del>상한 5,944,047</del>7,373,136) + 사전 공백 후보 7그룹(637,680~776,992) [추정 · 브랜드명·카테고리어를 걷어낸 잔여어 기준]</p>
+<p><strong>지명 검색(하한 순)</strong> — 브랜드명·카테고리어뿐이라 니즈 사전으로 채울 것이 없습니다(브랜드 범위 표는 브랜드 지명 검색을 따로 봅니다): 썬크림(604,710<del>1,184,610), 닥터지 선크림(341,580</del>341,580), 조선미녀 선크림(296,260<del>351,390), 달바 선크림(266,960</del>266,960), 헤라 썬크림(254,210<del>434,740), 다이소 선크림(245,460</del>456,930), 셀퓨전씨 선크림(207,890<del>244,770), 비오레 선크림(191,750</del>229,640), ahc 선크림(184,810<del>217,170), 자작나무 선크림(149,300</del>194,110), 구달 선크림(145,870<del>145,870), 랑콤 선크림(142,700</del>142,700), 에스트라 선크림(142,550<del>175,160), 라로슈포제 선크림(122,690</del>122,690), 식물나라 선크림(117,990~145,080)</p>
+<p><strong>사전 공백 후보(하한 순) — 축 사전 보강 후보</strong> · 괄호 안 «잔여어»가 제품명·브랜드면 brands에, 구매 탐색어(추천·순위·가격)면 미분류로 둡니다: 선크림 추천(잔여어 «추천» · 391,030<del>391,030), 다이소 선크림 추천(잔여어 «추천» · 브랜드 · 56,580</del>108,540), 올리브영 선크림 추천(잔여어 «추천» · 브랜드 · 46,580<del>93,150), 선크림 바르는법(잔여어 «바르는법» · 44,070</del>84,852), 바를 선크림(잔여어 «바를» · 34,500<del>34,500), 조선미녀 맑은쌀 선크림(잔여어 «맑은쌀» · 브랜드 · 33,090</del>33,090), 넘버즈인 3번 선크림(잔여어 «3번» · 브랜드 · 31,830~31,830)</p>
 <h2>라벨</h2>
 <ul>
 <li><code>[실제 데이터]</code> 검색량·monthly_volume과 그로부터의 직접 계산(전년 동기 · 기준선 전년 동기)</li>
@@ -1146,16 +1167,16 @@ R2·보완(불편 탐침)            39       40,652   13,689,373   0.3%        
 <section class="panel" id="p-t0" hidden data-table="0">
  <div class="tools"><input type="search" placeholder="니즈 항목 검색"><select data-f="1"><option value="">축 전체</option><option>Attribute</option><option>Feature</option><option>Pain</option><option>unclassified</option></select><select data-f="2"><option value="">브랜드 범위 전체</option><option>논브랜드</option><option>브랜드</option></select><span class="count"></span></div>
  <div class="scroll"><table class="u"><thead><tr><th data-k="0">니즈 항목</th><th data-k="1">축</th><th data-k="2">브랜드 범위</th><th data-k="3" class="n">볼륨 12개월(하한)</th><th data-k="4" class="n">상한</th><th data-k="5" class="n">축 안 비중</th><th data-k="6" class="n">축 안 순위</th><th data-k="7" class="n">전년 대비</th><th data-k="8" class="n">카테고리 대비</th><th data-k="9">추세 판정</th><th data-k="10">대표 검색어</th></tr></thead><tbody></tbody></table></div>
- <p class="foot">축·항목은 규칙 사전 [추정], 전년 대비는 마지막 달 제외 창(2026-05~07). 카테고리 기준선(선크림) 대비 상대 추세를 함께 본다. 원본: roadmap_priority_선크림.csv</p>
+ <p class="foot">축·항목은 규칙 사전 [추정], 전년 대비는 마지막 달 제외 창(2026-07~09). 카테고리 기준선(선크림) 대비 상대 추세 병기. 원본: roadmap_priority_선크림.csv</p>
 </section>
 <section class="panel" id="p-t1" hidden data-table="1">
  <div class="tools"><input type="search" placeholder="검색어 검색"><select data-f="1"><option value="">축 전체</option><option>Attribute</option><option>Feature</option><option>Pain</option><option>unclassified</option></select><select data-f="2"><option value="">니즈 항목 전체</option><option>건조함</option><option>끈적임</option><option>눈시림</option><option>단점·불만</option><option>모공 케어</option><option>밀림</option><option>백탁</option><option>브랜드·제품명</option><option>사용 대상(아기·남성·임산부)</option><option>사용 부위(바디·얼굴)</option><option>세안·지우기 부담</option><option>수분·촉촉</option><option>순한·진정</option><option>워터프루프</option><option>자차 방식(무기·유기)</option><option>제형(스틱·쿠션 등)</option><option>차단 지수(SPF·PA)</option><option>코어·일반</option><option>톤업·커버</option><option>트러블·모공 막힘</option><option>피부 타입(지성·건성)</option><option>해외 제품</option><option>화장 궁합</option></select><span class="count"></span></div>
  <div class="scroll"><table class="u"><thead><tr><th data-k="0">검색어</th><th data-k="1">축</th><th data-k="2">니즈 항목</th><th data-k="3">브랜드</th><th data-k="4" class="n">볼륨 12개월</th><th data-k="5" class="n">그룹 전년 대비</th><th data-k="6">여러 축</th></tr></thead><tbody></tbody></table></div>
  <p class="foot"> 원본: voc_decomposition_선크림.csv</p>
 </section>
-<p class="foot">find-customer-needs 스킬 산출물을 그대로 옮긴 페이지 — 수치는 스킬 스크립트와 응답 원장에서 나왔다. 동봉 파일: axes.json · roadmap_priority_선크림.csv · voc_decomposition_선크림.csv · request.md</p>
+<p class="foot">find-customer-needs 스킬 산출물을 그대로 옮긴 페이지 — 수치는 스킬 스크립트와 응답 원장에서 나왔습니다. 동봉 파일: axes.json · roadmap_priority_선크림.csv · voc_decomposition_선크림.csv · request.md</p>
 </div>
-<script type="application/json" id="data">[{"rows":[["세안·지우기 부담","Pain","논브랜드","66772","102412","0.2964","1","-0.2886","-0.2012","하락","선크림 세안 · 무기자차 선크림 세안 · 무기자차 선크림 클렌징"],["백탁","Pain","논브랜드","61276","61276","0.272","2","-0.1507","-0.0464","보합","백탁없는 선크림 · 선크림 백탁 · 선크림 백탁현상"],["눈시림","Pain","논브랜드","51559","51559","0.2289","3","-0.4492","-0.3815","하락","눈시림 없는 선크림 · 선크림 눈시림 · 선크림 눈 시림 성분"],["트러블·모공 막힘","Pain","논브랜드","15238","15238","0.0676","4","-0.4096","-0.3371","하락","선크림 트러블 · 모공 안막는 선크림 · 논코메도제닉 무기자차 선크림"],["끈적임","Pain","논브랜드","14926","14926","0.0663","5","-0.3072","-0.2221","하락","끈적임 없는 선크림 · 끈적임 없는 선스틱 · 끈적임 없는 선크림 추천"],["밀림","Pain","논브랜드","7746","7746","0.0344","6","-0.3715","-0.2943","하락","선크림 밀림 · 선크림 때밀림 · 선크림 화장 밀림"],["단점·불만","Pain","논브랜드","4250","4250","0.0189","7","-0.1627","-0.0598","보합","선스틱 단점 · 무기자차 선크림 단점 · 유기자차 선크림 단점"],["건조함","Pain","논브랜드","3521","3521","0.0156","8","","","","선크림 건조 · 선크림 건조함 · 선크림 바르면 건조"],["눈시림","Pain","브랜드","9417","9417","0.5642","1","","","","달바 선크림 눈시림 · 비오레 선크림 눈시림 · 닥터지 선크림 눈시림"],["트러블·모공 막힘","Pain","브랜드","4762","4762","0.2853","2","0.2188","0.3685","상승","후시다인 더마 트러블 징크 카밍 선크림 · 후시다인 더마 트러블 선크림"],["백탁","Pain","브랜드","2513","2513","0.1506","3","","","","다이 소 백탁 없는 선크림 · 닥터지 선크림 백탁 · 올리브영 백탁 없는 선크림"],["톤업·커버","Feature","논브랜드","568496","711436","0.3691","1","-0.1461","-0.0412","보합","톤업 선크림 · 파데프리 선크림 · 톤업 선크림 추천"],["자차 방식(무기·유기)","Feature","논브랜드","441597","503247","0.2867","2","0.0022","0.1253","보합","무기자차 선크림 · 유기자차 선크림 · 무기자차 선크림 추천"],["제형(스틱·쿠션 등)","Feature","논브랜드","430829","430829","0.2798","3","-0.2001","-0.1018","하락","선스틱 · 선스틱 추천 · 아기 선스틱"],["워터프루프","Feature","논브랜드","99110","99110","0.0644","4","-0.1931","-0.094","보합","워터프루프 선크림"],["제형(스틱·쿠션 등)","Feature","브랜드","1348946","1348946","0.4869","1","-0.2199","-0.1241","하락","ahc 선스틱 · 덱스 선스틱 · 오브제 선스틱"],["톤업·커버","Feature","브랜드","1149210","1149210","0.4148","2","-0.0136","0.1076","보합","달바 톤업 선크림 · 헤라 톤업 선크림 · 이니스프리 톤업 선크림"],["자차 방식(무기·유기)","Feature","브랜드","234664","234664","0.0847","3","0.2718","0.428","잠정","에스트라 무기자차 선크림 · 자작나무 무기자차 선크림 · 구달 무기자차 선크림"],["차단 지수(SPF·PA)","Feature","브랜드","37710","37710","0.0136","4","-0.3402","-0.2592","하락","바나나보트 선크림 100"],["사용 대상(아기·남성·임산부)","Attribute","논브랜드","222680","331900","0.5458","1","0.0233","0.149","보합","남자 썬크림 · 아기 선크림 · 남자 선크림 추천"],["해외 제품","Attribute","논브랜드","60990","104110","0.1495","2","-0.0732","0.0406","보합","일본 선크림"],["사용 부위(바디·얼굴)","Attribute","논브랜드","50910","81010","0.1248","3","-0.1832","-0.0829","보합","바디 선크림"],["화장 궁합","Attribute","논브랜드","37670","37670","0.0923","4","-0.0653","0.0495","보합","화잘먹 선크림"],["수분·촉촉","Attribute","논브랜드","31460","31460","0.0771","5","0.1571","0.2992","보합","수분 선크림"],["모공 케어","Attribute","논브랜드","4282","4282","0.0105","6","","","","모공 선크림 · 선크림 모공 · 선크림 모공 디시"],["수분·촉촉","Attribute","브랜드","283980","283980","0.7918","1","-0.1446","-0.0395","보합","자작나무 수분 선크림 · 라운드랩 자작나무 수분 선크림"],["순한·진정","Attribute","브랜드","40020","40020","0.1116","2","0.2358","0.3876","상승","구달 어성초 선크림"],["피부 타입(지성·건성)","Attribute","브랜드","34140","34140","0.0952","3","0.2052","0.3532","상승","이니스프리 노세범 선크림"],["모공 케어","Attribute","브랜드","508","508","0.0014","4","","","","오드로이 모공수축 선크림"],["코어·일반","unclassified","논브랜드","1090890","1710725","1.0","1","0.1575","0.2997","보합","썬크림 · 선크림 추천 · 선크림 바르는법"],["브랜드·제품명","unclassified","브랜드","5379997","6285316","1.0","1","","","","닥터지 선크림 · 조선미녀 선크림 · 달바 선크림"]],"types":["text","tag","text","num","num","share","num","pct","pct","text","text"],"sort":3},{"rows":[["선크림 세안","Pain","세안·지우기 부담","","40900","-0.4282",""],["썬크림 세안","Pain","세안·지우기 부담","","35640","",""],["백탁없는 선크림","Pain","백탁","","23770","-0.0235",""],["눈시림 없는 선크림","Pain","눈시림","","20570","-0.6021",""],["선크림 눈시림","Pain","눈시림","","17540","-0.2503",""],["무기자차 선크림 세안","Pain","세안·지우기 부담","","16860","0.3673","Y"],["끈적임 없는 선크림","Pain","끈적임","","10470","-0.135",""],["선크림 백탁","Pain","백탁","","8260","-0.2518",""],["선크림 백탁현상","Pain","백탁","","5420","",""],["무기자차 선크림 클렌징","Pain","세안·지우기 부담","","5257","","Y"],["선크림 밀림","Pain","밀림","","4110","",""],["백탁 선크림","Pain","백탁","","3740","",""],["백탁없는 무기자차 선크림","Pain","백탁","","3624","","Y"],["끈적임 없는 선스틱","Pain","끈적임","","3526","-0.5528","Y"],["선크림 트러블","Pain","트러블·모공 막힘","","3012","",""],["선스틱 단점","Pain","단점·불만","","2900","","Y"],["후시다인 더마 트러블 징크 카밍 선크림","Pain","트러블·모공 막힘","후시다인","2690","","Y"],["달바 선크림 눈시림","Pain","눈시림","달바","2600","",""],["백탁있는 선크림","Pain","백탁","","2415","",""],["모공 안막는 선크림","Pain","트러블·모공 막힘","","2361","","Y"],["후시다인 더마 트러블 선크림","Pain","트러블·모공 막힘","후시다인","2072","",""],["선크림 눈 시림 성분","Pain","눈시림","","2040","",""],["눈시림 없는 톤업 선크림","Pain","눈시림","","1796","","Y"],["무기자차 선크림 백탁","Pain","백탁","","1788","","Y"],["논코메도제닉 무기자차 선크림","Pain","트러블·모공 막힘","","1688","","Y"],["눈 시림 선크림","Pain","눈시림","","1646","",""],["백탁 현상 없는 선크림","Pain","백탁","","1620","",""],["백탁없는 선크림 추천","Pain","백탁","","1604","",""],["선크림 백탁 없이 바르는 법","Pain","백탁","","1440","",""],["선크림 피부 트러블","Pain","트러블·모공 막힘","","1403","",""],["트러블 선크림","Pain","트러블·모공 막힘","","1350","",""],["선크림 때밀림","Pain","밀림","","1254","",""],["백탁 없는 선크림 디시","Pain","백탁","","1230","",""],["눈시림 없는 선크림 추천","Pain","눈시림","","1220","",""],["무기자차 선크림 세안디시","Pain","세안·지우기 부담","","1200","","Y"],["선크림 눈 시림 해결","Pain","눈시림","","1137","",""],["무기자차 선크림 클렌징 밀크","Pain","세안·지우기 부담","","1113","","Y"],["선크림 눈시림 이유","Pain","눈시림","","1098","",""],["트러블 피부 선크림","Pain","트러블·모공 막힘","","1039","",""],["선크림 바르면 트러블","Pain","트러블·모공 막힘","","974","",""],["선크림 백탁 디시","Pain","백탁","","970","",""],["선크림 눈시림 해결 디시","Pain","눈시림","","950","",""],["트러블 안나는 선크림","Pain","트러블·모공 막힘","","947","",""],["무기자차 선크림 눈시림","Pain","눈시림","","942","","Y"],["비오레 선크림 눈시림","Pain","눈시림","비오레","900","",""],["닥터지 선크림 눈시림","Pain","눈시림","닥터지","827","",""],["자작나무 선크림 눈시림","Pain","눈시림","자작나무","798","",""],["선크림 건조","Pain","건조함","","785","",""],["눈시림 없는 선크림 더쿠","Pain","눈시림","","780","",""],["다이 소 백탁 없는 선크림","Pain","백탁","다이소","778","",""],["무기자차 선크림 세안법","Pain","세안·지우기 부담","","734","","Y"],["무기자차 선크림 이중세안","Pain","세안·지우기 부담","","708","","Y"],["선크림 모공끼임","Pain","트러블·모공 막힘","","708","","Y"],["선크림 백탁현상 해결","Pain","백탁","","700","",""],["백탁 선크림 추천","Pain","백탁","","650","",""],["선크림 화장 밀림","Pain","밀림","","646","","Y"],["선크림 건조함","Pain","건조함","","621","",""],["눈시림 없는 선크림 디시","Pain","눈시림","","600","",""],["자작나무 수분 선크림 눈시림","Pain","눈시림","자작나무","596","","Y"],["닥터지 선크림 백탁","Pain","백탁","닥터지","591","",""],["선크림 밀림 현상","Pain","밀림","","591","",""],["선크림 눈시림 디시","Pain","눈시림","","580","",""],["선크림 바르면 건조","Pain","건조함","","574","",""],["선크림 바르고 건조할때","Pain","건조함","","563","",""],["무기자차 선크림 단점","Pain","단점·불만","","561","","Y"],["헤라 선크림 눈시림","Pain","눈시림","헤라","518","",""],["조선미녀 선크림 눈시림","Pain","눈시림","조선미녀","463","",""],["선크림 트러블 디시","Pain","트러블·모공 막힘","","460","",""],["트러블 없는 선크림","Pain","트러블·모공 막힘","","444","",""],["올리브영 백탁 없는 선크림","Pain","백탁","올리브영","440","",""],["백탁없는 남자 선크림","Pain","백탁","","430","","Y"],["선크림 밀림더쿠","Pain","밀림","","420","",""],["남자 선크림 백탁","Pain","백탁","","419","","Y"],["백탁없는 톤업 선크림","Pain","백탁","","411","","Y"],["남자 선크림 백탁디시","Pain","백탁","","410","","Y"],["선크림 백탁 없는","Pain","백탁","","406","",""],["피지오겔 선크림 눈시림","Pain","눈시림","피지오겔","405","",""],["끈적임 없는 선크림 추천","Pain","끈적임","","397","",""],["선크림 모공 막힘","Pain","트러블·모공 막힘","","390","","Y"],["에스쁘아 선크림 눈시림","Pain","눈시림","에스쁘아","384","",""],["선크림 밀림 디시","Pain","밀림","","380","",""],["밀림없는 선크림","Pain","밀림","","345","",""],["선크림 끈적임","Pain","끈적임","","343","",""],["라로슈포제 선크림 눈시림","Pain","눈시림","라로슈포제","341","",""],["선크림 백탁 없애기","Pain","백탁","","331","",""],["다이소 선크림 눈시림","Pain","눈시림","다이소","329","",""],["셀퓨전씨 선크림 눈시림","Pain","눈시림","셀퓨전씨","326","",""],["유기자차 선크림 단점","Pain","단점·불만","","314","","Y"],["선크림 백탁 뜻","Pain","백탁","","301","",""],["백탁 심한 선크림","Pain","백탁","","296","",""],["속 건조 선크림","Pain","건조함","","291","",""],["아넷사 선크림 눈시림","Pain","눈시림","아넷사","290","",""],["백탁있는 선크림 추천","Pain","백탁","","290","",""],["선크림 눈시림 더쿠","Pain","눈시림","","290","",""],["무기자차 선크림 건조","Pain","건조함","","287","","Y"],["선크림 건조디시","Pain","건조함","","280","",""],["백탁없는 선크림 올리브영","Pain","백탁","올리브영","275","",""],["선크림 백탁 없애는 법","Pain","백탁","","271","",""],["선크림 단점","Pain","단점·불만","","265","",""],["유기자차 선크림 눈시림","Pain","눈시림","","250","","Y"],["백탁없는 선크림 더쿠","Pain","백탁","","230","",""],["자작나무 수분 선크림 백탁","Pain","백탁","자작나무","217","","Y"],["선스틱 단점 디시","Pain","단점·불만","","210","","Y"],["끈적임 없는 선크림 디시","Pain","끈적임","","190","",""],["식물나라 선크림 눈시림","Pain","눈시림","식물나라","180","",""],["이니스프리 선크림 눈시림","Pain","눈시림","이니스프리","151","",""],["에스트라 선크림 백탁","Pain","백탁","에스트라","140","",""],["선크림 트러블더쿠","Pain","트러블·모공 막힘","","140","",""],["무기자차 선크림 트러블","Pain","트러블·모공 막힘","","139","","Y"],["남자 백탁 없는 선크림 디시","Pain","백탁","","130","","Y"],["일리윤 선크림 눈시림","Pain","눈시림","일리윤","128","",""],["선크림 백탁더쿠","Pain","백탁","","120","",""],["선크림 눈시림방지","Pain","눈시림","","120","",""],["선크림 바르고 건조","Pain","건조함","","120","",""],["아떼 선크림 눈시림","Pain","눈시림","아떼","112","",""],["더마 트러블 징크 카밍 선크림","Pain","트러블·모공 막힘","","87","","Y"],["자작나무 선크림 백탁","Pain","백탁","자작나무","72","",""],["시세이도 선크림 눈시림","Pain","눈시림","시세이도","69","",""],["피부 트러블 선크림","Pain","트러블·모공 막힘","","64","",""],["선크림만 바르면 트러블","Pain","트러블·모공 막힘","","32","",""],["톤업 선크림","Feature","톤업·커버","","279780","-0.1466",""],["달바 톤업 선크림","Feature","톤업·커버","달바","254840","0.0462",""],["무기자차 선크림","Feature","자차 방식(무기·유기)","","241160","0.0155",""],["ahc 선스틱","Feature","제형(스틱·쿠션 등)","AHC","224410","-0.3446",""],["선스틱","Feature","제형(스틱·쿠션 등)","","212700","-0.1931",""],["덱스 선스틱","Feature","제형(스틱·쿠션 등)","덱스","145780","-0.2681",""],["톤업 썬크림","Feature","톤업·커버","","142940","",""],["오브제 선스틱","Feature","제형(스틱·쿠션 등)","오브제","140530","0.0161",""],["헤라 톤업 선크림","Feature","톤업·커버","헤라","135930","0.2085",""],["워터프루프 선크림","Feature","워터프루프","","99110","-0.1931",""],["파데프리 선크림","Feature","톤업·커버","","93820","-0.2777",""],["선스틱 추천","Feature","제형(스틱·쿠션 등)","","84840","-0.2306",""],["가히 선스틱","Feature","제형(스틱·쿠션 등)","가히","69500","-0.3964",""],["톤업 선크림 추천","Feature","톤업·커버","","62780","-0.1853",""],["무기자차 썬크림","Feature","자차 방식(무기·유기)","","61650","",""],["넛세린 선스틱","Feature","제형(스틱·쿠션 등)","넛세린","59810","1.1502",""],["다이소 선스틱","Feature","제형(스틱·쿠션 등)","다이소","48850","0.3797",""],["유기자차 선크림","Feature","자차 방식(무기·유기)","","46950","0.0023",""],["무기자차 선크림 추천","Feature","자차 방식(무기·유기)","","46200","0.3763",""],["남자 톤업 선크림","Feature","톤업·커버","","42980","0.4688","Y"],["김정문알로에 선스틱","Feature","제형(스틱·쿠션 등)","김정문","42790","-0.2402",""],["이니스프리 톤업 선크림","Feature","톤업·커버","이니스프리","37710","0.272",""],["바나나보트 선크림 100","Feature","차단 지수(SPF·PA)","바나나보트","37710","-0.3402",""],["토코보 선스틱","Feature","제형(스틱·쿠션 등)","토코보","37270","1.1223",""],["다이소 톤업선크림","Feature","톤업·커버","다이소","35110","0.0631",""],["식물나라 톤업 선크림","Feature","톤업·커버","식물나라","34400","0.1613",""],["식물나라 선스틱","Feature","제형(스틱·쿠션 등)","식물나라","31620","-0.3029",""],["달바 워터풀 톤업 선크림","Feature","톤업·커버","달바","30480","-0.0969",""],["구달 톤업 선크림","Feature","톤업·커버","구달","29070","-0.2271",""],["닥터지 선스틱","Feature","제형(스틱·쿠션 등)","닥터지","28980","-0.4376",""],["자작나무 톤업 선크림","Feature","톤업·커버","자작나무","27730","-0.2113",""],["무기자차 선스틱","Feature","자차 방식(무기·유기)","","27060","-0.2388",""],["아트델리 톤업 선크림","Feature","톤업·커버","아트델리","26022","",""],["닥터지 톤업 선크림","Feature","톤업·커버","닥터지","22230","-0.4038",""],["김정문 선스틱","Feature","제형(스틱·쿠션 등)","김정문","21850","-0.3413",""],["에스트라 무기자차 선크림","Feature","자차 방식(무기·유기)","에스트라","21610","0.7714",""],["라로슈포제 톤업 선크림","Feature","톤업·커버","라로슈포제","20600","-0.1472",""],["올리브영 톤업 선크림","Feature","톤업·커버","올리브영","20280","-0.2342",""],["가희 선스틱","Feature","제형(스틱·쿠션 등)","가희","19820","-0.8681",""],["유이크 톤업 선크림","Feature","톤업·커버","유이크","19400","-0.6405",""],["셀퓨전씨 선 스틱","Feature","제형(스틱·쿠션 등)","셀퓨전씨","18970","0.1211",""],["헤라 선크림 톤업","Feature","톤업·커버","헤라","18050","",""],["에스트라 톤업 선크림","Feature","톤업·커버","에스트라","17690","-0.0035",""],["셀퓨전씨 톤업 선크림","Feature","톤업·커버","셀퓨전씨","17550","-0.3182",""],["듀이트리 선스틱","Feature","제형(스틱·쿠션 등)","듀이트리","17510","-0.535",""],["px 선스틱","Feature","제형(스틱·쿠션 등)","px","17150","0.1829",""],["올리브영 선스틱","Feature","제형(스틱·쿠션 등)","올리브영","15920","-0.1529",""],["달바 선스틱","Feature","제형(스틱·쿠션 등)","달바","15460","-0.4922",""],["그린핑거 선스틱","Feature","제형(스틱·쿠션 등)","그린핑거","15260","-0.3741",""],["차앤박 톤업 선크림","Feature","톤업·커버","차앤박","14790","-0.0637",""],["이니스프리 노세범 톤업 선크림","Feature","톤업·커버","이니스프리","14370","","Y"],["설화수 상백톤업선크림","Feature","톤업·커버","설화수","14350","0.2099",""],["달바 선크림 톤업","Feature","톤업·커버","달바","14180","",""],["자작나무 무기자차 선크림","Feature","자차 방식(무기·유기)","자작나무","14150","-0.1218",""],["달바 핑크 톤업 선크림","Feature","톤업·커버","달바","13990","-0.1541",""],["ahc 마스터즈 에어 리치 선스틱","Feature","제형(스틱·쿠션 등)","AHC","13690","0.2985",""],["랑콤 톤업 선크림","Feature","톤업·커버","랑콤","13690","0.1095",""],["설화수 톤업 선크림","Feature","톤업·커버","설화수","13660","0.1763",""],["아기 선스틱","Feature","제형(스틱·쿠션 등)","","13630","-0.0464","Y"],["구달 무기자차 선크림","Feature","자차 방식(무기·유기)","구달","13620","0.0178",""],["선크림 무기 자차","Feature","자차 방식(무기·유기)","","12910","-0.3705",""],["아떼 무기자차 선크림","Feature","자차 방식(무기·유기)","아떼","12850","0.7309",""],["메이크프렘 톤업 선크림","Feature","톤업·커버","메이크프렘","12840","-0.492",""],["가히 에어리 핏 선스틱","Feature","제형(스틱·쿠션 등)","가히","12320","-0.5227",""],["시세이도 선스틱","Feature","제형(스틱·쿠션 등)","시세이도","12170","-0.2188",""],["아비브 톤업 선크림","Feature","톤업·커버","아비브","11880","",""],["딘시 톤업 선크림","Feature","톤업·커버","딘시","11769","",""],["아토팜 선스틱","Feature","제형(스틱·쿠션 등)","아토팜","11710","",""],["라로제 선스틱","Feature","제형(스틱·쿠션 등)","라로제","11580","",""],["자작나무 선스틱","Feature","제형(스틱·쿠션 등)","자작나무","11350","",""],["다이소 무기자차 선크림","Feature","자차 방식(무기·유기)","다이소","11330","",""],["스킨 아쿠아 톤업 선크림","Feature","톤업·커버","스킨아쿠아","10920","",""],["남자 선스틱","Feature","제형(스틱·쿠션 등)","","10820","","Y"],["자작나무 수분 톤업 선크림","Feature","톤업·커버","자작나무","10720","","Y"],["닥터지 그린 마일드 업 선스틱","Feature","제형(스틱·쿠션 등)","닥터지","10630","","Y"],["오브제 포어제로 선스틱","Feature","제형(스틱·쿠션 등)","오브제","10270","",""],["이즈앤트리 선 스틱","Feature","제형(스틱·쿠션 등)","이즈앤트리","10230","",""],["달바 퍼플 톤업 선크림","Feature","톤업·커버","달바","10150","",""],["에스쁘아 톤업 선크림","Feature","톤업·커버","에스쁘아","10120","",""],["토리든 선스틱","Feature","제형(스틱·쿠션 등)","토리든","10080","",""],["유이크 선스틱","Feature","제형(스틱·쿠션 등)","유이크","9930","",""],["달바 톤업 선크림 퍼플","Feature","톤업·커버","달바","9770","",""],["닥터지 선크림 무기자차","Feature","자차 방식(무기·유기)","닥터지","9770","",""],["ahc 마스터즈 선스틱","Feature","제형(스틱·쿠션 등)","AHC","9670","",""],["몽디에스 선스틱","Feature","제형(스틱·쿠션 등)","몽디에스","9628","",""],["아이오페 톤업 선크림","Feature","톤업·커버","아이오페","9430","",""],["무기자차 톤업 선크림","Feature","자차 방식(무기·유기)","","9230","",""],["조선미녀 선스틱","Feature","제형(스틱·쿠션 등)","조선미녀","9140","",""],["닥터지 무기자차 선크림","Feature","자차 방식(무기·유기)","닥터지","9060","",""],["워터프루프 선스틱","Feature","제형(스틱·쿠션 등)","","8980","",""],["선크림 무기자차 유기자차","Feature","자차 방식(무기·유기)","","8790","",""],["쿨링 선스틱","Feature","제형(스틱·쿠션 등)","","8760","",""],["선스틱 효과","Feature","제형(스틱·쿠션 등)","","8680","",""],["비레디 선스틱","Feature","제형(스틱·쿠션 등)","비레디","8670","",""],["헤라 uv프로텍터 톤업 선크림","Feature","톤업·커버","헤라","8640","",""],["박세리 선스틱","Feature","제형(스틱·쿠션 등)","박세리","8500","",""],["아비브 선스틱","Feature","제형(스틱·쿠션 등)","아비브","8490","",""],["넘버즈인 톤업 선크림","Feature","톤업·커버","넘버즈인","8420","",""],["메디힐 선스틱","Feature","제형(스틱·쿠션 등)","메디힐","8398","",""],["톤업 선스틱","Feature","톤업·커버","","8260","",""],["선스틱 선크림 차이","Feature","제형(스틱·쿠션 등)","","8037","",""],["올리브 영 무기자차 선크림","Feature","자차 방식(무기·유기)","올리브영","8030","",""],["선스틱 끝까지 쓰기","Feature","제형(스틱·쿠션 등)","","7769","",""],["듀이트리 톤업 선크림","Feature","톤업·커버","듀이트리","7740","",""],["비오레 톤업 선크림","Feature","톤업·커버","비오레","7640","",""],["가히 캐비어 선스틱","Feature","제형(스틱·쿠션 등)","가히","7565","",""],["에스트라 선크림 무기자차","Feature","자차 방식(무기·유기)","에스트라","7520","",""],["자작나무 수분 선스틱","Feature","제형(스틱·쿠션 등)","자작나무","7510","","Y"],["ahc 톤업 선크림","Feature","톤업·커버","AHC","7450","",""],["선스틱 바르는 법","Feature","제형(스틱·쿠션 등)","","7443","",""],["노세범 선스틱","Feature","제형(스틱·쿠션 등)","","7290","","Y"],["유아 선스틱","Feature","제형(스틱·쿠션 등)","","7249","","Y"],["올리브영 선스틱 추천","Feature","제형(스틱·쿠션 등)","올리브영","7200","",""],["메디필 선스틱","Feature","제형(스틱·쿠션 등)","메디필","7160","",""],["포어 제로 오일 컨트롤 선스틱","Feature","제형(스틱·쿠션 등)","","7020","","Y"],["네이처리퍼블릭 선스틱","Feature","제형(스틱·쿠션 등)","네이처리퍼블릭","6950","",""],["달바 그린 톤업 선크림","Feature","톤업·커버","달바","6930","",""],["에스트라 더마uv365 장벽수분 무기자차 선크림","Feature","자차 방식(무기·유기)","에스트라","6890","","Y"],["구달 선크림 무기자차","Feature","자차 방식(무기·유기)","구달","6870","",""],["애터미 선스틱","Feature","제형(스틱·쿠션 등)","애터미","6858","",""],["선크림 유기자차 무기자차","Feature","자차 방식(무기·유기)","","6820","",""],["자작나무 수분 선크림 무기자차","Feature","자차 방식(무기·유기)","자작나무","6790","","Y"],["군마트 선스틱","Feature","제형(스틱·쿠션 등)","군마트","6480","",""],["선크림 무기자차 유기자차 차이","Feature","자차 방식(무기·유기)","","6400","",""],["오휘 선스틱","Feature","제형(스틱·쿠션 등)","오휘","6310","",""],["다이소 선스틱 추천","Feature","제형(스틱·쿠션 등)","다이소","6240","",""],["달바 톤업 선크림 핑크","Feature","톤업·커버","달바","6220","",""],["ahc 에어리치 선스틱","Feature","제형(스틱·쿠션 등)","AHC","6210","",""],["자작나무 선크림 무기자차","Feature","자차 방식(무기·유기)","자작나무","6030","",""],["아떼 톤업 선크림","Feature","톤업·커버","아떼","6000","",""],["비플레인 톤업 선크림","Feature","톤업·커버","비플레인","5980","",""],["미샤 톤업 선크림","Feature","톤업·커버","미샤","5900","",""],["토리든 무기자차 선크림","Feature","자차 방식(무기·유기)","토리든","5860","",""],["조선미녀 톤업 선크림","Feature","톤업·커버","조선미녀","5796","",""],["파데프리 톤업 선크림","Feature","톤업·커버","","5720","",""],["ahc 선스틱 22g","Feature","제형(스틱·쿠션 등)","AHC","5680","",""],["디렉터 파이 선스틱","Feature","제형(스틱·쿠션 등)","디렉터파이","5544","",""],["올리브영 톤업 선크림 추천","Feature","톤업·커버","올리브영","5520","",""],["기름종이 선스틱","Feature","제형(스틱·쿠션 등)","","5413","","Y"],["톤업 선크림 남자","Feature","톤업·커버","","5387","","Y"],["라운드랩 선스틱","Feature","제형(스틱·쿠션 등)","라운드랩","5380","",""],["구달 선스틱","Feature","제형(스틱·쿠션 등)","구달","5360","",""],["토리든 톤업 선크림","Feature","톤업·커버","토리든","5280","",""],["키즈 선스틱","Feature","제형(스틱·쿠션 등)","","5272","","Y"],["빌리프 톤업 선크림","Feature","톤업·커버","빌리프","5080","",""],["아떼 비건 릴리프 무기자차 선크림","Feature","자차 방식(무기·유기)","아떼","5070","","Y"],["라운드랩 톤업 선크림","Feature","톤업·커버","라운드랩","5050","",""],["더마블록 선스틱","Feature","제형(스틱·쿠션 등)","더마블록","5050","",""],["헤라 uv 톤업 선크림","Feature","톤업·커버","헤라","5040","",""],["헤라 선스틱","Feature","제형(스틱·쿠션 등)","헤라","5040","",""],["에뛰드 톤업 선크림","Feature","톤업·커버","에뛰드","5000","",""],["올영 톤업 선크림","Feature","톤업·커버","올영","4991","",""],["셀퓨전씨 선크림 무기자차","Feature","자차 방식(무기·유기)","셀퓨전씨","4960","",""],["오브제 포어 제로 오일 컨트롤 선스틱","Feature","제형(스틱·쿠션 등)","오브제","4890","","Y"],["닥터아토 선스틱","Feature","제형(스틱·쿠션 등)","닥터","4880","",""],["남자 톤업 선크림 디시","Feature","톤업·커버","","4800","","Y"],["아트델리 멜라 컷 톤업 선크림","Feature","톤업·커버","아트델리","4760","",""],["어린이 선스틱","Feature","제형(스틱·쿠션 등)","","4751","","Y"],["cnp 톤업 선크림","Feature","톤업·커버","CNP","4680","",""],["남자 선스틱 추천","Feature","제형(스틱·쿠션 등)","","4606","","Y"],["일본 톤업 선크림","Feature","톤업·커버","","4600","","Y"],["이니스프리 선스틱","Feature","제형(스틱·쿠션 등)","이니스프리","4560","",""],["달바 무기자차 선크림","Feature","자차 방식(무기·유기)","달바","4480","",""],["메디큐브 톤업 선크림","Feature","톤업·커버","메디큐브","4470","",""],["빌리프 선스틱","Feature","제형(스틱·쿠션 등)","빌리프","4450","",""],["톤업크림 선크림 순서","Feature","톤업·커버","","4424","",""],["톤업 선크림 바르는 법","Feature","톤업·커버","","4408","",""],["오브제 선스틱 후기","Feature","제형(스틱·쿠션 등)","오브제","4336","",""],["닥터지 선크림 톤업","Feature","톤업·커버","닥터지","4320","",""],["무기자차 선크림 추천 디시","Feature","자차 방식(무기·유기)","","4300","",""],["바이오힐보 톤업 선크림","Feature","톤업·커버","바이오힐보","4270","",""],["싸이닉 선스틱","Feature","제형(스틱·쿠션 등)","싸이닉","4270","",""],["넛세린 시카밤 선스틱","Feature","제형(스틱·쿠션 등)","넛세린","4241","","Y"],["달바 선크림 무기자차","Feature","자차 방식(무기·유기)","달바","4240","",""],["ahc 내추럴 퍼펙션 프레쉬 선스틱","Feature","제형(스틱·쿠션 등)","AHC","4200","",""],["촉촉한 톤업 선크림","Feature","톤업·커버","","4180","","Y"],["라운드랩 무기자차 선크림","Feature","자차 방식(무기·유기)","라운드랩","4160","",""],["마데카 선스틱","Feature","제형(스틱·쿠션 등)","마데카","4154","",""],["토코보 코튼 소프트 선스틱","Feature","제형(스틱·쿠션 등)","토코보","4060","",""],["두잉왓 선스틱","Feature","제형(스틱·쿠션 등)","두잉왓","4035","",""],["지성 톤업 선크림","Feature","톤업·커버","","4028","","Y"],["프리메라 톤업 선크림","Feature","톤업·커버","프리메라","4025","",""],["구달 어성초 톤업 선크림","Feature","톤업·커버","구달","4020","","Y"],["벤튼 선스틱","Feature","제형(스틱·쿠션 등)","벤튼","3990","",""],["에뛰드 순정 톤업 선크림","Feature","톤업·커버","에뛰드","3949","",""],["선스틱 디시","Feature","제형(스틱·쿠션 등)","","3930","",""],["비오템 선스틱","Feature","제형(스틱·쿠션 등)","비오템","3890","",""],["아이오페 선스틱","Feature","제형(스틱·쿠션 등)","아이오페","3890","",""],["달바 톤업 선크림 그린","Feature","톤업·커버","달바","3870","",""],["마미 케어 들깨톤업 선크림","Feature","톤업·커버","마미케어","3851","",""],["건성 톤업 선크림","Feature","톤업·커버","","3811","","Y"],["이니스프리 톤업 노세범 선크림","Feature","톤업·커버","이니스프리","3720","","Y"],["더마블록 톤업 선크림","Feature","톤업·커버","더마블록","3692","",""],["다이소 톤업 선크림 추천","Feature","톤업·커버","다이소","3664","",""],["선스틱 선크림","Feature","제형(스틱·쿠션 등)","","3656","",""],["에뛰드 무기자차 선크림","Feature","자차 방식(무기·유기)","에뛰드","3630","",""],["바디 톤업 선크림","Feature","톤업·커버","","3613","","Y"],["남자 톤업 선크림 추천 디시","Feature","톤업·커버","","3610","","Y"],["닥터자르트 선스틱","Feature","제형(스틱·쿠션 등)","닥터자르트","3593","",""],["ahc 내추럴 퍼펙션 더블쉴드 선스틱","Feature","제형(스틱·쿠션 등)","AHC","3590","",""],["선크림 선스틱","Feature","제형(스틱·쿠션 등)","","3557","",""],["아이디얼포맨 선스틱","Feature","제형(스틱·쿠션 등)","아이디얼포맨","3540","","Y"],["오브제 오일 컨트롤 선스틱","Feature","제형(스틱·쿠션 등)","오브제","3517","","Y"],["톤업 선크림 남자 디시","Feature","톤업·커버","","3500","","Y"],["스타라이크 파데 프리 톤업 선크림","Feature","톤업·커버","스타라이크","3457","",""],["오브제 선스틱 디시","Feature","제형(스틱·쿠션 등)","오브제","3450","",""],["아떼 선크림 무기자차","Feature","자차 방식(무기·유기)","아떼","3408","",""],["라운드랩 자작나무 수분 톤업 선크림","Feature","톤업·커버","라운드랩","3400","","Y"],["px 무기자차 선크림","Feature","자차 방식(무기·유기)","px","3400","",""],["톤업 선크림 디시","Feature","톤업·커버","","3390","",""],["피지 오겔 톤업 선크림","Feature","톤업·커버","피지오겔","3309","",""],["디올 톤업 선크림","Feature","톤업·커버","디올","3303","",""],["보타니컬테라피 선스틱","Feature","제형(스틱·쿠션 등)","보타니컬테라피","3256","",""],["피지오겔 선스틱","Feature","제형(스틱·쿠션 등)","피지오겔","3244","",""],["올리브영 오브제 선스틱","Feature","제형(스틱·쿠션 등)","오브제","3227","",""],["스와니 브 멜라 즈노 톤업 선크림","Feature","톤업·커버","스와니브","3222","",""],["aa 선스틱","Feature","제형(스틱·쿠션 등)","","3220","",""],["조선미녀 선크림 무기자차","Feature","자차 방식(무기·유기)","조선미녀","3216","",""],["듀이트리 어반 쉐이드 쿨 카밍 선스틱","Feature","제형(스틱·쿠션 등)","듀이트리","3210","","Y"],["선스틱 기내반입","Feature","제형(스틱·쿠션 등)","","3206","","Y"],["다이소 선크림 무기자차","Feature","자차 방식(무기·유기)","다이소","3125","",""],["오휘 톤업 선크림","Feature","톤업·커버","오휘","3041","",""],["선크림 유기자차 무기자차 차이","Feature","자차 방식(무기·유기)","","3034","",""],["남성 톤업 선크림","Feature","톤업·커버","","3020","","Y"],["남자 톤업 선크림 추천","Feature","톤업·커버","","2996","","Y"],["그린 톤업 선크림","Feature","톤업·커버","","2985","",""],["셀 퓨전 씨 선크림 톤업","Feature","톤업·커버","셀퓨전씨","2975","",""],["무기자차 선크림 디시","Feature","자차 방식(무기·유기)","","2960","",""],["에뛰드 순정 디렉터 무기자차 선크림","Feature","자차 방식(무기·유기)","에뛰드","2960","",""],["메이크프렘 수딩 핑크 톤업 선크림","Feature","톤업·커버","메이크프렘","2900","",""],["핑크 톤업 선크림","Feature","톤업·커버","","2857","",""],["임산부 무기자차 선크림","Feature","자차 방식(무기·유기)","","2840","","Y"],["노세범 톤업 선크림","Feature","톤업·커버","","2825","","Y"],["선크림 톤업","Feature","톤업·커버","","2810","",""],["톤업 선크림 더쿠","Feature","톤업·커버","","2770","",""],["바세린 톤업 선크림","Feature","톤업·커버","바세린","2760","",""],["일리윤 무기자차 선크림","Feature","자차 방식(무기·유기)","일리윤","2750","",""],["라로슈포제 선크림 톤업","Feature","톤업·커버","라로슈포제","2732","",""],["토니모리 톤업 선크림","Feature","톤업·커버","토니모리","2730","",""],["올영 톤업 선크림 추천","Feature","톤업·커버","올영","2688","",""],["촉촉 톤업 선크림","Feature","톤업·커버","","2660","","Y"],["라운드랩 자작나무 무기자차 선크림","Feature","자차 방식(무기·유기)","라운드랩","2490","",""],["토리든 선크림 무기자차","Feature","자차 방식(무기·유기)","토리든","2443","",""],["무기자차 선크림 바르는법","Feature","자차 방식(무기·유기)","","2434","",""],["식물나라 선크림 무기자차","Feature","자차 방식(무기·유기)","식물나라","2426","",""],["선크림 무기자차 유기자차 구분","Feature","자차 방식(무기·유기)","","2289","",""],["구달 맑은 어성초 진정 무기자차 선크림","Feature","자차 방식(무기·유기)","구달","2100","","Y"],["헤라 선크림 무기자차","Feature","자차 방식(무기·유기)","헤라","1957","",""],["이니스프리 무기자차 선크림","Feature","자차 방식(무기·유기)","이니스프리","1930","",""],["비오레 선크림 무기자차","Feature","자차 방식(무기·유기)","비오레","1913","",""],["이지워시 무기자차 선크림","Feature","자차 방식(무기·유기)","","1905","",""],["모공커버 선크림","Feature","톤업·커버","","1815","","Y"],["비프루브 마린 무기자차 마일드 선크림","Feature","자차 방식(무기·유기)","비프루브","1703","","Y"],["독도 선크림 무기 자차","Feature","자차 방식(무기·유기)","독도","1677","",""],["셀리맥스 브라이트닝 모공잡티 선크림","Feature","톤업·커버","셀리맥스","1660","","Y"],["토리든 다이브인 무기자차 마일드 선크림","Feature","자차 방식(무기·유기)","토리든","1649","","Y"],["선크림 유기자차 무기자차 구분","Feature","자차 방식(무기·유기)","","1595","",""],["ahc 선크림 무기자차","Feature","자차 방식(무기·유기)","AHC","1588","",""],["무기자차 선크림 뜻","Feature","자차 방식(무기·유기)","","1586","",""],["올리브영 무기자차 선크림 추천","Feature","자차 방식(무기·유기)","올리브영","1557","",""],["논나노 무기자차 선크림","Feature","자차 방식(무기·유기)","","1501","",""],["에뛰드 순정 무기자차 선크림","Feature","자차 방식(무기·유기)","에뛰드","1414","",""],["라운드랩 선크림 무기자차","Feature","자차 방식(무기·유기)","라운드랩","1388","",""],["구달 어성초 무기자차 선크림","Feature","자차 방식(무기·유기)","구달","1358","","Y"],["라운드랩 자작나무 선크림 무기자차","Feature","자차 방식(무기·유기)","라운드랩","1355","",""],["구달 어성초 선크림 무기자차","Feature","자차 방식(무기·유기)","구달","1346","","Y"],["셀리맥스 모공 잡티 선크림","Feature","톤업·커버","셀리맥스","1344","","Y"],["남자 무기자차 선크림","Feature","자차 방식(무기·유기)","","1333","","Y"],["이니스프리 선크림 무기자차","Feature","자차 방식(무기·유기)","이니스프리","1312","",""],["피지오겔 선크림 무기자차","Feature","자차 방식(무기·유기)","피지오겔","1293","",""],["유이크 무기자차 선크림","Feature","자차 방식(무기·유기)","유이크","1224","",""],["무기자차 워터프루프 선크림","Feature","자차 방식(무기·유기)","","1213","",""],["에스쁘아 선크림 무기자차","Feature","자차 방식(무기·유기)","에스쁘아","1207","",""],["자작나무 수분 선크림 무기자차유기자차","Feature","자차 방식(무기·유기)","자작나무","1188","","Y"],["라로슈포제 선크림 무기자차","Feature","자차 방식(무기·유기)","라로슈포제","1178","",""],["아넷사 선크림 무기 자차","Feature","자차 방식(무기·유기)","아넷사","1156","",""],["무기자차 선크림 화장","Feature","자차 방식(무기·유기)","","1114","","Y"],["무기자차 유기자차 선크림 차이","Feature","자차 방식(무기·유기)","","1107","",""],["시드물 무기자차 선크림","Feature","자차 방식(무기·유기)","시드물","1093","",""],["에스트라 무기자차 선크림 디시","Feature","자차 방식(무기·유기)","에스트라","1080","",""],["무기자차 선크림 성분","Feature","자차 방식(무기·유기)","","1063","",""],["벤튼 무기자차 선크림","Feature","자차 방식(무기·유기)","벤튼","1060","",""],["에뛰드 순정 선크림 무기자차","Feature","자차 방식(무기·유기)","에뛰드","1057","",""],["무기자차 유기자차 선크림","Feature","자차 방식(무기·유기)","","1056","",""],["달바 톤업 선크림 무기자차","Feature","자차 방식(무기·유기)","달바","984","",""],["남자 무기자차 선크림 추천","Feature","자차 방식(무기·유기)","","961","","Y"],["선크림 무기자차 추천","Feature","자차 방식(무기·유기)","","894","",""],["헤라 톤업 선크림 무기자차","Feature","자차 방식(무기·유기)","헤라","845","",""],["디렉터파이 무기자차 선크림","Feature","자차 방식(무기·유기)","디렉터파이","845","",""],["무기자차 선크림 올리브영","Feature","자차 방식(무기·유기)","올리브영","788","",""],["셀퓨전씨 무기자차 선크림","Feature","자차 방식(무기·유기)","셀퓨전씨","787","",""],["라운드랩 자작나무 수분 선크림 무기자차","Feature","자차 방식(무기·유기)","라운드랩","753","","Y"],["무기자차 수분 선크림","Feature","자차 방식(무기·유기)","","744","","Y"],["메이크프렘 선크림 무기 자차","Feature","자차 방식(무기·유기)","메이크프렘","741","",""],["순한 무기자차 선크림","Feature","자차 방식(무기·유기)","","738","","Y"],["무기자차 선크림 추천 더쿠","Feature","자차 방식(무기·유기)","","720","",""],["무기자차 선크림 더쿠","Feature","자차 방식(무기·유기)","","690","",""],["모공 프라이머 선크림 순서","Feature","톤업·커버","","439","","Y"],["모공 커버 선크림 디시","Feature","톤업·커버","","130","","Y"],["모공 프라이머 선크림","Feature","톤업·커버","","98","","Y"],["자작나무 수분 선크림","Attribute","수분·촉촉","자작나무","249060","-0.1923",""],["남자 썬크림","Attribute","사용 대상(아기·남성·임산부)","","81720","0.3922",""],["아기 선크림","Attribute","사용 대상(아기·남성·임산부)","","79710","-0.1371",""],["남자 선크림","Attribute","사용 대상(아기·남성·임산부)","","78160","",""],["일본 선크림","Attribute","해외 제품","","60990","-0.0732",""],["바디 선크림","Attribute","사용 부위(바디·얼굴)","","50910","-0.1832",""],["일본 썬크림","Attribute","해외 제품","","43120","",""],["구달 어성초 선크림","Attribute","순한·진정","구달","40020","0.2358",""],["화잘먹 선크림","Attribute","화장 궁합","","37670","-0.0653",""],["라운드랩 자작나무 수분 선크림","Attribute","수분·촉촉","라운드랩","34920","0.3568",""],["이니스프리 노세범 선크림","Attribute","피부 타입(지성·건성)","이니스프리","34140","0.2052",""],["남자 선크림 추천","Attribute","사용 대상(아기·남성·임산부)","","32020","0.2045",""],["수분 선크림","Attribute","수분·촉촉","","31460","0.1571",""],["남자 썬 크림 추천","Attribute","사용 대상(아기·남성·임산부)","","31060","",""],["바디 썬크림","Attribute","사용 부위(바디·얼굴)","","30100","",""],["유아 선크림","Attribute","사용 대상(아기·남성·임산부)","","29230","-0.2557",""],["모공 선크림","Attribute","모공 케어","","2049","",""],["선크림 모공","Attribute","모공 케어","","1263","",""],["선크림 모공 디시","Attribute","모공 케어","","600","",""],["오드로이 모공수축 선크림","Attribute","모공 케어","오드로이","508","",""],["모공 선크림 디시","Attribute","모공 케어","","260","",""],["선크림 모공더쿠","Attribute","모공 케어","","110","",""],["썬크림","unclassified","코어·일반","","583810","0.1748",""],["선크림","unclassified","코어·일반","","557310","",""],["선크림 추천","unclassified","코어·일반","","367890","",""],["닥터지 선크림","unclassified","브랜드·제품명","닥터지","347450","",""],["조선미녀 선크림","unclassified","브랜드·제품명","조선미녀","282700","",""],["달바 선크림","unclassified","브랜드·제품명","달바","281290","",""],["헤라 썬크림","unclassified","브랜드·제품명","헤라","256890","",""],["다이소 선크림","unclassified","브랜드·제품명","다이소","220590","",""],["셀퓨전씨 선크림","unclassified","브랜드·제품명","셀퓨전씨","214820","",""],["비오레 선크림","unclassified","브랜드·제품명","비오레","191150","",""],["다이 소썬 크림","unclassified","브랜드·제품명","다이소","186470","",""],["ahc 선크림","unclassified","브랜드·제품명","AHC","181930","",""],["자작나무 선크림","unclassified","브랜드·제품명","자작나무","149780","",""],["헤라 선크림","unclassified","브랜드·제품명","헤라","149260","",""],["랑콤 선크림","unclassified","브랜드·제품명","랑콤","146650","",""],["구달 선크림","unclassified","브랜드·제품명","구달","144100","",""],["에스트라 선크림","unclassified","브랜드·제품명","에스트라","138060","",""],["식물나라 선크림","unclassified","브랜드·제품명","식물나라","118150","",""],["라로슈포제 선크림","unclassified","브랜드·제품명","라로슈포제","117490","",""],["에스쁘아 선크림","unclassified","브랜드·제품명","에스쁘아","106180","",""],["제로이드 선크림","unclassified","브랜드·제품명","제로이드","102120","",""],["양현종 썬크림","unclassified","브랜드·제품명","양현종","98220","",""],["이니스프리 선크림","unclassified","브랜드·제품명","이니스프리","96260","",""],["아넷사 선크림","unclassified","브랜드·제품명","아넷사","89870","",""],["양현종 선크림","unclassified","브랜드·제품명","양현종","77640","",""],["아떼 선크림","unclassified","브랜드·제품명","아떼","76720","",""],["바나나보트 선크림","unclassified","브랜드·제품명","바나나보트","73720","",""],["시세이도 선크림","unclassified","브랜드·제품명","시세이도","71350","",""],["px 선크림","unclassified","브랜드·제품명","px","68840","",""],["올리브영 선크림","unclassified","브랜드·제품명","올리브영","66430","",""],["애터미 선크림","unclassified","브랜드·제품명","애터미","66120","",""],["김고은 선크림","unclassified","브랜드·제품명","김고은","65433","",""],["듀이트리 선크림","unclassified","브랜드·제품명","듀이트리","59920","",""],["디렉터파이 선크림","unclassified","브랜드·제품명","디렉터파이","59720","",""],["인셀덤 선크림","unclassified","브랜드·제품명","인셀덤","57870","",""],["아이오페 선크림","unclassified","브랜드·제품명","아이오페","53880","",""],["키엘 선크림","unclassified","브랜드·제품명","키엘","53280","",""],["다이소 선크림 추천","unclassified","브랜드·제품명","다이소","53260","",""],["토리든 선크림","unclassified","브랜드·제품명","토리든","51500","",""],["설화수 선크림","unclassified","브랜드·제품명","설화수","51390","",""],["라운드랩 선크림","unclassified","브랜드·제품명","라운드랩","51310","",""],["조선미녀 썬 크림","unclassified","브랜드·제품명","조선미녀","50770","",""],["올리브영 썬크림","unclassified","브랜드·제품명","올리브영","50500","",""],["부쉬맨 선크림","unclassified","브랜드·제품명","부쉬맨","49680","",""],["도미나스 선크림","unclassified","브랜드·제품명","도미나스","49230","",""],["아네 사 선크림","unclassified","브랜드·제품명","아네사","48520","",""],["다이 소 썬크림 추천","unclassified","브랜드·제품명","다이소","48210","",""],["피지오겔 선크림","unclassified","브랜드·제품명","피지오겔","47840","",""],["유이크 선크림","unclassified","브랜드·제품명","유이크","47140","",""],["올리브 영 썬크림 추천","unclassified","브랜드·제품명","올리브영","46760","",""],["올리브영 선크림 추천","unclassified","브랜드·제품명","올리브영","46310","",""],["자작 나무 썬크림","unclassified","브랜드·제품명","자작나무","43520","",""],["선크림 바르는법","unclassified","코어·일반","","43290","",""],["스킨1004 선크림","unclassified","브랜드·제품명","스킨1004","43150","",""],["메이크프렘 선크림","unclassified","브랜드·제품명","메이크프렘","41360","",""],["스완 선크림","unclassified","브랜드·제품명","스완","40824","",""],["넘버즈인 선크림","unclassified","브랜드·제품명","넘버즈인","40060","",""],["썬크림 바르는 법","unclassified","코어·일반","","40045","",""],["덱스 선크림","unclassified","브랜드·제품명","덱스","39130","",""],["압토솔 선크림","unclassified","브랜드·제품명","압토솔","37920","",""],["메디힐 선크림","unclassified","브랜드·제품명","메디힐","37870","",""],["그린핑거 선크림","unclassified","브랜드·제품명","그린핑거","37380","",""],["셀 퓨전 씨 썬 크림","unclassified","브랜드·제품명","셀퓨전씨","36810","",""],["비플레인 선크림","unclassified","브랜드·제품명","비플레인","36530","",""],["비오레 썬크림","unclassified","브랜드·제품명","비오레","36230","",""],["오휘 선크림","unclassified","브랜드·제품명","오휘","35550","",""],["셀리맥스 선크림","unclassified","브랜드·제품명","셀리맥스","35240","",""],["니베아 선크림","unclassified","브랜드·제품명","니베아","34980","",""],["아비브 선크림","unclassified","브랜드·제품명","아비브","34050","",""],["바를 선크림","unclassified","코어·일반","","33850","",""],["이지워시 선크림","unclassified","코어·일반","","33600","-0.0856",""],["아토팜 선크림","unclassified","브랜드·제품명","아토팜","33320","",""],["해라썬크림","unclassified","브랜드·제품명","헤라","32120","",""],["독도 선크림","unclassified","브랜드·제품명","독도","32060","",""],["상떼 선크림","unclassified","브랜드·제품명","상떼","31670","",""],["조선미녀 맑은쌀 선크림","unclassified","브랜드·제품명","조선미녀","31180","",""],["ahc 썬크림","unclassified","브랜드·제품명","AHC","30760","",""],["에스트라썬크림","unclassified","브랜드·제품명","에스트라","30630","",""],["라운드랩 자작나무 선크림","unclassified","브랜드·제품명","라운드랩","30620","",""],["일리윤 선크림","unclassified","브랜드·제품명","일리윤","30180","",""],["넘버즈인 3번 선크림","unclassified","브랜드·제품명","넘버즈인","29640","",""],["닥터자르트 선크림","unclassified","브랜드·제품명","닥터자르트","29380","",""],["선크림 유통기한","unclassified","코어·일반","","28450","",""],["몽디에스 선크림","unclassified","브랜드·제품명","몽디에스","28180","",""],["에스네이처 선크림","unclassified","브랜드·제품명","에스네이처","28120","",""],["알리 선크림","unclassified","브랜드·제품명","알리","27990","",""],["식물나라 썬 크림","unclassified","브랜드·제품명","식물나라","25810","",""],["에스쁘아 썬크림","unclassified","브랜드·제품명","에스쁘아","24340","",""],["썬크림 유통기한","unclassified","코어·일반","","22480","",""],["px 썬크림","unclassified","브랜드·제품명","px","18359","",""],["바나나보트 썬크림","unclassified","브랜드·제품명","바나나보트","17580","",""]],"types":["text","tag","tag","text","num","pct","text"],"sort":4}]</script>
+<script type="application/json" id="data">[{"rows":[["세안·지우기 부담","Pain","논브랜드","92188","127228","0.3698","1","-0.3154","-0.2335","하락","선크림 세안 · 선크림 세안제 · 무기자차 선크림 세안"],["백탁","Pain","논브랜드","60982","60982","0.2446","2","-0.2212","-0.128","하락","백탁없는 선크림 · 선크림 백탁 · 선크림 백탁현상"],["눈시림","Pain","논브랜드","50663","50663","0.2032","3","-0.4707","-0.4073","하락","눈시림 없는 선크림 · 선크림 눈시림 · 선크림 눈 시림 성분"],["끈적임","Pain","논브랜드","15244","15244","0.0611","4","-0.3431","-0.2645","하락","끈적임 없는 선크림 · 끈적임 없는 선스틱 · 끈적임 없는 바디 선크림"],["트러블·모공 막힘","Pain","논브랜드","14598","14598","0.0586","5","-0.5078","-0.4489","하락","선크림 트러블 · 모공 안막는 선크림 · 트러블 선크림"],["밀림","Pain","논브랜드","7848","7848","0.0315","6","-0.2621","-0.1738","하락","선크림 밀림 · 선크림 때밀림 · 선크림 화장 밀림"],["단점·불만","Pain","논브랜드","4321","4321","0.0173","7","-0.313","-0.2308","하락","선스틱 단점 · 무기자차 선크림 단점 · 유기자차 선크림 단점"],["건조함","Pain","논브랜드","3446","3446","0.0138","8","","","","선크림 건조 · 선크림 건조함 · 선크림 바르면 건조"],["눈시림","Pain","브랜드","8848","8848","0.5354","1","","","","달바 선크림 눈시림 · 비오레 선크림 눈시림 · 자작나무 선크림 눈시림"],["트러블·모공 막힘","Pain","브랜드","5548","5548","0.3357","2","0.4804","0.6576","상승","후시다인 더마 트러블 징크 카밍 선크림 · 후시다인 더마 트러블 선크림"],["백탁","Pain","브랜드","2129","2129","0.1288","3","","","","다이 소 백탁 없는 선크림 · 닥터지 선크림 백탁 · 올리브영 백탁 없는 선크림"],["톤업·커버","Feature","논브랜드","574270","720750","0.3644","1","-0.0893","0.0197","보합","톤업 선크림 · 파데프리 선크림 · 톤업 선크림 추천"],["제형(스틱·쿠션 등)","Feature","논브랜드","457335","457335","0.2902","2","-0.2584","-0.1696","하락","선스틱 · 선스틱 추천 · 아기 선스틱"],["자차 방식(무기·유기)","Feature","논브랜드","446109","510849","0.2831","3","-0.0191","0.0983","보합","무기자차 선크림 · 무기자차 선크림 추천 · 유기자차 선크림"],["워터프루프","Feature","논브랜드","98020","98020","0.0622","4","-0.1904","-0.0935","보합","워터프루프 선크림"],["제형(스틱·쿠션 등)","Feature","브랜드","1312475","1312475","0.4784","1","-0.4845","-0.4228","하락","ahc 선스틱 · 오브제 선스틱 · 덱스 선스틱"],["톤업·커버","Feature","브랜드","1150566","1150566","0.4194","2","-0.0046","0.1145","보합","달바 톤업 선크림 · 헤라 톤업 선크림 · 이니스프리 톤업 선크림"],["자차 방식(무기·유기)","Feature","브랜드","244702","244702","0.0892","3","0.3318","0.4912","잠정","에스트라 무기자차 선크림 · 자작나무 무기자차 선크림 · 구달 무기자차 선크림"],["차단 지수(SPF·PA)","Feature","브랜드","35490","35490","0.0129","4","-0.5269","-0.4703","하락","바나나보트 선크림 100"],["사용 대상(아기·남성·임산부)","Attribute","논브랜드","229130","334550","0.5488","1","0.0839","0.2136","보합","남자 썬크림 · 아기 선크림 · 남자 선크림 추천"],["해외 제품","Attribute","논브랜드","60640","103750","0.1452","2","-0.1281","-0.0237","보합","일본 선크림"],["사용 부위(바디·얼굴)","Attribute","논브랜드","51140","81650","0.1225","3","-0.2706","-0.1833","하락","바디 선크림"],["화장 궁합","Attribute","논브랜드","39870","39870","0.0955","4","-0.0111","0.1073","보합","화잘먹 선크림"],["수분·촉촉","Attribute","논브랜드","32820","53530","0.0786","5","0.1241","0.2586","보합","수분 선크림"],["모공 케어","Attribute","논브랜드","3947","3947","0.0095","6","","","","모공 선크림 · 선크림 모공 · 선크림 모공 디시"],["수분·촉촉","Attribute","브랜드","320880","320880","0.7473","1","-0.0026","0.1168","보합","자작나무 수분 선크림 · 라운드랩 자작나무 수분 선크림 · 쌀 세라 수분 선크림"],["순한·진정","Attribute","브랜드","72563","72563","0.169","2","1.716","2.0411","상승","구달 어성초 선크림 · 마일드랩 선크림"],["피부 타입(지성·건성)","Attribute","브랜드","35550","35550","0.0828","3","0.2998","0.4554","상승","이니스프리 노세범 선크림"],["모공 케어","Attribute","브랜드","408","408","0.001","4","","","","오드로이 모공수축 선크림"],["코어·일반","unclassified","논브랜드","1074310","1694992","1.0","1","0.1963","0.3395","보합","썬크림 · 선크림 추천 · 선크림 바르는법"],["브랜드·제품명","unclassified","브랜드","5507417","6455136","1.0","1","","","","닥터지 선크림 · 조선미녀 선크림 · 달바 선크림"]],"types":["text","tag","text","num","num","share","num","pct","pct","text","text"],"sort":3},{"rows":[["선크림 세안","Pain","세안·지우기 부담","","40230","-0.4329",""],["썬크림 세안","Pain","세안·지우기 부담","","35040","",""],["선크림 세안제","Pain","세안·지우기 부담","","27065","-0.33",""],["백탁없는 선크림","Pain","백탁","","24580","-0.055",""],["눈시림 없는 선크림","Pain","눈시림","","19060","-0.6272",""],["선크림 눈시림","Pain","눈시림","","17590","-0.2629",""],["무기자차 선크림 세안","Pain","세안·지우기 부담","","16270","0.0704","Y"],["끈적임 없는 선크림","Pain","끈적임","","10210","-0.1703",""],["선크림 백탁","Pain","백탁","","8140","",""],["무기자차 선크림 클렌징","Pain","세안·지우기 부담","","5505","","Y"],["선크림 백탁현상","Pain","백탁","","5130","",""],["선크림 밀림","Pain","밀림","","4060","",""],["백탁없는 무기자차 선크림","Pain","백탁","","3796","","Y"],["백탁 선크림","Pain","백탁","","3450","",""],["끈적임 없는 선스틱","Pain","끈적임","","3395","","Y"],["후시다인 더마 트러블 징크 카밍 선크림","Pain","트러블·모공 막힘","후시다인","3240","","Y"],["선스틱 단점","Pain","단점·불만","","2990","","Y"],["선크림 트러블","Pain","트러블·모공 막힘","","2831","",""],["달바 선크림 눈시림","Pain","눈시림","달바","2570","",""],["후시다인 더마 트러블 선크림","Pain","트러블·모공 막힘","후시다인","2308","",""],["백탁있는 선크림","Pain","백탁","","2271","",""],["모공 안막는 선크림","Pain","트러블·모공 막힘","","2100","","Y"],["선크림 눈 시림 성분","Pain","눈시림","","1920","",""],["눈시림 없는 톤업 선크림","Pain","눈시림","","1876","","Y"],["무기자차 선크림 백탁","Pain","백탁","","1736","","Y"],["눈 시림 선크림","Pain","눈시림","","1662","",""],["백탁 현상 없는 선크림","Pain","백탁","","1650","",""],["백탁없는 선크림 추천","Pain","백탁","","1558","",""],["트러블 선크림","Pain","트러블·모공 막힘","","1524","",""],["선크림 백탁 없이 바르는 법","Pain","백탁","","1440","",""],["선크림 피부 트러블","Pain","트러블·모공 막힘","","1341","",""],["논코메도제닉 무기자차 선크림","Pain","트러블·모공 막힘","","1339","","Y"],["선크림 때밀림","Pain","밀림","","1265","",""],["눈시림 없는 선크림 추천","Pain","눈시림","","1250","",""],["백탁 없는 선크림 디시","Pain","백탁","","1190","",""],["선크림 눈시림 이유","Pain","눈시림","","1158","",""],["무기자차 선크림 세안디시","Pain","세안·지우기 부담","","1140","","Y"],["선크림 눈 시림 해결","Pain","눈시림","","1083","",""],["무기자차 선크림 클렌징 밀크","Pain","세안·지우기 부담","","1056","","Y"],["트러블 피부 선크림","Pain","트러블·모공 막힘","","986","",""],["선크림 바르면 트러블","Pain","트러블·모공 막힘","","967","",""],["선크림 백탁 디시","Pain","백탁","","930","",""],["선크림 눈시림 해결 디시","Pain","눈시림","","930","",""],["무기자차 선크림 세안법","Pain","세안·지우기 부담","","922","","Y"],["트러블 안나는 선크림","Pain","트러블·모공 막힘","","921","",""],["비오레 선크림 눈시림","Pain","눈시림","비오레","915","",""],["다이 소 백탁 없는 선크림","Pain","백탁","다이소","902","",""],["무기자차 선크림 눈시림","Pain","눈시림","","886","","Y"],["선크림 눈 시림 원인","Pain","눈시림","","815","",""],["자작나무 선크림 눈시림","Pain","눈시림","자작나무","809","",""],["닥터지 선크림 눈시림","Pain","눈시림","닥터지","789","",""],["선크림 건조","Pain","건조함","","747","",""],["끈적임 없는 바디 선크림","Pain","끈적임","","734","","Y"],["눈시림 없는 선크림 더쿠","Pain","눈시림","","730","",""],["백탁 선크림 추천","Pain","백탁","","672","",""],["선크림 모공끼임","Pain","트러블·모공 막힘","","663","","Y"],["선크림 백탁 현상 해결","Pain","백탁","","660","",""],["눈시림 없는 선크림 디시","Pain","눈시림","","650","",""],["자작나무 수분 선크림 눈시림","Pain","눈시림","자작나무","630","","Y"],["선크림 건조함","Pain","건조함","","630","",""],["선크림 화장 밀림","Pain","밀림","","626","","Y"],["닥터지 선크림 백탁","Pain","백탁","닥터지","605","",""],["선크림 바르면 건조","Pain","건조함","","594","",""],["무기자차 선크림 단점","Pain","단점·불만","","586","","Y"],["선크림 바르고 건조할때","Pain","건조함","","563","",""],["선크림 눈시림 디시","Pain","눈시림","","550","",""],["선크림 밀림 현상","Pain","밀림","","538","",""],["헤라 선크림 눈시림","Pain","눈시림","헤라","489","",""],["조선미녀 선크림 눈시림","Pain","눈시림","조선미녀","465","",""],["선크림 트러블 디시","Pain","트러블·모공 막힘","","460","",""],["선크림 밀림더쿠","Pain","밀림","","430","",""],["올리브영 백탁 없는 선크림","Pain","백탁","올리브영","427","",""],["백탁없는 남자 선크림","Pain","백탁","","427","","Y"],["선크림 백탁 없애기","Pain","백탁","","419","",""],["선크림 백탁 없는","Pain","백탁","","411","",""],["남자 선크림 백탁","Pain","백탁","","405","","Y"],["백탁없는 톤업 선크림","Pain","백탁","","401","","Y"],["트러블 없는 선크림","Pain","트러블·모공 막힘","","398","",""],["에스쁘아 선크림 눈시림","Pain","눈시림","에스쁘아","393","",""],["선크림 밀림 디시","Pain","밀림","","390","",""],["남자 선크림 백탁디시","Pain","백탁","","380","","Y"],["끈적임 없는 선크림 추천","Pain","끈적임","","372","",""],["트러블 레스 선크림","Pain","트러블·모공 막힘","","359","",""],["다이소 선크림 눈시림","Pain","눈시림","다이소","357","",""],["밀림없는 선크림","Pain","밀림","","357","",""],["선크림 끈적임","Pain","끈적임","","343","",""],["선크림 모공 막힘","Pain","트러블·모공 막힘","","330","","Y"],["라로슈포제 선크림 눈시림","Pain","눈시림","라로슈포제","319","",""],["선크림 백탁 뜻","Pain","백탁","","311","",""],["셀퓨전씨 선크림 눈시림","Pain","눈시림","셀퓨전씨","308","",""],["유기자차 선크림 단점","Pain","단점·불만","","303","","Y"],["아넷사 선크림 눈시림","Pain","눈시림","아넷사","281","",""],["선크림 건조디시","Pain","건조함","","280","",""],["속 건조 선크림","Pain","건조함","","278","",""],["백탁 심한 선크림","Pain","백탁","","278","",""],["ahc 선크림 눈시림","Pain","눈시림","AHC","277","",""],["선크림 눈시림 더쿠","Pain","눈시림","","270","",""],["백탁있는 선크림 추천","Pain","백탁","","257","",""],["토리든 선크림 눈시림","Pain","눈시림","토리든","246","",""],["무기자차 선크림 건조","Pain","건조함","","234","","Y"],["유기자차 선크림 눈시림","Pain","눈시림","","233","","Y"],["선크림 단점","Pain","단점·불만","","232","",""],["백탁없는 선크림 더쿠","Pain","백탁","","220","",""],["선스틱 단점 디시","Pain","단점·불만","","210","","Y"],["에스트라 선크림 백탁","Pain","백탁","에스트라","195","",""],["끈적임 없는 선크림 디시","Pain","끈적임","","190","",""],["선크림 때처럼 밀림","Pain","밀림","","182","",""],["남자 백탁 없는 선크림 디시","Pain","백탁","","150","","Y"],["선크림 트러블더쿠","Pain","트러블·모공 막힘","","140","",""],["무기자차 선크림 트러블","Pain","트러블·모공 막힘","","121","","Y"],["선크림 백탁더쿠","Pain","백탁","","120","",""],["선크림 바르고 건조","Pain","건조함","","120","",""],["더마 트러블 징크 카밍 선크림","Pain","트러블·모공 막힘","","118","","Y"],["톤업 선크림","Feature","톤업·커버","","285290","-0.0856",""],["달바 톤업 선크림","Feature","톤업·커버","달바","250640","-0.0009",""],["무기자차 선크림","Feature","자차 방식(무기·유기)","","245240","0.0201",""],["ahc 선스틱","Feature","제형(스틱·쿠션 등)","AHC","219800","-0.4715",""],["선스틱","Feature","제형(스틱·쿠션 등)","","209340","-0.357",""],["톤업 썬크림","Feature","톤업·커버","","146480","",""],["오브제 선스틱","Feature","제형(스틱·쿠션 등)","오브제","138360","-0.4553",""],["헤라 톤업 선크림","Feature","톤업·커버","헤라","137740","0.174",""],["덱스 선스틱","Feature","제형(스틱·쿠션 등)","덱스","133280","-0.7322",""],["워터프루프 선크림","Feature","워터프루프","","98020","-0.1904",""],["선스틱 추천","Feature","제형(스틱·쿠션 등)","","97100","-0.0133",""],["파데프리 선크림","Feature","톤업·커버","","91990","-0.2287",""],["가히 선스틱","Feature","제형(스틱·쿠션 등)","가히","67180","-0.5799",""],["무기자차 썬크림","Feature","자차 방식(무기·유기)","","64740","",""],["톤업 선크림 추천","Feature","톤업·커버","","63900","-0.0247",""],["넛세린 선스틱","Feature","제형(스틱·쿠션 등)","넛세린","60420","-0.064",""],["다이소 선스틱","Feature","제형(스틱·쿠션 등)","다이소","49360","0.2097",""],["무기자차 선크림 추천","Feature","자차 방식(무기·유기)","","48150","0.2566",""],["유기자차 선크림","Feature","자차 방식(무기·유기)","","46330","-0.0321",""],["남자 톤업 선크림","Feature","톤업·커버","","43130","0.2551","Y"],["김정문알로에 선스틱","Feature","제형(스틱·쿠션 등)","김정문","42190","-0.4592",""],["토코보 선스틱","Feature","제형(스틱·쿠션 등)","토코보","39410","0.6199",""],["이니스프리 톤업 선크림","Feature","톤업·커버","이니스프리","38640","0.2944",""],["다이소 톤업선크림","Feature","톤업·커버","다이소","35630","0.1548",""],["바나나보트 선크림 100","Feature","차단 지수(SPF·PA)","바나나보트","35490","-0.5269",""],["식물나라 톤업 선크림","Feature","톤업·커버","식물나라","34610","0.0",""],["식물나라 선스틱","Feature","제형(스틱·쿠션 등)","식물나라","31570","-0.3427",""],["달바 워터풀 톤업 선크림","Feature","톤업·커버","달바","30690","-0.016",""],["닥터지 선스틱","Feature","제형(스틱·쿠션 등)","닥터지","28090","-0.4909",""],["자작나무 톤업 선크림","Feature","톤업·커버","자작나무","28050","-0.0303",""],["구달 톤업 선크림","Feature","톤업·커버","구달","28030","-0.3072",""],["아트델리 톤업 선크림","Feature","톤업·커버","아트델리","26838","",""],["무기자차 선스틱","Feature","자차 방식(무기·유기)","","26740","-0.3667",""],["에스트라 무기자차 선크림","Feature","자차 방식(무기·유기)","에스트라","23540","0.9549",""],["닥터지 톤업 선크림","Feature","톤업·커버","닥터지","22190","-0.141",""],["김정문 선스틱","Feature","제형(스틱·쿠션 등)","김정문","21980","-0.4758",""],["라로슈포제 톤업 선크림","Feature","톤업·커버","라로슈포제","20210","-0.1904",""],["올리브영 톤업 선크림","Feature","톤업·커버","올리브영","19880","-0.2386",""],["셀퓨전씨 선 스틱","Feature","제형(스틱·쿠션 등)","셀퓨전씨","19130","-0.0464",""],["헤라 선크림 톤업","Feature","톤업·커버","헤라","18250","",""],["에스트라 톤업 선크림","Feature","톤업·커버","에스트라","17880","-0.0293",""],["유이크 톤업 선크림","Feature","톤업·커버","유이크","17730","-0.632",""],["셀퓨전씨 톤업 선크림","Feature","톤업·커버","셀퓨전씨","17460","-0.1676",""],["px 선스틱","Feature","제형(스틱·쿠션 등)","px","17110","-0.1771",""],["가희 선스틱","Feature","제형(스틱·쿠션 등)","가희","16540","-0.9199",""],["듀이트리 선스틱","Feature","제형(스틱·쿠션 등)","듀이트리","16220","-0.6751",""],["올리브영 선스틱","Feature","제형(스틱·쿠션 등)","올리브영","15820","-0.3775",""],["이니스프리 노세범 톤업 선크림","Feature","톤업·커버","이니스프리","15380","","Y"],["설화수 상백톤업선크림","Feature","톤업·커버","설화수","15230","",""],["차앤박 톤업 선크림","Feature","톤업·커버","차앤박","15040","0.0625",""],["그린핑거 선스틱","Feature","제형(스틱·쿠션 등)","그린핑거","15000","-0.4858",""],["달바 선스틱","Feature","제형(스틱·쿠션 등)","달바","14950","-0.4707",""],["달바 선크림 톤업","Feature","톤업·커버","달바","14450","",""],["설화수 톤업 선크림","Feature","톤업·커버","설화수","14300","0.1213",""],["자작나무 무기자차 선크림","Feature","자차 방식(무기·유기)","자작나무","14260","-0.0855",""],["구달 무기자차 선크림","Feature","자차 방식(무기·유기)","구달","14250","-0.0126",""],["ahc 마스터즈 에어 리치 선스틱","Feature","제형(스틱·쿠션 등)","AHC","13980","0.1569",""],["랑콤 톤업 선크림","Feature","톤업·커버","랑콤","13820","",""],["아기 선스틱","Feature","제형(스틱·쿠션 등)","","13390","-0.2905","Y"],["달바 핑크 톤업 선크림","Feature","톤업·커버","달바","13360","-0.2997",""],["선크림 무기 자차","Feature","자차 방식(무기·유기)","","13250","-0.3103",""],["아떼 무기자차 선크림","Feature","자차 방식(무기·유기)","아떼","13090","",""],["라로제 선스틱","Feature","제형(스틱·쿠션 등)","라로제","12540","",""],["시세이도 선스틱","Feature","제형(스틱·쿠션 등)","시세이도","12320","-0.1927",""],["아비브 톤업 선크림","Feature","톤업·커버","아비브","12140","-0.1456",""],["가히 에어리 핏 선스틱","Feature","제형(스틱·쿠션 등)","가히","12100","-0.4934",""],["메이크프렘 톤업 선크림","Feature","톤업·커버","메이크프렘","11960","",""],["다이소 무기자차 선크림","Feature","자차 방식(무기·유기)","다이소","11860","",""],["아토팜 선스틱","Feature","제형(스틱·쿠션 등)","아토팜","11840","",""],["딘시 톤업 선크림","Feature","톤업·커버","딘시","11569","",""],["자작나무 선스틱","Feature","제형(스틱·쿠션 등)","자작나무","11300","",""],["남자 선스틱","Feature","제형(스틱·쿠션 등)","","11090","","Y"],["자작나무 수분 톤업 선크림","Feature","톤업·커버","자작나무","10810","","Y"],["토리든 선스틱","Feature","제형(스틱·쿠션 등)","토리든","10770","",""],["닥터지 그린 마일드 업 선스틱","Feature","제형(스틱·쿠션 등)","닥터지","10580","","Y"],["에스쁘아 톤업 선크림","Feature","톤업·커버","에스쁘아","10360","",""],["유이크 선스틱","Feature","제형(스틱·쿠션 등)","유이크","10190","",""],["포어제로 선스틱","Feature","제형(스틱·쿠션 등)","","10160","",""],["오브제 포어제로 선스틱","Feature","제형(스틱·쿠션 등)","오브제","9930","",""],["몽디에스 선스틱","Feature","제형(스틱·쿠션 등)","몽디에스","9858","",""],["스킨 아쿠아 톤업 선크림","Feature","톤업·커버","스킨아쿠아","9820","",""],["이즈앤트리 선스틱","Feature","제형(스틱·쿠션 등)","이즈앤트리","9780","",""],["닥터지 선크림 무기자차","Feature","자차 방식(무기·유기)","닥터지","9760","",""],["ahc 마스터즈 선스틱","Feature","제형(스틱·쿠션 등)","AHC","9620","",""],["달바 퍼플 톤업 선크림","Feature","톤업·커버","달바","9490","",""],["달바 톤업 선크림 퍼플","Feature","톤업·커버","달바","9420","",""],["닥터지 무기자차 선크림","Feature","자차 방식(무기·유기)","닥터지","9410","",""],["넘버즈인 톤업 선크림","Feature","톤업·커버","넘버즈인","9340","",""],["무기자차 톤업 선크림","Feature","자차 방식(무기·유기)","","9230","",""],["조선미녀 선스틱","Feature","제형(스틱·쿠션 등)","조선미녀","9220","",""],["비레디 선스틱","Feature","제형(스틱·쿠션 등)","비레디","8970","",""],["아이오페 톤업 선크림","Feature","톤업·커버","아이오페","8910","",""],["메디힐 선스틱","Feature","제형(스틱·쿠션 등)","메디힐","8867","",""],["쿨링 선스틱","Feature","제형(스틱·쿠션 등)","","8700","",""],["워터프루프 선스틱","Feature","제형(스틱·쿠션 등)","","8690","",""],["선크림 무기자차 유기자차","Feature","자차 방식(무기·유기)","","8660","",""],["헤라 uv프로텍터 톤업 선크림","Feature","톤업·커버","헤라","8570","",""],["선스틱 효과","Feature","제형(스틱·쿠션 등)","","8559","",""],["톤업 선스틱","Feature","톤업·커버","","8300","",""],["아비브 선스틱","Feature","제형(스틱·쿠션 등)","아비브","8150","",""],["올리브영 무기자차 선크림","Feature","자차 방식(무기·유기)","올리브영","8070","",""],["선스틱 선크림 차이","Feature","제형(스틱·쿠션 등)","","8015","",""],["박세리 선스틱","Feature","제형(스틱·쿠션 등)","박세리","7940","",""],["에스트라 선크림 무기자차","Feature","자차 방식(무기·유기)","에스트라","7840","",""],["에스트라 더마uv365 장벽수분 무기자차 선크림","Feature","자차 방식(무기·유기)","에스트라","7820","","Y"],["ahc 톤업 선크림","Feature","톤업·커버","AHC","7820","",""],["선스틱 바르는 법","Feature","제형(스틱·쿠션 등)","","7650","",""],["듀이트리 톤업 선크림","Feature","톤업·커버","듀이트리","7630","",""],["애터미 선스틱","Feature","제형(스틱·쿠션 등)","애터미","7628","",""],["비오레 톤업 선크림","Feature","톤업·커버","비오레","7520","",""],["자작나무 수분 선스틱","Feature","제형(스틱·쿠션 등)","자작나무","7500","","Y"],["선스틱 끝까지 쓰기","Feature","제형(스틱·쿠션 등)","","7356","",""],["올리브영 선스틱 추천","Feature","제형(스틱·쿠션 등)","올리브영","7263","",""],["유아 선스틱","Feature","제형(스틱·쿠션 등)","","7260","","Y"],["노세범 선스틱","Feature","제형(스틱·쿠션 등)","","7250","","Y"],["선크림 유기자차 무기자차","Feature","자차 방식(무기·유기)","","6970","",""],["선크림 무기자차 유기자차 차이","Feature","자차 방식(무기·유기)","","6960","",""],["구달 선크림 무기자차","Feature","자차 방식(무기·유기)","구달","6940","",""],["네이처리퍼블릭 선스틱","Feature","제형(스틱·쿠션 등)","네이처리퍼블릭","6920","",""],["자작나무 수분 선크림 무기자차","Feature","자차 방식(무기·유기)","자작나무","6860","","Y"],["포어 제로 오일 컨트롤 선스틱","Feature","제형(스틱·쿠션 등)","","6700","","Y"],["조선미녀 톤업 선크림","Feature","톤업·커버","조선미녀","6684","",""],["다이소 선스틱 추천","Feature","제형(스틱·쿠션 등)","다이소","6683","",""],["군마트 선스틱","Feature","제형(스틱·쿠션 등)","군마트","6640","",""],["메디필 선스틱","Feature","제형(스틱·쿠션 등)","메디필","6540","",""],["액티브 스웨트프루프 선스틱","Feature","제형(스틱·쿠션 등)","","6394","",""],["비플레인 톤업 선크림","Feature","톤업·커버","비플레인","6380","",""],["달바 그린 톤업 선크림","Feature","톤업·커버","달바","6340","",""],["오휘 선스틱","Feature","제형(스틱·쿠션 등)","오휘","6160","",""],["토리든 무기자차 선크림","Feature","자차 방식(무기·유기)","토리든","6150","",""],["ahc 에어리치 선스틱","Feature","제형(스틱·쿠션 등)","AHC","6090","",""],["달바 톤업 선크림 핑크","Feature","톤업·커버","달바","6070","",""],["아떼 톤업 선크림","Feature","톤업·커버","아떼","5910","",""],["tocobo 선스틱","Feature","제형(스틱·쿠션 등)","","5786","",""],["파데프리 톤업 선크림","Feature","톤업·커버","","5750","",""],["자작나무 선크림 무기자차","Feature","자차 방식(무기·유기)","자작나무","5750","",""],["cnp 톤업 선크림","Feature","톤업·커버","CNP","5500","",""],["ahc 선스틱 22g","Feature","제형(스틱·쿠션 등)","AHC","5450","",""],["톤업 선크림 남자","Feature","톤업·커버","","5424","","Y"],["올리브영 톤업 선크림 추천","Feature","톤업·커버","올리브영","5420","",""],["토리든 톤업 선크림","Feature","톤업·커버","토리든","5380","",""],["라운드랩 선스틱","Feature","제형(스틱·쿠션 등)","라운드랩","5370","",""],["아떼 비건 릴리프 무기자차 선크림","Feature","자차 방식(무기·유기)","아떼","5370","","Y"],["구달 선스틱","Feature","제형(스틱·쿠션 등)","구달","5290","",""],["키즈 선스틱","Feature","제형(스틱·쿠션 등)","","5247","","Y"],["디렉터파이 선스틱","Feature","제형(스틱·쿠션 등)","디렉터파이","5208","",""],["기름종이 선스틱","Feature","제형(스틱·쿠션 등)","","5194","","Y"],["더마블록 선스틱","Feature","제형(스틱·쿠션 등)","더마블록","5173","",""],["라운드랩 톤업 선크림","Feature","톤업·커버","라운드랩","5120","",""],["에뛰드 톤업 선크림","Feature","톤업·커버","에뛰드","5090","",""],["헤라 선스틱","Feature","제형(스틱·쿠션 등)","헤라","5060","",""],["빌리프 톤업 선크림","Feature","톤업·커버","빌리프","5010","",""],["올영 톤업 선크림","Feature","톤업·커버","올영","4995","",""],["오브제 포어 제로 오일 컨트롤 선스틱","Feature","제형(스틱·쿠션 등)","오브제","4970","","Y"],["남자 톤업 선크림 디시","Feature","톤업·커버","","4920","","Y"],["미샤 톤업 선크림","Feature","톤업·커버","미샤","4910","",""],["아트델리 멜라컷 톤업 선크림","Feature","톤업·커버","아트델리","4900","",""],["셀퓨전씨 선크림 무기자차","Feature","자차 방식(무기·유기)","셀퓨전씨","4690","",""],["닥터아토 선스틱","Feature","제형(스틱·쿠션 등)","닥터","4680","",""],["어린이 선스틱","Feature","제형(스틱·쿠션 등)","","4671","","Y"],["이니스프리 선스틱","Feature","제형(스틱·쿠션 등)","이니스프리","4610","",""],["남자 선스틱 추천","Feature","제형(스틱·쿠션 등)","","4596","","Y"],["토코보 코튼 소프트 선스틱","Feature","제형(스틱·쿠션 등)","토코보","4570","",""],["일본 톤업 선크림","Feature","톤업·커버","","4500","","Y"],["ahc 내추럴 퍼펙션 프레쉬 선스틱","Feature","제형(스틱·쿠션 등)","AHC","4490","",""],["헤라 uv 톤업 선크림","Feature","톤업·커버","헤라","4458","",""],["달바 무기자차 선크림","Feature","자차 방식(무기·유기)","달바","4410","",""],["빌리프 선스틱","Feature","제형(스틱·쿠션 등)","빌리프","4370","",""],["촉촉한 톤업 선크림","Feature","톤업·커버","","4360","","Y"],["톤업 선크림 바르는 법","Feature","톤업·커버","","4330","",""],["메디큐브 톤업 선크림","Feature","톤업·커버","메디큐브","4330","",""],["싸이닉 선스틱","Feature","제형(스틱·쿠션 등)","싸이닉","4300","",""],["톤업크림 선크림 순서","Feature","톤업·커버","","4246","",""],["아이오페 선스틱","Feature","제형(스틱·쿠션 등)","아이오페","4160","",""],["오브제 선스틱 후기","Feature","제형(스틱·쿠션 등)","오브제","4149","",""],["넛세린 시카밤 선스틱","Feature","제형(스틱·쿠션 등)","넛세린","4125","","Y"],["마데카 선스틱","Feature","제형(스틱·쿠션 등)","마데카","4117","",""],["무기자차 선크림 추천 디시","Feature","자차 방식(무기·유기)","","4100","",""],["라운드랩 무기자차 선크림","Feature","자차 방식(무기·유기)","라운드랩","4100","",""],["달바 선크림 무기자차","Feature","자차 방식(무기·유기)","달바","4080","",""],["바이오힐보 톤업 선크림","Feature","톤업·커버","바이오힐보","4080","",""],["닥터지 선크림 톤업","Feature","톤업·커버","닥터지","4030","",""],["ahc 젤리 선스틱","Feature","제형(스틱·쿠션 등)","AHC","4010","",""],["에뛰드 순정 톤업 선크림","Feature","톤업·커버","에뛰드","4000","",""],["마미 케어 들깨톤업 선크림","Feature","톤업·커버","마미케어","3981","",""],["이니스프리 톤업 노세범 선크림","Feature","톤업·커버","이니스프리","3960","","Y"],["벤튼 선스틱","Feature","제형(스틱·쿠션 등)","벤튼","3960","",""],["지성 톤업 선크림","Feature","톤업·커버","","3910","","Y"],["선스틱 디시","Feature","제형(스틱·쿠션 등)","","3880","",""],["아이디얼포맨 선스틱","Feature","제형(스틱·쿠션 등)","아이디얼포맨","3834","","Y"],["다이소 톤업 선크림 추천","Feature","톤업·커버","다이소","3824","",""],["닥터자르트 선스틱","Feature","제형(스틱·쿠션 등)","닥터자르트","3807","",""],["건성 톤업 선크림","Feature","톤업·커버","","3807","","Y"],["비오템 선스틱","Feature","제형(스틱·쿠션 등)","비오템","3790","",""],["스타라이크 파데 프리 톤업 선크림","Feature","톤업·커버","스타라이크","3790","",""],["두잉왓 선스틱","Feature","제형(스틱·쿠션 등)","두잉왓","3764","",""],["오브제 톤업 선스틱","Feature","톤업·커버","오브제","3720","",""],["선스틱 선크림","Feature","제형(스틱·쿠션 등)","","3675","",""],["라운드랩 자작나무 수분 톤업 선크림","Feature","톤업·커버","라운드랩","3670","","Y"],["프리메라 톤업 선크림","Feature","톤업·커버","프리메라","3632","",""],["바디 톤업 선크림","Feature","톤업·커버","","3623","","Y"],["임산부 무기자차 선크림","Feature","자차 방식(무기·유기)","","3610","","Y"],["달바 톤업 선크림 그린","Feature","톤업·커버","달바","3600","",""],["더마블록 톤업 선크림","Feature","톤업·커버","더마블록","3592","",""],["남자 톤업 선크림 추천 디시","Feature","톤업·커버","","3560","","Y"],["px 무기자차 선크림","Feature","자차 방식(무기·유기)","px","3541","",""],["선크림 선스틱","Feature","제형(스틱·쿠션 등)","","3502","",""],["ahc 내추럴 퍼펙션 더블쉴드 선스틱","Feature","제형(스틱·쿠션 등)","AHC","3490","",""],["피지오겔 선스틱","Feature","제형(스틱·쿠션 등)","피지오겔","3449","",""],["스와니 브 멜라 즈노 톤업 선크림","Feature","톤업·커버","스와니브","3443","",""],["오휘 톤업 선크림","Feature","톤업·커버","오휘","3416","",""],["에뛰드 무기자차 선크림","Feature","자차 방식(무기·유기)","에뛰드","3410","",""],["톤업 선크림 남자 디시","Feature","톤업·커버","","3380","","Y"],["이지듀 톤업 선크림","Feature","톤업·커버","","3380","",""],["조선미녀 선크림 무기자차","Feature","자차 방식(무기·유기)","조선미녀","3366","",""],["구달 어성초 톤업 선크림","Feature","톤업·커버","구달","3360","","Y"],["아떼 선크림 무기자차","Feature","자차 방식(무기·유기)","아떼","3358","",""],["오브제 오일 컨트롤 선스틱","Feature","제형(스틱·쿠션 등)","오브제","3280","","Y"],["선크림 유기자차 무기자차 차이","Feature","자차 방식(무기·유기)","","3266","",""],["톤업 선크림 디시","Feature","톤업·커버","","3260","",""],["피지 오겔 톤업 선크림","Feature","톤업·커버","피지오겔","3219","",""],["오브제 선스틱 디시","Feature","제형(스틱·쿠션 등)","오브제","3210","",""],["다이소 선크림 무기자차","Feature","자차 방식(무기·유기)","다이소","3131","",""],["선스틱 추천 디시","Feature","제형(스틱·쿠션 등)","","3130","",""],["노세범 톤업 선크림","Feature","톤업·커버","","3129","","Y"],["디올 톤업 선크림","Feature","톤업·커버","디올","3120","",""],["남자 톤업 선크림 추천","Feature","톤업·커버","","3093","","Y"],["일리윤 무기자차 선크림","Feature","자차 방식(무기·유기)","일리윤","3025","",""],["무기자차 선크림 디시","Feature","자차 방식(무기·유기)","","3010","",""],["남성 톤업 선크림","Feature","톤업·커버","","3000","","Y"],["그린 톤업 선크림","Feature","톤업·커버","","2935","",""],["px 톤업 선크림","Feature","톤업·커버","px","2929","",""],["핑크 톤업 선크림","Feature","톤업·커버","","2917","",""],["헤라 톤업 선크림 라벤더","Feature","톤업·커버","헤라","2900","",""],["라로슈포제 선크림 톤업","Feature","톤업·커버","라로슈포제","2872","",""],["바세린 톤업 선크림","Feature","톤업·커버","바세린","2860","",""],["메이크프렘 수딩 핑크 톤업 선크림","Feature","톤업·커버","메이크프렘","2830","",""],["셀 퓨전 씨 선크림 톤업","Feature","톤업·커버","셀퓨전씨","2805","",""],["라운드랩 자작나무 무기자차 선크림","Feature","자차 방식(무기·유기)","라운드랩","2780","",""],["톤업 선크림 메이크업","Feature","톤업·커버","","2751","","Y"],["에뛰드 순정 디렉터 무기자차 선크림","Feature","자차 방식(무기·유기)","에뛰드","2740","",""],["촉촉 톤업 선크림","Feature","톤업·커버","","2737","","Y"],["토리든 선크림 무기자차","Feature","자차 방식(무기·유기)","토리든","2583","",""],["무기자차 선크림 바르는 법","Feature","자차 방식(무기·유기)","","2422","",""],["식물나라 선크림 무기자차","Feature","자차 방식(무기·유기)","식물나라","2326","",""],["구달 맑은 어성초 진정 무기자차 선크림","Feature","자차 방식(무기·유기)","구달","2310","","Y"],["선크림 무기자차 유기자차 구분","Feature","자차 방식(무기·유기)","","2306","",""],["이니스프리 무기자차 선크림","Feature","자차 방식(무기·유기)","이니스프리","2040","",""],["이지워시 무기자차 선크림","Feature","자차 방식(무기·유기)","이지워시","1955","",""],["비오레 선크림 무기자차","Feature","자차 방식(무기·유기)","비오레","1910","",""],["헤라 선크림 무기자차","Feature","자차 방식(무기·유기)","헤라","1892","",""],["비프루브 마린 무기자차 마일드 선크림","Feature","자차 방식(무기·유기)","비프루브","1834","","Y"],["토리든 다이브인 무기자차 마일드 선크림","Feature","자차 방식(무기·유기)","토리든","1819","","Y"],["모공커버 선크림","Feature","톤업·커버","","1757","","Y"],["셀리맥스 브라이트닝 모공잡티 선크림","Feature","톤업·커버","셀리맥스","1700","","Y"],["ahc 선크림 무기자차","Feature","자차 방식(무기·유기)","AHC","1674","",""],["독도 선크림 무기 자차","Feature","자차 방식(무기·유기)","독도","1634","",""],["올리브영 무기자차 선크림 추천","Feature","자차 방식(무기·유기)","올리브영","1630","",""],["선크림 유기자차 무기자차 구분","Feature","자차 방식(무기·유기)","","1616","",""],["논나노 무기자차 선크림","Feature","자차 방식(무기·유기)","","1481","",""],["무기자차 유기자차 선크림 차이","Feature","자차 방식(무기·유기)","","1460","",""],["무기자차 선크림 뜻","Feature","자차 방식(무기·유기)","","1431","",""],["구달 어성초 선크림 무기자차","Feature","자차 방식(무기·유기)","구달","1415","","Y"],["구달 어성초 무기자차 선크림","Feature","자차 방식(무기·유기)","구달","1394","","Y"],["피지오겔 선크림 무기자차","Feature","자차 방식(무기·유기)","피지오겔","1363","",""],["라운드랩 선크림 무기자차","Feature","자차 방식(무기·유기)","라운드랩","1346","",""],["남자 무기자차 선크림","Feature","자차 방식(무기·유기)","","1339","","Y"],["셀리맥스 모공 잡티 선크림","Feature","톤업·커버","셀리맥스","1329","","Y"],["라운드랩 자작나무 선크림 무기자차","Feature","자차 방식(무기·유기)","라운드랩","1304","",""],["에스쁘아 선크림 무기자차","Feature","자차 방식(무기·유기)","에스쁘아","1269","",""],["에뛰드 순정 무기자차 선크림","Feature","자차 방식(무기·유기)","에뛰드","1268","",""],["자작나무 수분 선크림 무기자차 유기자차","Feature","자차 방식(무기·유기)","자작나무","1261","","Y"],["이니스프리 선크림 무기자차","Feature","자차 방식(무기·유기)","이니스프리","1258","",""],["무기자차 선크림 화장","Feature","자차 방식(무기·유기)","","1205","","Y"],["무기자차 워터프루프 선크림","Feature","자차 방식(무기·유기)","","1170","",""],["유이크 무기자차 선크림","Feature","자차 방식(무기·유기)","유이크","1167","",""],["에스트라 무기자차 선크림 디시","Feature","자차 방식(무기·유기)","에스트라","1160","",""],["에뛰드 순정 선크림 무기자차","Feature","자차 방식(무기·유기)","에뛰드","1150","",""],["시드물 무기자차 선크림","Feature","자차 방식(무기·유기)","시드물","1135","",""],["라로슈포제 선크림 무기자차","Feature","자차 방식(무기·유기)","라로슈포제","1131","",""],["아넷사 선크림 무기 자차","Feature","자차 방식(무기·유기)","아넷사","1120","",""],["무기자차 유기자차 선크림","Feature","자차 방식(무기·유기)","","1085","",""],["무기자차 선크림 성분","Feature","자차 방식(무기·유기)","","995","",""],["달바 톤업 선크림 무기자차","Feature","자차 방식(무기·유기)","달바","981","",""],["남자 무기자차 선크림 추천","Feature","자차 방식(무기·유기)","","971","","Y"],["선크림 무기자차 추천","Feature","자차 방식(무기·유기)","","927","",""],["벤튼 무기자차 선크림","Feature","자차 방식(무기·유기)","벤튼","922","",""],["헤라 톤업 선크림 무기자차","Feature","자차 방식(무기·유기)","헤라","856","",""],["디렉터파이 무기자차 선크림","Feature","자차 방식(무기·유기)","디렉터파이","843","",""],["셀퓨전씨 무기자차 선크림","Feature","자차 방식(무기·유기)","셀퓨전씨","824","",""],["무기자차 선크림 올리브영","Feature","자차 방식(무기·유기)","올리브영","815","",""],["일리윤 무기자차 장벽 선크림","Feature","자차 방식(무기·유기)","일리윤","778","","Y"],["지성 무기자차 선크림","Feature","자차 방식(무기·유기)","","736","","Y"],["순한 무기자차 선크림","Feature","자차 방식(무기·유기)","","732","","Y"],["무기자차 톤업 선크림 추천","Feature","자차 방식(무기·유기)","","717","",""],["올리브영 선크림 무기자차","Feature","자차 방식(무기·유기)","올리브영","706","",""],["px 선크림 무기자차","Feature","자차 방식(무기·유기)","px","686","",""],["넘버즈인 선크림 무기 자차","Feature","자차 방식(무기·유기)","넘버즈인","676","",""],["자작나무 선크림 무기자차 유기자차","Feature","자차 방식(무기·유기)","자작나무","666","",""],["모공 프라이머 선크림 순서","Feature","톤업·커버","","407","","Y"],["모공 축소 톤업 선크림","Feature","톤업·커버","","314","","Y"],["모공 커버 선크림 디시","Feature","톤업·커버","","170","","Y"],["자작나무 수분 선크림","Attribute","수분·촉촉","자작나무","251120","-0.1614",""],["남자 썬크림","Attribute","사용 대상(아기·남성·임산부)","","86380","0.4217",""],["아기 선크림","Attribute","사용 대상(아기·남성·임산부)","","81010","-0.0535",""],["남자 선크림","Attribute","사용 대상(아기·남성·임산부)","","74230","",""],["일본 선크림","Attribute","해외 제품","","60640","-0.1281",""],["바디 선크림","Attribute","사용 부위(바디·얼굴)","","51140","-0.2706",""],["일본 썬크림","Attribute","해외 제품","","43110","",""],["구달 어성초 선크림","Attribute","순한·진정","구달","41800","0.205",""],["화잘먹 선크림","Attribute","화장 궁합","","39870","-0.0111",""],["라운드랩 자작나무 수분 선크림","Attribute","수분·촉촉","라운드랩","37700","0.4274",""],["이니스프리 노세범 선크림","Attribute","피부 타입(지성·건성)","이니스프리","35550","0.2998",""],["수분 선크림","Attribute","수분·촉촉","","32820","0.1241",""],["남자 선크림 추천","Attribute","사용 대상(아기·남성·임산부)","","32320","0.0872",""],["쌀 세라 수분 선크림","Attribute","수분·촉촉","쌀세라","32060","1.0383",""],["남자 썬 크림 추천","Attribute","사용 대상(아기·남성·임산부)","","31190","",""],["마일드랩 선크림","Attribute","순한·진정","마일드랩","30763","",""],["바디 썬크림","Attribute","사용 부위(바디·얼굴)","","30510","",""],["유아 선크림","Attribute","사용 대상(아기·남성·임산부)","","29420","-0.2409",""],["수분 썬크림","Attribute","수분·촉촉","","20710","",""],["모공 선크림","Attribute","모공 케어","","1959","",""],["선크림 모공","Attribute","모공 케어","","1098","",""],["선크림 모공 디시","Attribute","모공 케어","","530","",""],["오드로이 모공수축 선크림","Attribute","모공 케어","오드로이","408","",""],["모공 선크림 디시","Attribute","모공 케어","","250","",""],["선크림 모공더쿠","Attribute","모공 케어","","110","",""],["썬크림","unclassified","코어·일반","","604710","0.1963",""],["선크림","unclassified","코어·일반","","579900","",""],["선크림 추천","unclassified","코어·일반","","391030","",""],["닥터지 선크림","unclassified","브랜드·제품명","닥터지","341580","",""],["조선미녀 선크림","unclassified","브랜드·제품명","조선미녀","296260","",""],["달바 선크림","unclassified","브랜드·제품명","달바","266960","",""],["헤라 썬크림","unclassified","브랜드·제품명","헤라","254210","",""],["다이소 선크림","unclassified","브랜드·제품명","다이소","245460","",""],["다이 소썬 크림","unclassified","브랜드·제품명","다이소","211470","",""],["셀퓨전씨 선크림","unclassified","브랜드·제품명","셀퓨전씨","207890","",""],["비오레 선크림","unclassified","브랜드·제품명","비오레","191750","",""],["ahc 선크림","unclassified","브랜드·제품명","AHC","184810","",""],["자작나무 선크림","unclassified","브랜드·제품명","자작나무","149300","",""],["헤라 선크림","unclassified","브랜드·제품명","헤라","148450","",""],["구달 선크림","unclassified","브랜드·제품명","구달","145870","",""],["랑콤 선크림","unclassified","브랜드·제품명","랑콤","142700","",""],["에스트라 선크림","unclassified","브랜드·제품명","에스트라","142550","",""],["라로슈포제 선크림","unclassified","브랜드·제품명","라로슈포제","122690","",""],["식물나라 선크림","unclassified","브랜드·제품명","식물나라","117990","",""],["에스쁘아 선크림","unclassified","브랜드·제품명","에스쁘아","108670","",""],["제로이드 선크림","unclassified","브랜드·제품명","제로이드","105130","",""],["양현종 썬크림","unclassified","브랜드·제품명","양현종","98010","",""],["이니스프리 선크림","unclassified","브랜드·제품명","이니스프리","96020","",""],["아넷사 선크림","unclassified","브랜드·제품명","아넷사","91590","",""],["양현종 선크림","unclassified","브랜드·제품명","양현종","77330","",""],["아떼 선크림","unclassified","브랜드·제품명","아떼","76300","",""],["바나나보트 선크림","unclassified","브랜드·제품명","바나나보트","71550","",""],["px 선크림","unclassified","브랜드·제품명","px","70110","",""],["시세이도 선크림","unclassified","브랜드·제품명","시세이도","69960","",""],["김고은 선크림","unclassified","브랜드·제품명","김고은","69543","",""],["올리브영 선크림","unclassified","브랜드·제품명","올리브영","65360","",""],["애터미 선크림","unclassified","브랜드·제품명","애터미","63070","",""],["디렉터파이 선크림","unclassified","브랜드·제품명","디렉터파이","62820","",""],["듀이트리 선크림","unclassified","브랜드·제품명","듀이트리","57300","",""],["다이소 선크림 추천","unclassified","브랜드·제품명","다이소","56580","",""],["조선미녀 썬 크림","unclassified","브랜드·제품명","조선미녀","55130","",""],["인셀덤 선크림","unclassified","브랜드·제품명","인셀덤","54540","",""],["토리든 선크림","unclassified","브랜드·제품명","토리든","54110","",""],["설화수 선크림","unclassified","브랜드·제품명","설화수","53280","",""],["키엘 선크림","unclassified","브랜드·제품명","키엘","52470","",""],["다이 소 썬크림 추천","unclassified","브랜드·제품명","다이소","51960","",""],["아이오페 선크림","unclassified","브랜드·제품명","아이오페","51910","",""],["올리브영 썬크림","unclassified","브랜드·제품명","올리브영","51210","",""],["라운드랩 선크림","unclassified","브랜드·제품명","라운드랩","49860","",""],["도미나스 선크림","unclassified","브랜드·제품명","도미나스","49400","",""],["아네 사 선크림","unclassified","브랜드·제품명","아네사","49070","",""],["부쉬맨 선크림","unclassified","브랜드·제품명","부쉬맨","48600","",""],["피지오겔 선크림","unclassified","브랜드·제품명","피지오겔","47530","",""],["스킨1004 선크림","unclassified","브랜드·제품명","스킨1004","46680","",""],["올리브영 선크림 추천","unclassified","브랜드·제품명","올리브영","46580","",""],["올리브 영 썬크림 추천","unclassified","브랜드·제품명","올리브영","46570","",""],["자작 나무 썬 크림","unclassified","브랜드·제품명","자작나무","44810","",""],["유이크 선크림","unclassified","브랜드·제품명","유이크","44790","",""],["선크림 바르는법","unclassified","코어·일반","","44070","",""],["메디힐 선크림","unclassified","브랜드·제품명","메디힐","43800","",""],["스완 선크림","unclassified","브랜드·제품명","스완","42759","",""],["넘버즈인 선크림","unclassified","브랜드·제품명","넘버즈인","41440","",""],["썬크림 바르는 법","unclassified","코어·일반","","40782","",""],["메이크프렘 선크림","unclassified","브랜드·제품명","메이크프렘","40180","",""],["풀리 선크림","unclassified","브랜드·제품명","풀리","40120","",""],["덱스 선크림","unclassified","브랜드·제품명","덱스","39000","",""],["압토솔 선크림","unclassified","브랜드·제품명","압토솔","38990","",""],["비오레 썬크림","unclassified","브랜드·제품명","비오레","37890","",""],["그린핑거 선크림","unclassified","브랜드·제품명","그린핑거","37590","",""],["비플레인 선크림","unclassified","브랜드·제품명","비플레인","37360","",""],["셀 퓨전 씨 썬 크림","unclassified","브랜드·제품명","셀퓨전씨","36880","",""],["셀리맥스 선크림","unclassified","브랜드·제품명","셀리맥스","36840","",""],["상떼 선크림","unclassified","브랜드·제품명","상떼","36720","",""],["오휘 선크림","unclassified","브랜드·제품명","오휘","36090","",""],["아토팜 선크림","unclassified","브랜드·제품명","아토팜","34660","",""],["니베아 선크림","unclassified","브랜드·제품명","니베아","34570","",""],["바를 선크림","unclassified","코어·일반","","34500","",""],["이지워시 선크림","unclassified","브랜드·제품명","이지워시","33930","",""],["조선미녀 맑은쌀 선크림","unclassified","브랜드·제품명","조선미녀","33090","",""],["에스트라 썬크림","unclassified","브랜드·제품명","에스트라","32610","",""],["아비브 선크림","unclassified","브랜드·제품명","아비브","32560","",""],["ahc 썬크림","unclassified","브랜드·제품명","AHC","32360","",""],["일리윤 선크림","unclassified","브랜드·제품명","일리윤","32190","",""],["해라썬크림","unclassified","브랜드·제품명","헤라","32080","",""],["독도 선크림","unclassified","브랜드·제품명","독도","31890","",""],["넘버즈인 3번 선크림","unclassified","브랜드·제품명","넘버즈인","31830","",""],["라운드랩 자작나무 선크림","unclassified","브랜드·제품명","라운드랩","31570","",""],["디에이이펙트 선크림","unclassified","브랜드·제품명","디에이이펙트","31285","",""],["몽디에스 선크림","unclassified","브랜드·제품명","몽디에스","29880","",""],["닥터자르트 선크림","unclassified","브랜드·제품명","닥터자르트","29400","",""],["전인화 선크림","unclassified","브랜드·제품명","전인화","28820","",""],["식물나라 썬 크림","unclassified","브랜드·제품명","식물나라","27090","",""],["에스쁘아 썬크림","unclassified","브랜드·제품명","에스쁘아","25350","",""],["px 썬크림","unclassified","브랜드·제품명","px","18529","",""],["바나나보트 썬크림","unclassified","브랜드·제품명","바나나보트","18000","",""]],"types":["text","tag","tag","text","num","pct","text"],"sort":4}]</script>
 <script>
 (function(){
   var T=JSON.parse(document.getElementById("data").textContent);
