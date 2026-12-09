@@ -1,7 +1,7 @@
 {
   "package": "lm-skill-catalog",
-  "version": "0.3.1",
-  "dev_commit": "v0.3.1",
+  "version": "0.3.2",
+  "dev_commit": "v0.3.2",
   "suites": [
     "reports(4)",
     "charts(1)",
@@ -19,12 +19,12 @@
     },
     "market": {
       "repo": "ListeningMind-Daas/lm-skills",
-      "version": "1.11.1"
+      "version": "1.13.0"
     },
     "tools": {
       "repo": "ListeningMind-Daas/lm-skills",
-      "version": "1.11.1"
+      "version": "1.13.0"
     }
   },
-  "catalog_generated_at": "2026-12-08T06:46:43+00:00"
+  "catalog_generated_at": "2026-12-09T08:02:53+00:00"
 }

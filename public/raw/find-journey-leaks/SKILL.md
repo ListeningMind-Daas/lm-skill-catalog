@@ -22,7 +22,7 @@ description: |
   순서가 필요 없는 질문에 이 스킬(크레딧이 가장 많이 드는 커넥터)을 쓰지 않는다.
 license: MIT
 metadata:
-  version: "0.2.1"
+  version: "0.4.0"
 ---
 
 <!-- lm-skill: kind=task; connectors=path_finder,keyword_info; flags=expand,share,report; traps=T5,T7,T8 -->
@@ -110,8 +110,8 @@ metadata:
 | `scripts/selftest_leaks.py` | 이 스킬 스크립트의 예시 명령 · 함정 회귀 · 문서 컬럼 = 실제 출력 대조 (이 스킬 고유) | 스킬 수정 후 |
 | `assets/leak-dict.template.json` | 노드 분류 사전 템플릿 — `themes.template.json` 스키마 + 시장별 단계어(채널 · 커뮤니티 · 비교) · 빈 브랜드 슬롯 | STEP 1 |
 | `assets/leak-dict.running-shoes-kr.example.json` | 채운 사전 예시(런닝화 KR · 공개 브랜드) — 그대로 쓰지 않는다 | STEP 1 |
-| `assets/fixtures/*.json` | 합성 응답(path_finder 파일럿 · 본 호출 · 시드 표기 변경 · keyword_info) — 테스트 전용. `analysis.json`은 그 합성 데이터로 쓴 견본 해석, `review.json`은 그 해석에 대한 쓰지 않은 검토자의 판정 기록(해석 파일 지문에 묶인다) | selftest · STEP 6 |
-| `assets/report.example.json` | 이 스킬 리포트 견본(합성 픽스처 + 견본 해석을 `build_leak_report.py assemble`이 조립한 결과 — selftest 가 지금 빌더 출력과 같은지 대조한다) | selftest · STEP 6 |
+| `assets/fixtures/*.json` | 합성 응답(path_finder 파일럿 · 본 호출 · 시드 표기 변경 · keyword_info) — 테스트 전용. `analysis.json`은 그 합성 데이터로 쓴 해석, `review.json`은 그 해석에 대한 쓰지 않은 검토자의 판정 기록(해석 파일 지문에 묶인다), `report.expected.json`은 그 둘을 `build_leak_report.py assemble`이 조립한 기대 출력(selftest 가 지금 빌더 출력과 같은지 대조한다) | selftest |
+| `assets/report.example.json` | 이 스킬 리포트 견본 — 실측 예시(러닝화 · kr · 조회일 2026-12-08 · 자사 · 경쟁 설정은 예시). 사전은 `leak-dict.running-shoes-kr.example.json`과 같은 설정이고, 본 호출의 요청 경로 수는 예산 계획에 따라 175였다 | selftest · STEP 6 |
 | `assets/themes.template.json` · `report.sample.json` | 공유 템플릿 · 공유 렌더 견본 (공유 정본 사본) | 참고 · selftest |
 | `references/lm-data-contract.md` · `report-contract.md` · `themes-schema.md` | 데이터 계약 · 렌더링 계약 · 사전 스키마 (공유 정본 사본) | 전체 |
 
@@ -121,6 +121,30 @@ metadata:
 분류 사전은 `references/themes-schema.md`를 따른다: `rules.변형치환` · `themes`(배열 순서 = 우선순위) · `brands` · `no_match`에
 `brand_sets`(내 브랜드 · 경쟁 브랜드와 별칭) · `category_terms` · `stage_terms` · `seeds` · `gl`을 더했다. 패턴은 canonical 문자열에
 대해 평가된다.
+
+## 회사 분류 사전 (선택 · 0크레딧)
+
+회사가 가진 분류 사전(엑셀 · CSV · JSON — 구분 · 이름 · 별칭 · 메모 네 칸)이 있으면 STEP 1 `make_leak_dict.py` 가 만든 `leak_dict.json`(자사 · 경쟁 묶음과 채널 낱말까지 회사 사전을 따른다 · 자사가 여럿이면 첫 줄이 자사 이름, 나머지는 별칭)에 합친다.
+같은 항목은 회사 사전을 따르고, 합친 사전의 `_출처` 에 항목마다 회사 · 스킬이 남는다. 형식은 `references/themes-schema.md` «회사 분류 사전».
+
+```bash
+python3 scripts/client_dict.py import company_dict.csv -o client_dict.json    # 오류(짧은 별칭 · 두 브랜드에 겹친 표기 · 모르는 구분)면 멈춘다
+python3 scripts/client_dict.py apply client_dict.json --into leak_dict.json -o leak_dict.json
+```
+
+조립 뒤 · 렌더 전에 `python3 scripts/client_dict.py stamp report.json --client client_dict.json --applied leak_dict.json` 를 돌린다. `stamp` 는 리포트 데이터 범위에 «분류 사전» 줄(어느 회사 사전 · 회사 항목 수 · 스킬 기본 항목 수)을 적는다. 회사 사전 파일과 합친 사전은 실행 폴더에 두고 공개 저장소에 올리지 않는다.
+
+## 지표와 계산식 · 차트 기준
+
+리포트의 숫자마다 API 응답 값을 그대로 옮긴 것(원값)인지, 집계 · 파생 · 판정으로 가공한 것인지와 산술식을 `references/metrics.json` 에 적었다(형식 `references/metrics-schema.md`).
+렌더러가 부록에 «지표와 계산식» 표를 싣고, 어느 지표에도 맞지 않는 숫자가 있으면 렌더하지 않는다. 계산을 고치면 이 파일을 같이 고친다.
+
+```bash
+python3 scripts/metrics_check.py table references/metrics.json
+```
+
+차트의 고정 기준(메타 7종 · 절대 변화량 · 예측 점선 · 원수치 · 결측 표시)은 끌 수 없다. 회사가 정하는 것은 색 · 글꼴(`assets/report-style.css`)과
+맥락 파일 `report.charts`(강조할 이름 · % 소수 자리 · 달 표기)뿐이다. 정본 `references/report-contract.md` §4 · §4-1.
 
 ## 사전 확인
 
@@ -366,7 +390,7 @@ brand_candidates_{category}.csv
 이 스킬의 HTML 리포트는 `references/report-contract.md`(렌더링 계약 정본 사본)를 따르고,
 `scripts/render_report.py`(공통 렌더러)로만 만든다. 스킬은 **무엇을 넣을지**를 `report.json`으로 정하고,
 뼈대 순서 · 차트 메타 · 카드 필드 · 숫자 추적 · 화면 말 · 호출 기록은 렌더러가 검사한다.
-`assets/report.example.json`은 이 스킬의 견본이다 — 합성 픽스처와 견본 해석(`assets/fixtures/analysis.json`)을 `build_leak_report.py assemble`이 조립한 결과다.
+`assets/report.example.json`은 실측 예시(조회일 2026-12-08)이고, `assets/fixtures/`는 자가검증용 합성 자료다. 견본의 자사 · 경쟁 설정은 예시이며 실제 회사에 대한 사실이 아니다.
 렌더하면 `report.html` 옆에 호출 로그(`report.calls.csv`)와 비용 보고서(`report.cost.json`)가 함께 나온다.
 
 **레이아웃은 컨설팅 한 장(`meta.layout: "consulting"`)이다.** 읽는 사람은 브랜드 마케터 · 검색 콘텐츠 담당과 결정자이고,
@@ -385,7 +409,7 @@ brand_candidates_{category}.csv
 | 핵심 그림 ② | 다음 검색 자리 전체를 같은 축으로 — 자리별 경쟁 브랜드로 먼저 간 경로 수 막대(이름 옆 = 지난 경로 수 · 비율이 아니라 개수) | 스크립트 |
 | 메시지 2~4 | 후보(K)를 가리키는 메시지가 둘 이상(여정 전체만 다루는 메시지는 하나까지). `so_what`은 (해석) · (가설)로 끝내고, 근거 강도 · 메모는 후보에서 붙는다 | 해석 + 스크립트 |
 | 의미(`implication`) | «…을 권합니다» + 이 분석이 보지 않은 것 | 해석 |
-| 권고(`tasks`) | 할 일 1~3(명사형 · 실행 시기 없이 순서로) · 근거 · 사내 지표 이름 · 넓히기/멈추기 조건. 기준값은 대상 자리의 이번 경로 수 | 해석 + 스크립트 |
+| 권고(`tasks`) | 할 일 1~3(명사형 · 실행 시기 없이 순서로) · 근거 · 사내 지표 이름 · 넓히기/멈추기 조건(사내 지표를 시험 전 값과 견준 수준으로). 기준값 칸은 비워 «사내 지표 입력»으로 나간다(시험 전 값은 이 자료에 없다) | 해석 + 스크립트 |
 | 위험(`risks`) | 검색 ≠ 판매 · 경로 수 ≠ 사람 수 · 같은 세션만 · 표본(요청 수만큼 돌아온 호출이면 부재 판정 보류) · 지난 경로가 작은 자리 수 · 단일 시점 · 규칙 사전(사전 밖 비중 · 후보 · 비교 검색 · 별칭 누락 의심) + 해석이 더한 위험 | 스크립트(+해석) |
 | 다음(`next`) | 할 일 순서 · 결론을 바꿀 질문(받은 경로 밖도 같은가 · 후보가 브랜드인가 · 이 검색이 사내 유입 · 전환으로 이어지나) — 결과마다 이어질 행동 | 스크립트(+해석) |
 
@@ -396,7 +420,7 @@ brand_candidates_{category}.csv
 **화면 말** — 화면 문구에는 업무 말만 쓴다: 시드 → 분석 키워드, 허브 · 노드 → 다음 검색 · 자리, 줄기 → 흐름, 누수 엣지 → 경쟁으로 바로 넘어간 이음,
 `no_brand` → 브랜드 없이 끝남, `switch` → 자사 → 경쟁. 코드 값(`off_seed` · `seed_terminal` · `win_back` · 클래스 이름)은 CSV · 결과 JSON에만 남는다.
 `selftest_leaks.py`가 후보 계산 · 틀로는 조립 거부 · 해석 검사(합쇼체 · 사실 목록 밖 숫자 · 작은 분모 비율 · 판매 말 · 부재 단정 · 두 분모 · 순위 말) ·
-검토 지문(해석을 고치면 PASS 무효 · 세 번째 REVISE 에서 멈춤) · 컨설팅 한 장 칸 · 화면 말 · 맵의 배지와 색 · 견본 = 빌더 출력을 검사한다.
+검토 지문(해석을 고치면 PASS 무효 · 세 번째 REVISE 에서 멈춤) · 컨설팅 한 장 칸 · 화면 말 · 맵의 배지와 색 · 합성 기대 파일 = 빌더 출력 · 실측 견본(렌더 통과 · 실측 예시 표시 · 검토 통과본)을 검사한다.
 
 `report.json`의 `facts`(사실 목록)는 **스크립트의 저장 계산 결과**에서 만든다 — 문구의 숫자는 `{{ID}}`로만 쓴다.
 `provenance.calls`(호출 순서 · 조건 · 반환 수 · 비용 · 원본 파일)는 **수집 스크립트의 원장**에서 만든다 — 손으로 적지 않는다.

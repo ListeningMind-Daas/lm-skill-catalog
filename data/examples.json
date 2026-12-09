@@ -1,5 +1,5 @@
 {
-  "_note": "리포트 산출물 예시 — 실제 스킬을 돌려 만든 HTML (public/examples/<스킬>.html). 크레딧은 응답 cost_detail.total_cost 실측. 같은 세션 캐시로 total-report 의 파인더·keyword_info 는 재사용(0). · `synthetic` 이 적힌 항목은 실행 결과가 아니라 스킬에 동봉된 합성 견본(assets/report.example.json)을 그 스킬의 렌더러로 그린 것이다 — scripts/build-example-report.py <lm-skills 루트>(API 호출 없음 · 0크레딧).",
+  "_note": "리포트 산출물 예시 — 실제 스킬을 돌려 만든 HTML (public/examples/<스킬>.html). 크레딧은 응답 cost_detail.total_cost 실측. 같은 세션 캐시로 total-report 의 파인더·keyword_info 는 재사용(0). · `bundled` 가 적힌 항목은 스킬에 동봉된 견본(assets/report.example.json)을 그 스킬의 렌더러로 그린 것이다 — scripts/build-example-report.py <lm-skills 루트>. 리포트 스킬 7종의 견본은 2026-12-08 운영 서버 실측으로 바뀌었고, 크레딧 · 호출 · 조회일은 렌더러 원장에서 이 스크립트가 옮겨 적는다. `synthetic` 이 남은 항목은 합성 견본이다(API 호출 없음 · 0크레딧).",
   "queryfinder-report": {
     "seed": "전기차",
     "gl": "kr",
@@ -152,66 +152,66 @@
     "offline": "골격 생성 · 자가검증 · 정적 감사까지 · 실행 평가(STEP 5) 생략"
   },
   "read-search-context": {
-    "seed": "",
+    "seed": "캠핑 의자",
     "gl": "kr",
-    "date": "",
-    "server": "",
-    "credits": 0,
-    "calls": "",
-    "synthetic": "스킬에 동봉된 합성 픽스처 견본 · 실제 시장 값이 아닙니다 · API 호출 없음"
+    "date": "2026-12-08",
+    "server": "운영",
+    "credits": 3325,
+    "calls": "path_finder 3,090 · serp 150 · keyword_info 77 · keyword_info/monthly_volume 8",
+    "bundled": true
   },
   "forecast-season-demand": {
-    "seed": "",
+    "seed": "선크림",
     "gl": "kr",
-    "date": "",
-    "server": "",
-    "credits": 0,
-    "calls": "",
-    "synthetic": "스킬에 동봉된 합성 픽스처 견본 · 실제 시장 값이 아닙니다 · API 호출 없음"
+    "date": "2026-12-08",
+    "server": "운영",
+    "credits": 1530,
+    "calls": "keyword_info 1,070 · intent_finder 460",
+    "bundled": true
   },
   "rank-category-brands": {
-    "seed": "",
+    "seed": "러닝화",
     "gl": "kr",
-    "date": "",
-    "server": "",
-    "credits": 0,
-    "calls": "",
-    "synthetic": "스킬에 동봉된 합성 픽스처 견본 · 실제 시장 값이 아닙니다 · API 호출 없음"
+    "date": "2026-12-08",
+    "server": "운영",
+    "credits": 419,
+    "calls": "keyword_info 419",
+    "bundled": true
   },
   "spot-segment-risers": {
-    "seed": "",
+    "seed": "선크림·쿠션",
     "gl": "kr",
-    "date": "",
-    "server": "",
-    "credits": 0,
-    "calls": "",
-    "synthetic": "스킬에 동봉된 합성 픽스처 견본 · 실제 시장 값이 아닙니다 · API 호출 없음"
+    "date": "2026-12-08",
+    "server": "운영",
+    "credits": 1666,
+    "calls": "keyword_info 1,016 · intent_finder 460 · trend_finder 190",
+    "bundled": true
   },
   "find-journey-leaks": {
-    "seed": "",
+    "seed": "러닝화",
     "gl": "kr",
-    "date": "",
-    "server": "",
-    "credits": 0,
-    "calls": "",
-    "synthetic": "스킬에 동봉된 합성 픽스처 견본 · 실제 시장 값이 아닙니다 · API 호출 없음"
+    "date": "2026-12-08",
+    "server": "운영",
+    "credits": 12427,
+    "calls": "path_finder 12,390 · keyword_info 37",
+    "bundled": true
   },
   "find-taste-words": {
-    "seed": "",
+    "seed": "커피원두",
     "gl": "kr",
-    "date": "",
-    "server": "",
-    "credits": 0,
-    "calls": "",
-    "synthetic": "스킬에 동봉된 합성 픽스처 견본 · 실제 시장 값이 아닙니다 · API 호출 없음"
+    "date": "2026-12-08",
+    "server": "운영",
+    "credits": 523,
+    "calls": "intent_finder 266 · serp 150 · keyword_info 107",
+    "bundled": true
   },
   "map-entry-situations": {
-    "seed": "",
+    "seed": "선크림",
     "gl": "kr",
-    "date": "",
-    "server": "",
-    "credits": 0,
-    "calls": "",
-    "synthetic": "스킬에 동봉된 합성 픽스처 견본 · 실제 시장 값이 아닙니다 · API 호출 없음"
+    "date": "2026-12-08",
+    "server": "운영",
+    "credits": 4710,
+    "calls": "path_finder 4,020 · keyword_info 376 · intent_finder 314",
+    "bundled": true
   }
 }
