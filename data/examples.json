@@ -181,10 +181,10 @@
   "spot-segment-risers": {
     "seed": "선크림·쿠션",
     "gl": "kr",
-    "date": "2026-12-08",
+    "date": "2026-12-10",
     "server": "운영",
-    "credits": 1666,
-    "calls": "keyword_info 1,016 · intent_finder 460 · trend_finder 190",
+    "credits": 1896,
+    "calls": "keyword_info 1,246 · intent_finder 460 · trend_finder 190",
     "bundled": true
   },
   "find-journey-leaks": {
