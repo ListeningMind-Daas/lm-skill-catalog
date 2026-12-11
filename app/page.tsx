@@ -1,11 +1,7 @@
-import Catalog from "@/components/Catalog";
-import { Page } from "@/components/ui/AppShell";
-import { catalog, toCard, toCardGroup } from "@/lib/catalog";
+import Library from "@/components/Library";
+import { libraryCards, navData } from "@/lib/library";
+import dataApi from "@/data/data-api.json";
 
 export default function Home() {
-  return (
-    <Page>
-      <Catalog skills={catalog.skills.map(toCard)} groups={catalog.groups.map(toCardGroup)} bands={catalog.bands} />
-    </Page>
-  );
+  return <Library cards={libraryCards()} filters={navData(dataApi.nav).filters} />;
 }

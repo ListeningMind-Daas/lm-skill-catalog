@@ -1,0 +1,115 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import type { LibCard, NavData } from "@/lib/nav";
+
+const ALL = "전체";
+
+/**
+ * 스킬 라이브러리 — 업무 필터 · 검색 · 정렬. 상태는 URL 해시(#j=…&q=…&s=name)에 남겨 링크로 공유한다.
+ * 필터 키가 없는 해시(#skills 같은 섹션 앵커)는 건드리지 않는다.
+ */
+export default function Library({ cards, filters }: { cards: LibCard[]; filters: NavData["filters"] }) {
+  const [job, setJob] = useState(ALL);
+  const [q, setQ] = useState("");
+  const [sort, setSort] = useState<"recommended" | "name">("recommended");
+  const keys = ["j", "q", "s"];
+
+  const hydrated = useRef(false);
+  useEffect(() => {
+    const read = () => {
+      const h = new URLSearchParams(window.location.hash.slice(1));
+      if (!keys.some((k) => h.has(k))) return;
+      const j = h.get("j");
+      setJob(j && filters.some((f) => f.name === j) ? j : ALL);
+      setQ(h.get("q") ?? "");
+      setSort(h.get("s") === "name" ? "name" : "recommended");
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!hydrated.current) {
+      hydrated.current = true;
+      return;
+    }
+    const cur = window.location.hash.slice(1);
+    const ours = keys.some((k) => new URLSearchParams(cur).has(k));
+    const h = new URLSearchParams();
+    if (job !== ALL) h.set("j", job);
+    if (q) h.set("q", q);
+    if (sort === "name") h.set("s", "name");
+    const next = h.toString();
+    if (!next && !ours) return;
+    if (next === cur) return;
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + (next ? `#${next}` : ""));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [job, q, sort]);
+
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = cards
+    .filter((c) => (job === ALL || c.facets.includes(job)) && terms.every((t) => c.search.includes(t)))
+    .sort((a, b) => (sort === "name" ? a.title.localeCompare(b.title, "ko") : a.rank - b.rank));
+
+  return (
+    <main className="library-page">
+      <section className="section" id="skills">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <div className="doc-path">DaaS / 스킬 라이브러리</div>
+              <h1>스킬 라이브러리</h1>
+              <p>업무별 스킬을 검색하고 결과·설치 방법·명세를 확인하세요.</p>
+            </div>
+            <input className="search" id="search" type="search" aria-label="스킬 검색" placeholder="업무 질문 또는 스킬 검색" value={q} onChange={(e) => setQ(e.target.value)} />
+          </div>
+          <div className="jobs" role="group" aria-label="업무·유형 필터">
+            {[{ name: ALL, count: cards.length }, ...filters].map((f) => (
+              <button key={f.name} className={`chip${job === f.name ? " active" : ""}`} aria-pressed={job === f.name} onClick={() => setJob(f.name)}>
+                {f.name} <span className="filter-count">{f.count}</span>
+              </button>
+            ))}
+          </div>
+          <div className="catalog-toolbar">
+            <span id="resultCount" role="status" aria-live="polite">{shown.length}개 스킬</span>
+            <label>
+              정렬{" "}
+              <select id="sortOrder" title="업무 활용도에 따른 편집 추천순이며 실제 이용량 순위가 아닙니다." value={sort} onChange={(e) => setSort(e.target.value as "recommended" | "name")}>
+                <option value="recommended">추천순</option>
+                <option value="name">이름순</option>
+              </select>
+            </label>
+          </div>
+          <p className="library-reference-note">API는 최초 호출 순서로 표시합니다. ‘선택’은 조건부 호출이며, 검증이 남은 항목은 카드에 표시합니다.</p>
+          <div className="grid" id="catalog">
+            {shown.map((c) => (
+              <article key={c.folder} className="card">
+                <div className="eyebrow">{c.primary}</div>
+                <h3>
+                  <Link href={`/skills/${c.folder}/`}>{c.title}</Link>
+                </h3>
+                <p>{c.summary}</p>
+                <div className="outputs">
+                  {c.outputs.note && <span className="card-api-note">{c.outputs.note}</span>}
+                  {c.outputs.tags.map((t) => (
+                    <Link key={t.endpoint} className="tag endpoint-tag" title={t.title} href={t.href} aria-label={`${t.endpoint} API 문서 보기`}>
+                      {t.endpoint}
+                      {t.optional && <> <small>선택</small></>}
+                    </Link>
+                  ))}
+                  {c.outputs.extra && <span className="tag">{c.outputs.extra}</span>}
+                </div>
+                <div className="card-bottom">
+                  <span className="id">{c.folder}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+          {shown.length === 0 && <p id="empty" className="empty">일치하는 스킬이 없습니다. 다른 검색어나 업무를 선택해 주세요.</p>}
+        </div>
+      </section>
+    </main>
+  );
+}

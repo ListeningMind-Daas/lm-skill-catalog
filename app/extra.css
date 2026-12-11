@@ -1,0 +1,5 @@
+/* 시안(catalog.css)에 없던 것만 — 시안 파일은 그대로 둔다 */
+.spec-gap{border-left:3px solid #c98a3a;padding-left:12px}
+.spec-full{margin-top:28px}
+.first-prompt + .first-prompt{margin-top:10px}
+.download-content .btn{margin-top:8px}

@@ -1,8 +1,7 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import SkillCard from "@/components/SkillCard";
-import { Page } from "@/components/ui/AppShell";
-import { BackLink, MetaTable, SectionHeader } from "@/components/ui/primitives";
-import { catalog, groupById, skillByName, toCard } from "@/lib/catalog";
+import { catalog, groupById } from "@/lib/catalog";
+import { libraryCards } from "@/lib/library";
 
 export function generateStaticParams() {
   return catalog.groups.map((g) => ({ id: g.id }));
@@ -10,39 +9,44 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { id: string } }) {
   const g = groupById(params.id);
-  return g ? { title: `${g.title} · LM Skills Catalog`, description: g.sub } : {};
+  return g ? { title: `${g.title} · ListeningMind DaaS 스킬`, description: g.sub } : {};
 }
 
 export default function CollectionPage({ params }: { params: { id: string } }) {
   const g = groupById(params.id);
   if (!g) notFound();
-  const skills = g.skills.map(skillByName).filter(Boolean);
-  const gh = g.source.url;
-
+  const cards = libraryCards().filter((c) => g.skills.includes(c.folder));
   return (
-    <Page>
-      <BackLink href="/collections/">컬렉션 목록</BackLink>
-      <h1 className="mt-6 text-[26px] font-semibold leading-tight text-ink">{g.title}</h1>
-      <p className="mt-3 text-base leading-7 text-ink-muted">{g.sub}</p>
-
-      <div className="mt-6">
-        <MetaTable
-          rows={[
-            { key: "Source", value: gh ? <a href={gh} target="_blank" rel="noreferrer" className="text-link hover:underline">{g.source.repo}</a> : g.source.repo },
-            ...(g.source.private ? [{ key: "Access", value: "비공개 저장소 — 읽기 권한이 있는 계정만 받을 수 있다" }] : []),
-            { key: "Version", value: g.source.version ?? "—", mono: true },
-            { key: "Install", value: g.installNote ?? "—" },
-            { key: "Skills", value: `${skills.length}종` },
-          ]}
-        />
+    <main className="wrap compact-detail">
+      <div className="breadcrumb">
+        <Link href="/">스킬 라이브러리</Link> / <Link href="/collections/">컬렉션</Link> / {g.title}
       </div>
-
-      <section className="mt-10">
-        <SectionHeader title="스킬" count={skills.length} />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {skills.map((s) => <SkillCard key={s!.folder} skill={toCard(s!)} />)}
+      <div className="compact-heading">
+        <div>
+          <span className="tag">출처별 묶음</span>
+          <h1>{g.title}</h1>
+          <p className="muted">{g.sub}</p>
+          <div className="metadata">
+            {g.source.url ? <a className="text-link" href={g.source.url} target="_blank" rel="noopener">{g.source.repo}</a> : g.source.repo}
+            {g.source.version && <> · v{g.source.version}</>}
+            {g.installNote && <> · {g.installNote}</>}
+          </div>
         </div>
-      </section>
-    </Page>
+      </div>
+      <div className="grid">
+        {cards.map((c) => (
+          <article key={c.folder} className="card">
+            <div className="eyebrow">{c.primary}</div>
+            <h3>
+              <Link href={`/skills/${c.folder}/`}>{c.title}</Link>
+            </h3>
+            <p>{c.summary}</p>
+            <div className="card-bottom">
+              <span className="id">{c.folder}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </main>
   );
 }

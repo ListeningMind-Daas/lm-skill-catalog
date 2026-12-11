@@ -1,40 +1,38 @@
-import "./globals.css";
-import { AppFooter, AppHeader } from "@/components/ui/AppShell";
-import { MetaText } from "@/components/ui/primitives";
+import "./catalog.css";
+import "./extra.css";
+import SiteShell from "@/components/SiteShell";
 import { catalog } from "@/lib/catalog";
+import { navData } from "@/lib/library";
+import dataApi from "@/data/data-api.json";
 
 export const metadata = {
-  title: "LM Skills Catalog",
-  description: "ListeningMind 리포트형 스킬과 lm-skills 공개 스킬 목록",
+  title: "스킬 라이브러리 · ListeningMind DaaS",
+  description: "ListeningMind DaaS 검색 행동 데이터로 일하는 스킬 — 업무별 결과 예시 · 설치 방법 · 명세",
 };
-
-const NAV = [
-  { href: "/", label: "Skills" },
-  { href: "/collections/", label: "컬렉션" },
-  { href: "/design/", label: "디자인 시스템" },
-];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const kit = catalog.groups.find((g) => g.source.version);
+  const nav = navData(dataApi.nav);
+  const footer = (
+    <>
+      <div>
+        <b>ListeningMind DaaS</b>
+        <br />
+        Data for Agent. 검색 행동 데이터를 에이전트의 근거로.
+      </div>
+      <div>
+        <a href="https://kr.listeningmind.com/docs/">공식 DaaS 문서</a>　/　<a href="https://www.listeningmind.com/ko/daas">DaaS 제품 소개</a>　/
+        <a href="https://www.listeningmind.com/ko/skills">MCP 전용 스킬</a>
+        <br />© Ascent AI{kit ? ` · ${kit.source.repo.split("/").pop()} v${kit.source.version}` : ""} · {catalog.generatedAt.slice(0, 10)}
+      </div>
+    </>
+  );
   return (
     <html lang="ko">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap"
-        />
-      </head>
-      <body className="flex min-h-screen flex-col">
-        <AppHeader product="Skills Catalog" nav={NAV} right={kit ? <MetaText>{kit.source.repo.split("/").pop()} v{kit.source.version}</MetaText> : undefined} />
-        {children}
-        <AppFooter>
-          <span>© Ascent AI · ListeningMind Skills Catalog</span>
-          <span className="font-mono text-xs text-ink-muted">
-            {kit ? `${kit.source.repo.split("/").pop()} v${kit.source.version} · ` : ""}{catalog.generatedAt.slice(0, 10)}
-          </span>
-        </AppFooter>
+      <body>
+        <SiteShell nav={nav} footer={footer}>
+          {children}
+        </SiteShell>
       </body>
     </html>
   );
