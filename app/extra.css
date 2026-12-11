@@ -3,3 +3,9 @@
 .spec-full{margin-top:28px}
 .first-prompt + .first-prompt{margin-top:10px}
 .download-content .btn{margin-top:8px}
+
+/* 카드 견본 그림 — DaaS 스킬 페이지 와이어프레임(2026-12-11)에서 옮김 */
+.card.has-sample{padding-top:16px}
+.card-sample{display:block;margin:0 -8px 18px;border:1px solid #eae8ee;border-radius:8px;overflow:hidden;background:#fafafb}
+.card-sample img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.card-sample-caption{display:block;padding:7px 12px;font-size:11px;color:#8a8696;border-top:1px solid #eae8ee;background:#fff}

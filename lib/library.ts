@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Marked, type Token, type Tokens } from "marked";
 import library from "@/data/library.json";
+import cardSamples from "@/data/card-samples.json";
 import endpointsRaw from "@/data/endpoints.json";
 import specRaw from "@/data/spec.json";
 import { catalog, groupOf, kitVersionOf, summaryOf, type Skill } from "./catalog";
@@ -89,6 +90,7 @@ export function libraryCards(): LibCard[] {
         facets: e.facets,
         rank: e.rank,
         outputs: cardOutputs(s.folder),
+        sample: (cardSamples as Record<string, { img: string; caption: string }>)[s.folder] ?? null,
         search: [e.title, s.folder, e.summary, e.facets.join(" "), s.triggers.join(" ")].join(" ").toLowerCase(),
       };
     })

@@ -85,7 +85,14 @@ export default function Library({ cards, filters }: { cards: LibCard[]; filters:
           <p className="library-reference-note">API는 최초 호출 순서로 표시합니다. ‘선택’은 조건부 호출이며, 검증이 남은 항목은 카드에 표시합니다.</p>
           <div className="grid" id="catalog">
             {shown.map((c) => (
-              <article key={c.folder} className="card">
+              <article key={c.folder} className={`card${c.sample ? " has-sample" : ""}`}>
+                {c.sample && (
+                  <Link href={`/skills/${c.folder}/`} className="card-sample" tabIndex={-1} aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={c.sample.img} alt="" loading="lazy" width={1280} height={800} />
+                    <span className="card-sample-caption">{c.sample.caption}</span>
+                  </Link>
+                )}
                 <div className="eyebrow">{c.primary}</div>
                 <h3>
                   <Link href={`/skills/${c.folder}/`}>{c.title}</Link>

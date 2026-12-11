@@ -12,6 +12,7 @@ export type LibCard = {
     tags: { endpoint: string; href: string; optional: boolean; title: string }[];
     extra: string | null;
   };
+  sample: { img: string; caption: string } | null;
   search: string;
 };
 

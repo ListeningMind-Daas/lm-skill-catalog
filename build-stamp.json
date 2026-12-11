@@ -1,7 +1,7 @@
 {
   "package": "lm-skill-catalog",
-  "version": "0.4.4",
-  "dev_commit": "v0.4.4",
+  "version": "0.4.5",
+  "dev_commit": "v0.4.5",
   "suites": [
     "reports(4)",
     "charts(1)",
@@ -31,5 +31,5 @@
       "version": "1.5.2"
     }
   },
-  "catalog_generated_at": "2026-12-11T12:54:08+00:00"
+  "catalog_generated_at": "2026-12-11T13:10:10+00:00"
 }

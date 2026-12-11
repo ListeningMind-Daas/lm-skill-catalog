@@ -1,0 +1,82 @@
+{
+ "map-your-market": {
+  "img": "/cards/map-your-market.png",
+  "caption": "견본 · 선크림 · 테마별 12개월 검색량"
+ },
+ "forecast-season-demand": {
+  "img": "/cards/forecast-season-demand.png",
+  "caption": "견본 · 선크림 · 월별 검색량"
+ },
+ "compare-markets-across-countries": {
+  "img": "/cards/compare-markets-across-countries.png",
+  "caption": "견본 · 선크림 · 한국 · 미국 · 일본 유형별 비중"
+ },
+ "discover-sub-markets": {
+  "img": "/cards/discover-sub-markets.png",
+  "caption": "견본 · 선크림 · 함께 검색되는 묶음 · 판정 보류 사례"
+ },
+ "spot-trends": {
+  "img": "/cards/spot-trends.png",
+  "caption": "견본 · 선크림 · 전년 대비 검색 증감"
+ },
+ "validate-product-ideas": {
+  "img": "/cards/validate-product-ideas.png",
+  "caption": "견본 · 무기자차 톤업 선스틱 · 층별 검색량"
+ },
+ "rank-category-brands": {
+  "img": "/cards/rank-category-brands.png",
+  "caption": "견본 · 러닝화 · 브랜드별 12개월 검색량"
+ },
+ "track-search-share": {
+  "img": "/cards/track-search-share.png",
+  "caption": "견본 · 선크림 · 카테고리 전체 대비 점유"
+ },
+ "benchmark-competitors": {
+  "img": "/cards/benchmark-competitors.png",
+  "caption": "견본 · 선크림 · 브랜드 5개 월별 점유율"
+ },
+ "map-entry-situations": {
+  "img": "/cards/map-entry-situations.png",
+  "caption": "견본 · 선크림 · 구매 상황별 검색량"
+ },
+ "decode-search-intent": {
+  "img": "/cards/decode-search-intent.png",
+  "caption": "견본 · 선크림 · 브랜드 없는 검색어 표현"
+ },
+ "find-customer-needs": {
+  "img": "/cards/find-customer-needs.png",
+  "caption": "견본 · 선크림 · 불편 검색 12개월 합"
+ },
+ "separate-buyers-from-browsers": {
+  "img": "/cards/separate-buyers-from-browsers.png",
+  "caption": "견본 · 선크림 · 거래 의도 검색 비중"
+ },
+ "spot-segment-risers": {
+  "img": "/cards/spot-segment-risers.png",
+  "caption": "견본 · 선크림 · 20대 여성 세그먼트별 증감"
+ },
+ "find-journey-leaks": {
+  "img": "/cards/find-journey-leaks.png",
+  "caption": "견본 · 러닝화 · 검색 세션 경로"
+ },
+ "trace-search-journey": {
+  "img": "/cards/trace-search-journey.png",
+  "caption": "견본 · 선크림 · 바로 다음 검색"
+ },
+ "read-search-context": {
+  "img": "/cards/read-search-context.png",
+  "caption": "견본 · 캠핑 의자 · 다음 검색 경로"
+ },
+ "find-taste-words": {
+  "img": "/cards/find-taste-words.png",
+  "caption": "견본 · 커피원두 · 낱말별 검색량"
+ },
+ "plug-into-your-ai-agents": {
+  "img": "/cards/plug-into-your-ai-agents.png",
+  "caption": "견본 · Claude · OpenAI 도구 정의"
+ },
+ "lm-skill-creator": {
+  "img": "/cards/lm-skill-creator.png",
+  "caption": "견본 · 선크림 성분 트렌드 스킬 골격"
+ }
+}
