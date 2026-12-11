@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T08:01:17+00:00",
+ "generatedAt": "2026-12-11T12:54:08+00:00",
  "groups": [
   {
    "id": "reports",
@@ -875,7 +875,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/find-journey-leaks ~/.claude/skills/",
    "landing": {
     "no": "14",
-    "title": "검색 여정이 경쟁 브랜드로 새는 지점 찾기",
+    "title": "검색 여정이 경쟁 브랜드로 이탈하는 지점 찾기",
     "band": "competitive"
    }
   },
