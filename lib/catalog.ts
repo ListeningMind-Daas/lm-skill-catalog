@@ -45,6 +45,7 @@ export type Group = {
     tag?: string;
     /** 공개 저장소 안에서 스킬이 놓인 자리 — "root"(스킬 폴더가 곧 저장소 루트, lm-chart) 또는 "skills"(skills/<폴더>, lm-skills) */
     layout?: "root" | "skills";
+    path?: string;   // 저장소 안 스킬 폴더의 부모 경로(git 출처) — 없으면 skills
     private: boolean | null;
     stale: boolean;
     fallback: boolean;

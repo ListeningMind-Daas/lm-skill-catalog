@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T07:59:57+00:00",
+ "generatedAt": "2026-12-11T08:01:17+00:00",
  "groups": [
   {
    "id": "reports",
@@ -78,7 +78,8 @@
     "version": "1.17.0",
     "url": "https://github.com/ListeningMind-Daas/lm-skills",
     "tag": "v1.17.0",
-    "private": false
+    "private": false,
+    "path": "skills"
    }
   },
   {
@@ -99,7 +100,8 @@
     "version": "1.17.0",
     "url": "https://github.com/ListeningMind-Daas/lm-skills",
     "tag": "v1.17.0",
-    "private": false
+    "private": false,
+    "path": "skills"
    }
   },
   {
@@ -119,7 +121,8 @@
     "version": "1.5.2",
     "url": "https://github.com/ListeningMind-Daas/lima-universal-starter",
     "tag": "v1.5.2",
-    "private": false
+    "private": false,
+    "path": ".claude/skills"
    }
   }
  ],

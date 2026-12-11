@@ -34,7 +34,7 @@ export default function SkillPage({ params }: { params: { name: string } }) {
   const e = entryOf(s);
   const group = groupOf(s);
   const src = group?.source;
-  const repoUrl = src?.url ? `${src.url}/tree/${src.tag ?? "main"}${src.layout === "root" ? "" : `/skills/${s.folder}`}` : null;
+  const repoUrl = src?.url ? `${src.url}/tree/${src.tag ?? "main"}${src.layout === "root" ? "" : `/${src.path ?? "skills"}/${s.folder}`}` : null;
   const version = s.version ?? kitVersionOf(s);
   const ex = exampleOf(s.folder);
   const m = ex?.meta;
