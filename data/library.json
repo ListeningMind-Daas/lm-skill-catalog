@@ -1,6 +1,7 @@
 {
  "source": "디자인 시안 2026-12-10 (skill-catalog-html-preview) · 사람이 쓴 편집 데이터",
  "navGroups": [
+  "시작하기",
   "시장·수요",
   "경쟁·브랜드",
   "고객 니즈",
@@ -10,6 +11,7 @@
   "차트"
  ],
  "filters": [
+  "시작하기",
   "시장·수요",
   "경쟁·브랜드",
   "고객 니즈",
@@ -293,6 +295,17 @@
    ],
    "rank": 25,
    "rationale": "신규 스킬 제작·검증"
+  },
+  "listeningmind-universal": {
+   "title": "universal 스타터로 질문부터 시작하기",
+   "summary": "어떤 분석이 필요한지 정하기 전에 질문을 던지면 맞는 분석으로 연결합니다. 분석 스킬 3종을 한 폴더로 받습니다.",
+   "navTitle": "universal 스타터",
+   "primary": "시작하기",
+   "facets": [
+    "시작하기"
+   ],
+   "rank": 26,
+   "rationale": "분석을 정하기 전의 시작점"
   }
  }
 }
