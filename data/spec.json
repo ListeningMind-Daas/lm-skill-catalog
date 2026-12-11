@@ -285,14 +285,14 @@
   {
    "id": "spec-scope",
    "title": "목적·적용 범위",
-   "html": "<p>시드 키워드 1개의 공동검색 군집(cluster_finder)을 하위 시장 후보로 정리하고,\n논브랜드 검색량 · 시드와의 그래프 거리 · 전년 동기 추세로 «시드에서 떨어져 있지만\n규모가 있는» 숨은 하위 시장을 가려낸다.</p>",
+   "html": "<p>시드 품목 1개의 연관 검색어(intent_finder)를 한정어로 나눠 하위 시장(제품 유형)을 찾고,\n유형별 논브랜드 검색량 · 시드 낱말 포함 비중 · 전년 동기 추세로 «시드 낱말로는 잘 안 보이지만\n규모가 있는» 숨은 하위 시장을 가려낸다. 시드에 대한 질문 · 행위 검색은 하위 시장이 아니라 관심 주제로 따로 적는다.</p>",
    "sections": [],
    "frozen": {}
   },
   {
    "id": "spec-input",
    "title": "입력 사양",
-   "html": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"표: 내용이 넓으면 좌우로 스크롤\"><table class=\"spec structured\"><tbody><tr><th scope=\"row\">입력</th><td>카테고리 시드·시장·예산</td></tr><tr><th scope=\"row\">기존 사전</th><td>기존 브랜드 사전 파일 불필요</td></tr></tbody></table></div>",
+   "html": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"표: 내용이 넓으면 좌우로 스크롤\"><table class=\"spec structured\"><tbody><tr><th scope=\"row\">입력</th><td>품목 시드 1개 · 같은 품목의 다른 표기 · 시장(gl) · 예산 상한</td></tr><tr><th scope=\"row\">기존 사전</th><td>유형 사전 · 업권 분류표 불필요 — 시드 · API 응답 · 스킬에 든 꼬리 규칙만 쓴다</td></tr></tbody></table></div>",
    "sections": [],
    "frozen": {}
   },
@@ -308,7 +308,7 @@
   {
    "id": "spec-process",
    "title": "분석 절차",
-   "html": "<p class=\"api-process-note\">keyword_info 시드 확인 → 선택적 cluster_finder/keyword_list 파일럿 → cluster_finder → keyword_info 노드 검색량·추세 재조회.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"표: 내용이 넓으면 좌우로 스크롤\"><table class=\"spec structured\"><tbody><tr><th scope=\"row\">초안·설정 준비</th><td>수집한 군집·지표를 바탕으로 카테고리별 테마·브랜드 사전 작성</td></tr><tr><th scope=\"row\">확인·다음 단계</th><td>군집 이름은 해석임을 구분. 별도 사전 승인 강제 없음</td></tr></tbody></table></div>",
+   "html": "<p class=\"api-process-note\">keyword_info 시드 확인 → intent_finder 연관 검색어 → keyword_info 검색량 → 검색어 갈래 · 후보 낱말 → 후보 낱말 분류 → 유형 판정 → 고른 유형 확장 조회(동의 후) → keyword_info 추세.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"표: 내용이 넓으면 좌우로 스크롤\"><table class=\"spec structured\"><tbody><tr><th scope=\"row\">초안·설정 준비</th><td>언어별 꼬리 규칙으로 관심 주제 · 구매 단계 · 비교 · 한정어를 가르고 후보 낱말을 뽑아 정해진 정의로 분류</td></tr><tr><th scope=\"row\">확인·다음 단계</th><td>유형 확장은 사용자가 고른 유형만, 비용을 알리고 동의를 받은 뒤 조회</td></tr></tbody></table></div>",
    "sections": [
     "실행 순서"
    ],
@@ -326,7 +326,7 @@
   {
    "id": "spec-cost",
    "title": "사용 API·비용·예산",
-   "html": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"표: 내용이 넓으면 좌우로 스크롤\"><table class=\"spec structured api-reference-table\"><caption>사용 엔드포인트와 호출 조건</caption><thead><tr><th>엔드포인트</th><th>구분</th><th>조건</th></tr></thead><tbody><tr><th scope=\"row\"><a class=\"endpoint-doc-link\" href=\"/data-api/#api-keyword_info\" aria-label=\"/keyword_info API 문서 보기\"><code>/keyword_info</code></a></th><td>기본 호출</td><td>기본 실행 절차에서 사용. 반복·재조회는 분석 절차 참조</td></tr><tr><th scope=\"row\"><a class=\"endpoint-doc-link\" href=\"/data-api/#api-cluster_finder-keyword_list\" aria-label=\"/cluster_finder/keyword_list API 문서 보기\"><code>/cluster_finder/keyword_list</code></a></th><td>조건부 호출</td><td>예산 확인용 파일럿 선택 시</td></tr><tr><th scope=\"row\"><a class=\"endpoint-doc-link\" href=\"/data-api/#api-cluster_finder\" aria-label=\"/cluster_finder API 문서 보기\"><code>/cluster_finder</code></a></th><td>기본 호출</td><td>기본 실행 절차에서 사용. 반복·재조회는 분석 절차 참조</td></tr></tbody></table></div><p class=\"spec-footnote\">최신 공개 원본의 실행 절차와 대조했습니다. 엔드포인트는 최초 호출 순서이며 반복 호출은 생략합니다. 확인일 2026-12-10 · 실제 유료 API 실행 없이 문서·코드를 대조했습니다.</p>",
+   "html": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"표: 내용이 넓으면 좌우로 스크롤\"><table class=\"spec structured api-reference-table\"><caption>사용 엔드포인트와 호출 조건</caption><thead><tr><th>엔드포인트</th><th>구분</th><th>조건</th></tr></thead><tbody><tr><th scope=\"row\"><a class=\"endpoint-doc-link\" href=\"/data-api/#api-keyword_info\" aria-label=\"/keyword_info API 문서 보기\"><code>/keyword_info</code></a></th><td>기본 호출</td><td>시드 확인 · 연관 검색어 검색량 · 유형 대표 검색어 추세</td></tr><tr><th scope=\"row\"><a class=\"endpoint-doc-link\" href=\"/data-api/#api-intent_finder\" aria-label=\"/intent_finder API 문서 보기\"><code>/intent_finder</code></a></th><td>기본 호출</td><td>시드 연관 검색어. 유형 확장은 고른 유형만, 동의 후</td></tr></tbody></table></div><p class=\"spec-footnote\">최신 공개 원본의 실행 절차와 대조했습니다. 엔드포인트는 최초 호출 순서이며 반복 호출은 생략합니다. 확인일 2026-12-11 · 실제 유료 API 실행 없이 문서·코드를 대조했습니다.</p>",
    "sections": [
     "커넥터와 크레딧"
    ],

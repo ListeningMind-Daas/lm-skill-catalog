@@ -116,11 +116,11 @@
   "discover-sub-markets": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-12-09",
+    "date": "2026-12-11",
     "server": "운영",
-    "credits": 4960,
+    "credits": 4383,
     "request": "선크림 주변 하위 시장 찾아줘",
-    "calls": "cluster_finder 2회 4,860 · keyword_info 2회 100"
+    "calls": "intent_finder 5회 2,950 · keyword_info 4회 1,433"
   },
   "trace-search-journey": {
     "seed": "선크림",
