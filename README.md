@@ -13,6 +13,6 @@ ListeningMind 검색 데이터 분석 스킬 카탈로그 — 리포트형 스�
 | 연동·개발 도구 | 2 | `ListeningMind-Daas/lm-skills` v1.19.1 |
 | 스타터 | 1 | `ListeningMind-Daas/lima-universal-starter` v1.5.2 |
 
-- 판 v0.4.13 · 도장 `v0.4.13` (`build-stamp.json`)
+- 판 v0.4.14 · 도장 `v0.4.14` (`build-stamp.json`)
 - 카탈로그 데이터(`data/catalog.json` · `public/raw/`)는 발행 때 만들어 담았다 — `data/PREBUILT` 가 있으면 빌드가 그대로 쓴다
 - 빌드: `npm ci && npm run build` → `out/` (정적 사이트 · 도메인 루트 배포)
