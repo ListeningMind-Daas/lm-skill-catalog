@@ -44,7 +44,7 @@
    "rationale": "검색 목적 파악과 콘텐츠 기획"
   },
   "spot-trends": {
-   "title": "뜨는 검색어 신호 잡기",
+   "title": "초기 트렌드 신호 잡기",
    "summary": "이슈 후보와 월별 검색량을 결합해 성장·가속·지속 신호를 확인합니다.",
    "primary": "시장·수요",
    "facets": [
@@ -54,7 +54,7 @@
    "rationale": "반복적인 트렌드 탐색"
   },
   "find-customer-needs": {
-   "title": "고객이 찾는 기능·불편 줄 세우기",
+   "title": "고객 불편 · 니즈 찾기",
    "summary": "기능·속성·불편 관련 검색 수요를 분류해 니즈 후보를 비교합니다.",
    "primary": "고객 니즈",
    "facets": [
@@ -64,7 +64,7 @@
    "rationale": "상품·메시지 기획의 고객 니즈 확인"
   },
   "trace-search-journey": {
-   "title": "검색 앞뒤 여정 보기",
+   "title": "검색 앞뒤 여정 따라가기",
    "summary": "검색어 앞뒤의 검색 경로를 수집하고 단계별 흐름을 정리합니다.",
    "primary": "검색 여정",
    "facets": [
@@ -85,7 +85,7 @@
    "rationale": "브랜드별 검색 관심 비교"
   },
   "read-search-context": {
-   "title": "검색 앞뒤 맥락과 검색 목적 읽기",
+   "title": "검색 맥락 읽기",
    "summary": "검색 전후 경로와 검색 결과를 함께 읽어 검색 목적을 분석합니다.",
    "primary": "검색 여정",
    "facets": [
@@ -97,7 +97,7 @@
    "rationale": "경로와 검색 목적을 함께 확인"
   },
   "benchmark-competitors": {
-   "title": "경쟁 브랜드 월간 벤치마킹",
+   "title": "경쟁 브랜드 월간 벤치마크",
    "summary": "확정한 브랜드의 월별 검색량·검색 점유·수식어 구성을 비교합니다.",
    "primary": "경쟁·브랜드",
    "facets": [
@@ -131,7 +131,7 @@
    "rationale": "검색 여정 결과 공유"
   },
   "validate-product-ideas": {
-   "title": "만들기 전에 수요 신호 확인하기",
+   "title": "상품 아이디어 수요 검증하기",
    "summary": "제품·서비스 가설을 뒷받침하는 검색 수요의 존재와 변화를 확인합니다.",
    "primary": "시장·수요",
    "facets": [
@@ -142,7 +142,7 @@
    "rationale": "제품 가설의 수요 신호 검토"
   },
   "separate-buyers-from-browsers": {
-   "title": "살 때 검색과 구경 검색 나누기",
+   "title": "살 사람과 둘러보는 사람 나누기",
    "summary": "보유 검색어를 거래 의도·정보 탐색·구매 후 등의 유형으로 나눕니다.",
    "primary": "콘텐츠",
    "facets": [
@@ -153,7 +153,7 @@
    "rationale": "광고·정보 탐색 검색어 분리"
   },
   "discover-sub-markets": {
-   "title": "숨은 세부 시장 후보 찾기",
+   "title": "주변 하위 시장 찾기",
    "summary": "공동검색 군집과 검색량·추세로 세부 시장 후보를 찾습니다.",
    "primary": "시장·수요",
    "facets": [
@@ -175,7 +175,7 @@
    "rationale": "경쟁 브랜드로 연결되는 검색 경로 확인"
   },
   "find-taste-words": {
-   "title": "고객이 고르는 감각·감정의 말 찾기",
+   "title": "문구에 쓸 취향 낱말 찾기",
    "summary": "검색어와 검색 결과에서 감각·감정 표현을 모아 메시지 후보를 정리합니다.",
    "primary": "고객 니즈",
    "facets": [
@@ -218,7 +218,7 @@
    "rationale": "시즌 기획·준비 시점 검토"
   },
   "spot-segment-risers": {
-   "title": "고객층이 유독 찾는 세그먼트 후보 찾기",
+   "title": "떠오르는 고객층 세그먼트 찾기",
    "summary": "특정 고객층이 유독 찾는 세그먼트 후보와 검색 변화를 비교합니다.",
    "primary": "고객 니즈",
    "facets": [
@@ -243,7 +243,7 @@
    "rationale": "종합 분석 결과 공유"
   },
   "compare-markets-across-countries": {
-   "title": "국가 간 시장 비교하기",
+   "title": "나라별 시장 비교하기",
    "summary": "국가별 동의어를 맞춰 한국·미국·일본의 수요·성장·시즌을 비교합니다.",
    "primary": "시장·수요",
    "facets": [
@@ -275,7 +275,7 @@
    "rationale": "보유 데이터 시각화"
   },
   "plug-into-your-ai-agents": {
-   "title": "AI 에이전트에 연결하기",
+   "title": "AI 에이전트에 검색 데이터 연결하기",
    "summary": "DaaS API 도구 정의·디스패처·예산 제어를 에이전트에 연결합니다.",
    "primary": "연동·개발",
    "facets": [
@@ -285,7 +285,7 @@
    "rationale": "에이전트 API 연동"
   },
   "lm-skill-creator": {
-   "title": "DaaS 분석 스킬 만들기",
+   "title": "새 분석 스킬 만들기",
    "summary": "DaaS 분석 스킬을 만들고 정적 감사·실행 평가·개선을 진행합니다.",
    "primary": "연동·개발",
    "facets": [

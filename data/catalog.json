@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T04:54:18+00:00",
+ "generatedAt": "2026-12-11T07:53:32+00:00",
  "groups": [
   {
    "id": "reports",
@@ -526,7 +526,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/benchmark-competitors ~/.claude/skills/",
    "landing": {
     "no": "09",
-    "title": "경쟁 브랜드 월간 벤치마킹",
+    "title": "경쟁 브랜드 월간 벤치마크",
     "band": "competitive"
    }
   },
@@ -583,7 +583,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/compare-markets-across-countries ~/.claude/skills/",
    "landing": {
     "no": "11",
-    "title": "국가 간 시장 비교하기",
+    "title": "나라별 시장 비교하기",
     "band": "competitive"
    }
   },
@@ -703,7 +703,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/discover-sub-markets ~/.claude/skills/",
    "landing": {
     "no": "04",
-    "title": "숨은 세부 시장 후보 찾기",
+    "title": "주변 하위 시장 찾기",
     "band": "market"
    }
   },
@@ -767,7 +767,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/find-customer-needs ~/.claude/skills/",
    "landing": {
     "no": "08",
-    "title": "고객이 찾는 기능·불편 줄 세우기",
+    "title": "고객 불편 · 니즈 찾기",
     "band": "consumer"
    }
   },
@@ -944,7 +944,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/find-taste-words ~/.claude/skills/",
    "landing": {
     "no": "15",
-    "title": "고객이 고르는 감각·감정의 말 찾기",
+    "title": "문구에 쓸 취향 낱말 찾기",
     "band": "consumer"
    }
   },
@@ -1381,7 +1381,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/read-search-context ~/.claude/skills/",
    "landing": {
     "no": "19",
-    "title": "검색 앞뒤 맥락과 검색 목적 읽기",
+    "title": "검색 맥락 읽기",
     "band": "consumer"
    }
   },
@@ -1440,7 +1440,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/separate-buyers-from-browsers ~/.claude/skills/",
    "landing": {
     "no": "07",
-    "title": "살 때 검색과 구경 검색 나누기",
+    "title": "살 사람과 둘러보는 사람 나누기",
     "band": "consumer"
    }
   },
@@ -1533,7 +1533,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/spot-segment-risers ~/.claude/skills/",
    "landing": {
     "no": "18",
-    "title": "고객층이 유독 찾는 세그먼트 후보 찾기",
+    "title": "떠오르는 고객층 세그먼트 찾기",
     "band": "market"
    }
   },
@@ -1600,7 +1600,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/spot-trends ~/.claude/skills/",
    "landing": {
     "no": "05",
-    "title": "뜨는 검색어 신호 잡기",
+    "title": "초기 트렌드 신호 잡기",
     "band": "market"
    }
   },
@@ -1658,7 +1658,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/trace-search-journey ~/.claude/skills/",
    "landing": {
     "no": "03",
-    "title": "검색 앞뒤 여정 보기",
+    "title": "검색 앞뒤 여정 따라가기",
     "band": "action"
    }
   },
@@ -1782,7 +1782,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/validate-product-ideas ~/.claude/skills/",
    "landing": {
     "no": "10",
-    "title": "만들기 전에 수요 신호 확인하기",
+    "title": "상품 아이디어 수요 검증하기",
     "band": "action"
    }
   },
@@ -1864,7 +1864,7 @@
    "install": "[ -d lm-skills ] || git clone --depth 1 --branch v1.17.0 https://github.com/ListeningMind-Daas/lm-skills\nmkdir -p ~/.claude/skills && cp -r lm-skills/skills/plug-into-your-ai-agents ~/.claude/skills/",
    "landing": {
     "no": "12",
-    "title": "AI 에이전트에 연결하기",
+    "title": "AI 에이전트에 검색 데이터 연결하기",
     "band": "action"
    }
   },
