@@ -62,11 +62,11 @@
   "compare-markets-across-countries": {
     "seed": "선크림",
     "gl": "kr·us·jp",
-    "date": "2026-12-09",
+    "date": "2026-12-12",
     "server": "운영",
-    "credits": 189,
+    "credits": 357,
     "request": "선크림 한국·미국·일본 시장 비교해줘",
-    "calls": "keyword_info 6회 189"
+    "calls": "keyword_info 6회 357"
   },
   "benchmark-competitors": {
     "seed": "선크림",

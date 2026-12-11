@@ -30,8 +30,8 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <div class="eyebrow">compare-markets-across-countries · 실행 결과</div>
 <h1>선크림 한·미·일 시장 비교</h1>
 <div class="q">“선크림 한국·미국·일본 시장 비교해줘”</div>
-<div class="meta">운영 서버 실측 · 이번 생성 크레딧 <b>189</b> (응답 cost_detail 합) · 호출 6건</div>
-<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="r0">국가 비교 리포트</button><button role="tab" aria-selected="false" data-tab="t0">국가·개념 지표 (12)</button><button role="tab" aria-selected="false" data-tab="t1">동의어 마스터 (33)</button></div>
+<div class="meta">운영 서버 실측 · 이번 생성 크레딧 <b>357</b> (응답 cost_detail 합) · 호출 6건</div>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="r0">국가 비교 리포트</button><button role="tab" aria-selected="false" data-tab="t0">국가·개념 지표 (12)</button><button role="tab" aria-selected="false" data-tab="t1">동의어 마스터 (50)</button></div>
 <section class="panel md" id="p-r0"><h1>선크림 한국 · 미국 · 일본 검색 수요 비교</h1>
 <blockquote>
 <p>질의: «선크림 한국·미국·일본 시장 비교해줘» · 스킬 compare-markets-across-countries · 커넥터 keyword_info · 운영 서버</p>
@@ -48,37 +48,38 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>한국(kr)</td>
-<td>2026-10</td>
-<td>2026-12-09</td>
-<td>약 2개월</td>
-<td>1행</td>
+<td>2026-11</td>
+<td>2026-12-12</td>
+<td>약 1개월</td>
+<td>3행</td>
 </tr>
 <tr>
 <td>미국(us)</td>
 <td>2026-10</td>
-<td>2026-12-09</td>
+<td>2026-12-12</td>
 <td>약 2개월</td>
 <td>0행</td>
 </tr>
 <tr>
 <td>일본(jp)</td>
 <td>2026-10</td>
-<td>2026-12-09</td>
+<td>2026-12-12</td>
 <td>약 2개월</td>
 <td>0행</td>
 </tr>
 </tbody></table>
 <ul>
-<li>공통 비교 창은 2025-10~2026-09(12개월)이고, 공통 기준월 2026-10은 기본값대로 제외했습니다.</li>
-<li>성장 비교는 2026-07<del>2026-09과 2025-07</del>2025-09의 석 달 합을 견줍니다.</li>
+<li>나라마다 기준월이 달라 가장 이른 2026-10을 공통 기준월로 썼습니다. 공통 비교 창은 2025-10~2026-09(12개월)이고, 공통 기준월은 기본값대로 제외했습니다.</li>
+<li>성장 비교는 2026-07<del>2026-09 석 달 합을 전년 같은 석 달(2025-07</del>2025-09)과 견줍니다.</li>
 <li>검색량 절대값은 나라마다 집계 엔진 구성이 달라 국가 사이에 비교하지 않습니다. 아래 지수는 모두 «같은 나라 선크림 일반어 검색 대비 비중»입니다.</li>
 </ul>
 <h2>결론</h2>
-<p>선크림 일반어 대비 하위 유형의 검색 비중은 나라마다 다른 유형에서 가장 큽니다.</p>
+<p>나라마다 검색 비중이 가장 큰 선크림 유형이 다릅니다. 미국은 무기자차, 일본은 선스틱이고, 한국은 무기자차와 톤업의 차이가 작습니다.</p>
 <ul>
-<li>미국은 무기자차(mineral sunscreen) 비중이 0.596로 세 나라 중 가장 큽니다 [추정].</li>
-<li>한국은 톤업 비중(0.368 ~ 0.322)과 선스틱 비중(0.270 ~ 0.155)이 하한 기준으로 세 나라 중 가장 큽니다 [추정]. 톤업의 한미 서열은 표기변형을 어떻게 보느냐에 따라 뒤집히므로 단정하지 않습니다.</li>
-<li>일본은 세 유형 모두 기준어 대비 비중이 0.061 이하로, 검색이 «日焼け止め» 일반어에 모여 있습니다 [추정].</li>
+<li>미국은 무기자차(mineral sunscreen) 비중(0.643)이 미국 안에서 가장 크고, 세 나라 중에서도 가장 큽니다 [추정].</li>
+<li>일본은 선스틱 비중(0.105)이 일본 안에서 가장 큽니다. 세 유형 모두 0.058 ~ 0.105입니다 [추정].</li>
+<li>한국은 하한 기준으로 무기자차(0.417 ~ 0.288), 상한 기준으로 톤업(0.371 ~ 0.324)이 가장 커서 나라 안 1위를 정하지 않습니다. 선스틱 비중(0.304 ~ 0.175)은 세 나라 중 가장 큽니다 [추정].</li>
+<li>톤업은 미국(0.373)과 한국(0.371 ~ 0.324)의 차이가 작아 두 나라의 서열에는 의미를 두지 않습니다 (해석).</li>
 <li>이 차이는 동의어 매핑과 기준어 선택을 전제로 한 비중 비교이며 시장 규모나 판매 차이를 뜻하지 않습니다 [가정].</li>
 </ul>
 <h2>1. 동의어 마스터 (개념 × 국가)</h2>
@@ -93,21 +94,21 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>선스틱(스틱형)</td>
-<td>선스틱(음역)</td>
-<td>sunscreen stick(원어)</td>
-<td>日焼け止めスティック(현지 고유+음역)</td>
+<td>선스틱(현지 고유) · 스틱 선크림(현지 고유) · 선크림 스틱(현지 고유)</td>
+<td>sunscreen stick(현지 고유) · stick sunscreen(현지 고유) · sun stick(현지 고유)</td>
+<td>日焼け止めスティック(현지 고유) · スティック 日焼け止め(현지 고유) · uvスティック(현지 고유)</td>
 </tr>
 <tr>
 <td>무기자차(미네랄·논케미컬)</td>
-<td>무기자차 선크림(현지 고유)</td>
-<td>mineral sunscreen(원어)</td>
-<td>ノンケミカル 日焼け止め(현지 고유(논케미컬 표현))</td>
+<td>무기자차 선크림(현지 고유) · 선크림 무기자차(현지 고유) · 무기자차(현지 고유)</td>
+<td>mineral sunscreen(현지 고유) · zinc sunscreen(현지 고유) · mineral sunblock(현지 고유)</td>
+<td>ノンケミカル 日焼け止め(현지 고유) · 日焼け止め ノンケミカル(현지 고유) · 紫外線吸収剤不使用 日焼け止め(현지 고유)</td>
 </tr>
 <tr>
 <td>톤업·틴티드</td>
-<td>톤업 선크림(현지 고유)</td>
-<td>tinted sunscreen(원어(유사 대응))</td>
-<td>トーンアップ 日焼け止め(음역)</td>
+<td>톤업 선크림(현지 고유) · 선크림 톤업(현지 고유) · 톤업 선블록(현지 고유)</td>
+<td>tinted sunscreen(현지 고유) · tinted sunblock(현지 고유) · tinted spf(현지 고유)</td>
+<td>トーンアップ 日焼け止め(현지 고유) · 日焼け止め トーンアップ(현지 고유) · トーンアップ uv(현지 고유)</td>
 </tr>
 <tr>
 <td>기준어</td>
@@ -123,6 +124,7 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </tr>
 </tbody></table>
 <ul>
+<li>개념마다 나라마다 표기를 3개씩 요청했습니다. 응답이 없거나 같은 검색으로 겹친 표기를 빼면 지수에 쓴 표기 그룹은 칸마다 2 ~ 3개입니다.</li>
 <li>개념마다 국가 간 동의어가 같은 수요를 가리킨다는 것은 전제입니다 [가정].</li>
 <li>표기변형 치환은 같은 검색어의 표기 흔들림에만 적용했습니다(썬/선 · 日やけ止め/日焼け止め · 단복수).</li>
 <li>브랜드 결합 검색어는 넣지 않았습니다.</li>
@@ -141,27 +143,27 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>선스틱(스틱형)</td>
-<td>0.270 ~ 0.155</td>
-<td>0.061</td>
-<td>0.061</td>
+<td>0.304 ~ 0.175</td>
+<td>0.079</td>
+<td>0.105</td>
 <td>kr &gt; jp &gt; us</td>
 <td>kr &gt; jp &gt; us</td>
 </tr>
 <tr>
 <td>무기자차(미네랄·논케미컬)</td>
-<td>0.318 ~ 0.231</td>
-<td>0.596</td>
-<td>0.043</td>
+<td>0.417 ~ 0.288</td>
+<td>0.643</td>
+<td>0.058</td>
 <td>us &gt; kr &gt; jp</td>
 <td>us &gt; kr &gt; jp</td>
 </tr>
 <tr>
 <td>톤업·틴티드</td>
-<td>0.368 ~ 0.322</td>
-<td>0.338</td>
-<td>0.037</td>
-<td>kr &gt; us &gt; jp</td>
-<td>us &gt; kr &gt; jp (뒤집힘)</td>
+<td>0.371 ~ 0.324</td>
+<td>0.373</td>
+<td>0.067</td>
+<td>us &gt; kr &gt; jp</td>
+<td>us &gt; kr &gt; jp</td>
 </tr>
 <tr>
 <td>기준어 12개월 합(건)</td>
@@ -175,8 +177,8 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <p>표 해석: 값이 하나면 표기변형이 없는 칸이고, «X ~ Y»는 하한(그룹 최댓값 기준) ~ 상한(그룹 합 기준) 지수입니다. 하한과 상한은 각자의 기준어 하한 · 상한으로 나눈 값이라 상한 지수가 하한보다 작을 수 있습니다.</p>
 <ul>
 <li>세 개념 모두 지수가 1 이하라 «기준어 검색 대비 비중»으로 읽습니다 [추정].</li>
-<li>한국 톤업의 하한 순위는 1위, 상한 순위는 2위로 미국과 서열이 바뀝니다. 톤업의 한미 서열은 표기변형(톤업 선크림 · 톤업 썬크림)을 같은 검색으로 보느냐에 달려 있으므로 단정하지 않습니다 [추정].</li>
-<li>선스틱은 미국(0.061)과 일본(0.061)의 차이가 작아 두 나라의 서열에는 의미를 두지 않습니다 (해석).</li>
+<li>하한 지수가 상한보다 큰 칸(한국 선스틱(스틱형), 한국 무기자차(미네랄·논케미컬), 한국 톤업·틴티드)은 한국 기준어의 표기변형(선크림 · 썬크림)이 커서 상한의 분모가 크게 늘어난 칸입니다.</li>
+<li>하한과 상한에서 국가 순위가 바뀌는 유형은 없습니다.</li>
 <li>국가 순위는 기준어 선택에 달려 있습니다 [가정].</li>
 </ul>
 <h2>3. 성장 (전년 같은 석 달 대비)</h2>
@@ -192,35 +194,35 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>선스틱(스틱형)</td>
-<td>-35.7% [실제 데이터]</td>
-<td>-8.6% [추정]</td>
-<td>+6.0% [추정]</td>
+<td>-38.3% [실제 데이터]</td>
+<td>-9.0% [추정]</td>
+<td>+4.4% [추정]</td>
 </tr>
 <tr>
 <td>무기자차(미네랄·논케미컬)</td>
-<td>+2.0% [실제 데이터]</td>
-<td>-18.2% [추정]</td>
-<td>+0.0% [추정] · 같은 버킷</td>
+<td>-7.6% [실제 데이터]</td>
+<td>-17.3% [추정]</td>
+<td>-0.9% [추정]</td>
 </tr>
 <tr>
 <td>톤업·틴티드</td>
-<td>-8.6% [추정] · 표기별 톤업 선크림 -8.6% / 톤업 썬크림 +14.1%</td>
-<td>+0.0% [추정] · 같은 버킷</td>
-<td>-14.6% [추정]</td>
+<td>-9.2% [추정] · 표기별 톤업 선크림 -8.6% / 톤업 썬크림 +14.1%</td>
+<td>+3.4% [추정]</td>
+<td>-17.4% [추정]</td>
 </tr>
 <tr>
 <td>기준어</td>
-<td>+23.5% [추정] · 표기별 선크림 -10.7% / 썬크림 +19.6%</td>
+<td>+23.5% [추정] · 표기별 썬크림 +19.6% / 선크림 -10.7%</td>
 <td>+8.8% [추정]</td>
 <td>-12.8% [추정]</td>
 </tr>
 </tbody></table>
 <p>게이트 미달 0칸 · 계산 불가(결측 월) 0칸</p>
 <ul>
-<li>버킷 경고가 없는 값은 한국 선스틱(-35.7%)과 한국 무기자차(+2.0%) 두 칸입니다. 한국 선스틱 검색은 전년 같은 석 달보다 줄고 있습니다.</li>
+<li>버킷 경고가 없는 값은 한국 선스틱(-38.3%)과 한국 무기자차(-7.6%) 두 칸입니다. 두 칸 모두 전년 같은 석 달보다 줄고 있습니다.</li>
 <li>미국 · 일본 값은 구글 버킷 반올림 값이라 한 단계 이동이 큰 비율로 보이고 같은 버킷이면 정확히 0.0%가 됩니다. 이 칸으로 국가 순위를 매기지 않습니다 [추정].</li>
-<li>한국 기준어와 톤업은 표기별 부호가 갈립니다(선크림 -10.7% / 썬크림 +19.6% · 톤업 선크림 -8.6% / 톤업 썬크림 +14.1%). 성장 방향을 한쪽으로 단정하지 않습니다 [추정].</li>
-<li>미국 무기자차는 전년 같은 석 달보다 -18.2%로 줄고 있지만 버킷 경고가 붙은 값입니다 [추정].</li>
+<li>한국 기준어와 톤업은 표기별 부호가 갈립니다(썬크림 +19.6% / 선크림 -10.7% · 톤업 선크림 -8.6% / 톤업 썬크림 +14.1%). 성장 방향을 한쪽으로 단정하지 않습니다 [추정].</li>
+<li>미국 무기자차는 전년 같은 석 달보다 -17.3%로 줄고 있지만 버킷 경고가 붙은 값입니다 [추정].</li>
 </ul>
 <h2>4. 시즌 형태 (한국 대비)</h2>
 <table>
@@ -234,21 +236,21 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>선스틱(스틱형)</td>
-<td>05월(19.6%)</td>
-<td>05월(14.9%) · 0.953</td>
-<td>05월(24.7%) · 0.949</td>
+<td>05월(19.4%)</td>
+<td>06월(14.6%) · 0.952</td>
+<td>05월(24.1%) · 0.940</td>
 </tr>
 <tr>
 <td>무기자차(미네랄·논케미컬)</td>
-<td>06월(14.3%)</td>
-<td>06월(17.0%) · 0.966</td>
-<td>05월(19.0%) · 0.942</td>
+<td>06월(14.6%)</td>
+<td>06월(16.9%) · 0.962</td>
+<td>05월(19.5%) · 0.938</td>
 </tr>
 <tr>
 <td>톤업·틴티드</td>
 <td>04월(12.4%)</td>
-<td>03월(11.0%) · 0.948</td>
-<td>05월(14.8%) · 0.828</td>
+<td>03월(11.1%) · 0.949</td>
+<td>05월(15.2%) · 0.854</td>
 </tr>
 <tr>
 <td>기준어</td>
@@ -258,8 +260,8 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </tr>
 </tbody></table>
 <ul>
-<li>세 나라 모두 정점이 3~6월에 있고, 한국 프로필과의 상관은 0.828 ~ 0.981입니다.</li>
-<li>상관이 가장 낮은 칸은 일본 톤업·틴티드(0.828)입니다. 이 칸은 한국과 시즌 캘린더를 따로 보는 편이 맞습니다 (해석).</li>
+<li>세 나라 모두 정점이 3~6월에 있고, 한국 프로필과의 상관은 0.854 ~ 0.981입니다.</li>
+<li>상관이 가장 낮은 칸은 일본 톤업·틴티드(0.854)입니다. 이 칸은 한국과 시즌 캘린더를 따로 보는 편이 맞습니다 (해석).</li>
 <li>미국 톤업 정점은 03월, 한국 톤업 정점은 04월로 다른 개념보다 이릅니다. 시즌 차이의 원인은 이 데이터로 답하지 못합니다.</li>
 </ul>
 <h2>5. 광고 경쟁도 (같은 나라 기준어 CPC 대비)</h2>
@@ -274,26 +276,26 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>선스틱(스틱형)</td>
-<td>0.50 (경쟁도 91)</td>
-<td>0.75 (경쟁도 100)</td>
-<td>0.70 (경쟁도 99)</td>
+<td>0.38 (경쟁도 89)</td>
+<td>0.80 (경쟁도 100)</td>
+<td>0.95 (경쟁도 98)</td>
 </tr>
 <tr>
 <td>무기자차(미네랄·논케미컬)</td>
-<td>0.71 (경쟁도 84)</td>
+<td>1.11 (경쟁도 72)</td>
 <td>1.03 (경쟁도 100)</td>
-<td>1.70 (경쟁도 98)</td>
+<td>1.39 (경쟁도 97)</td>
 </tr>
 <tr>
 <td>톤업·틴티드</td>
-<td>0.32 (경쟁도 87)</td>
-<td>1.25 (경쟁도 100)</td>
-<td>0.87 (경쟁도 90)</td>
+<td>0.56 (경쟁도 91)</td>
+<td>1.27 (경쟁도 100)</td>
+<td>1.07 (경쟁도 90)</td>
 </tr>
 </tbody></table>
 <ul>
 <li>CPC 통화 단위를 확인하지 않아 CPC 원값은 국가 사이에 비교하지 않고 나라 안 비율만 적었습니다.</li>
-<li>기준어보다 CPC가 높은 칸은 일본 무기자차(1.70) · 미국 톤업(1.25) · 미국 무기자차(1.03)입니다.</li>
+<li>기준어보다 CPC가 높은 칸은 일본 무기자차(미네랄·논케미컬)(1.39) · 미국 톤업·틴티드(1.27) · 한국 무기자차(미네랄·논케미컬)(1.11) · 일본 톤업·틴티드(1.07) · 미국 무기자차(미네랄·논케미컬)(1.03)입니다.</li>
 </ul>
 <h2>6. 검색엔진 구성</h2>
 <table>
@@ -307,7 +309,7 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tbody><tr>
 <td>한국</td>
 <td>gg+nv</td>
-<td>55.1% · 57.4%</td>
+<td>55.7% · 57.9%</td>
 </tr>
 <tr>
 <td>미국</td>
@@ -332,42 +334,44 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>선스틱(스틱형)</td>
-<td>55.7%</td>
+<td>59.7%</td>
 <td>a40</td>
 </tr>
 <tr>
 <td>무기자차(미네랄·논케미컬)</td>
-<td>79.4%</td>
+<td>78.1%</td>
 <td>a30</td>
 </tr>
 <tr>
 <td>톤업·틴티드</td>
-<td>86.6%</td>
+<td>88.6%</td>
 <td>a40</td>
 </tr>
 <tr>
 <td>기준어</td>
-<td>65.7%</td>
+<td>66.3%</td>
 <td>a50</td>
 </tr>
 </tbody></table>
 <ul>
 <li>개념 단위 볼륨 가중 집계입니다 [추정]. 연령 구간 이름은 응답 필드 이름 그대로입니다.</li>
-<li>톤업 검색의 여성 비율(86.6%)이 가장 높고, 선스틱(55.7%)이 가장 낮습니다.</li>
+<li>톤업 검색의 여성 비율(88.6%)이 가장 높고, 선스틱(59.7%)이 가장 낮습니다.</li>
 <li>미국 · 일본은 성 · 연령이 반환되지 않습니다. 공백이 아니라 데이터 사양입니다.</li>
 </ul>
 <h2>8. 데이터 공백과 1단 검증</h2>
 <ul>
 <li>게이트(12개월 합 1,200건) 미달로 빠진 동의어는 0개입니다.</li>
+<li>요청했지만 응답에 없던 동의어는 kr «톤업 선블록», us «mineral sunblock», jp «紫外線吸収剤不使用 日焼け止め» 3개입니다. 이 표기의 볼륨은 0이 아니라 미확인입니다 [데이터 공백].</li>
+<li>일본 «紫外線吸収剤不使用 日焼け止め»는 어순 · 띄어쓰기가 다른 표기(«日焼け止め 紫外線吸収剤 不使用» 등)가 마스터 밖 반환으로 돌아왔고 합산하지 않았습니다. 일본 무기자차 지수는 하한입니다 [추정]. 이 행을 더해도 일본 안에서 선스틱이 가장 크다는 결론은 바뀌지 않습니다.</li>
 <li>jp «日やけ止め»는 요청 표기가 응답에 없고 같은 그룹의 다른 표기만 돌아왔습니다. 이 표기의 볼륨은 0이 아니라 미확인입니다 [데이터 공백].</li>
-<li>마스터에 없는 자동 반환 변형 10행은 합산하지 않았습니다(«sun block sunscreen», «block sun sunscreen», «sunscreen cream», «stick sunblock», «sunblock stick», «sunscreen sticks», «sunblock sunscreen», «tinted sunblock», «spf tint», «日開け止め»).</li>
-<li>시계열이 같은 중복 3행은 한 번만 셌습니다(«sunblocks»→«sunblock», «mineral sunscreens»→«mineral sunscreen», «sunscreens»→«sunscreen») [추정].</li>
+<li>마스터에 없는 자동 반환 변형 14행은 합산하지 않았습니다(«spf tint», «sunscreen tinted», «block sun sunscreen», «sun block sunscreen», «tint spf», «sunscreen cream», «sunscreen sticks», «stick sunblock», «sunblock stick», «sunblock sunscreen», «zinc as sunscreen», «日開け止め», «紫外線 吸収剤不使用の 日焼け 止め», «日焼け止め 紫外線吸収剤 不使用»).</li>
+<li>시계열이 같은 중복 4행은 한 번만 셌습니다(«tinted sunscreen»→«tinted sunblock», «sunblocks»→«sunblock», «mineral sunscreens»→«mineral sunscreen», «sunscreens»→«sunscreen») [추정].</li>
 </ul>
 <h2>9. 다음 순서</h2>
 <ol>
 <li>먼저 미국의 하위 수요는 무기자차 표현을 중심으로 더 나눠 봅니다(이 리포트는 세 유형만 비교했습니다).</li>
 <li>그다음 한국 톤업의 표기별 추세가 갈리는 점을 확인하기 위해 «톤업 선크림» · «톤업 썬크림»을 따로 추적합니다.</li>
-<li>이어서 일본은 일반어 집중이 커서 하위 유형을 다른 표현(제형 · 용도어)으로 넓혀 다시 조회합니다.</li>
+<li>이어서 응답이 없던 표기(위 «데이터 공백과 1단 검증»)를 대신할 현지 표현을 찾아 표기 그룹이 2개인 칸을 3개로 맞춥니다.</li>
 <li>마지막으로 기준어를 바꿔 한 번 더 돌려 국가 순위가 유지되는지 확인합니다.</li>
 </ol>
 <h2>10. 크레딧</h2>
@@ -382,21 +386,21 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </thead>
 <tbody><tr>
 <td>1단 ads_metrics</td>
-<td>1 × N(N=19)</td>
-<td>19</td>
-<td>19</td>
+<td>1 × N(N=37)</td>
+<td>37</td>
+<td>37</td>
 </tr>
 <tr>
 <td>2단 all</td>
-<td>10 × P(P=17)</td>
-<td>170</td>
-<td>170</td>
+<td>10 × P(P=32)</td>
+<td>320</td>
+<td>320</td>
 </tr>
 <tr>
 <td>합계</td>
 <td></td>
-<td>189</td>
-<td>189</td>
+<td>357</td>
+<td>357</td>
 </tr>
 </tbody></table>
 <p>호출 6건 · 원장 ledger.json</p>
@@ -443,7 +447,7 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 </section>
 <p class="foot">compare-markets-across-countries 스킬 산출물을 그대로 옮긴 페이지 — 수치는 스킬 스크립트와 응답 원장에서 나왔습니다. 동봉 파일: concepts.json · cross_country_sunscreen.csv · cross_country_sunscreen_keywords.csv · request.md</p>
 </div>
-<script type="application/json" id="data">[{"rows":[["jp","기준어","2185220","1.0","1.0","","-0.1276","[추정]","05","0.981"],["kr","기준어","770300","1.0","1.0","","0.2351","[추정]","05","1.0"],["us","기준어","1626000","1.0","1.0","","0.0885","[추정]","06","0.936"],["jp","무기자차(미네랄·논케미컬)","95100","0.0435","0.0435","","0.0","[추정]","05","0.942"],["kr","무기자차(미네랄·논케미컬)","244610","0.3176","0.2311","","0.0201","[실제 데이터]","06","1.0"],["us","무기자차(미네랄·논케미컬)","969800","0.5964","0.5964","","-0.1816","[추정]","06","0.966"],["jp","선스틱(스틱형)","134100","0.0614","0.0614","","0.0605","[추정]","05","0.949"],["kr","선스틱(스틱형)","208190","0.2703","0.1555","","-0.357","[실제 데이터]","05","1.0"],["us","선스틱(스틱형)","99200","0.061","0.061","","-0.0863","[추정]","05","0.953"],["jp","톤업·틴티드","82000","0.0375","0.0375","","-0.146","[추정]","05","0.828"],["kr","톤업·틴티드","283460","0.368","0.3215","뒤집힘","-0.0856","[추정]","04","1.0"],["us","톤업·틴티드","549200","0.3378","0.3378","뒤집힘","0.0","[추정]","03","0.948"]],"types":["tag","text","num","dec2","dec2","text","pct","text","text","dec2"],"sort":2},{"rows":[["선스틱","kr","sun_stick","음역","209340","True"],["톤업 선크림","kr","tone_up","현지 고유","285290","True"],["톤업 썬크림","kr","tone_up","현지 고유","146480","False"],["자외선 차단제","kr","__anchor__","기준어","171150","True"],["무기자차 선크림","kr","mineral","현지 고유","245240","True"],["무기자차 썬크림","kr","mineral","현지 고유","64740","False"],["선크림","kr","__anchor__","기준어","579900","False"],["썬크림","kr","__anchor__","기준어","604710","True"],["선블록","kr","__anchor__","기준어","9820","True"],["sun block sunscreen","us","__unmapped__","","134300","False"],["sunblock sunscreen","us","__unmapped__","","1477500","False"],["block sun sunscreen","us","__unmapped__","","134300","False"],["sunblock","us","__anchor__","기준어","134300","True"],["sunblocks","us","__anchor__","기준어","134300","False"],["mineral sunscreen","us","mineral","원어","951500","True"],["mineral sunscreens","us","mineral","원어","951500","False"],["sun cream","us","__anchor__","기준어","48700","True"],["sunscreen cream","us","__unmapped__","","48700","False"],["stick sunblock","us","__unmapped__","","100200","False"],["sunscreen stick","us","sun_stick","원어","100200","True"],["sunblock stick","us","__unmapped__","","100200","False"],["sunscreen sticks","us","__unmapped__","","100200","False"],["sunscreen","us","__anchor__","기준어","1477500","True"],["sunscreens","us","__anchor__","기준어","1477500","False"],["tinted sunblock","us","__unmapped__","","565600","False"],["spf tint","us","__unmapped__","","565600","False"],["tinted sunscreen","us","tone_up","원어(유사 대응)","565600","True"],["日焼け止め スティック","jp","sun_stick","현지 고유+음역","135300","True"],["日開け止め","jp","__unmapped__","","2169000","False"],["日焼け止め","jp","__anchor__","기준어","2169000","True"],["トーンアップ 日焼け止め","jp","tone_up","음역","83000","True"],["サンスクリーン","jp","__anchor__","기준어","16100","True"],["ノンケミカル 日焼け 止め","jp","mineral","현지 고유(논케미컬 표현)","95900","True"]],"types":["text","tag","text","text","num","text"],"sort":4}]</script>
+<script type="application/json" id="data">[{"rows":[["jp","기준어","2185220","1.0","1.0","","-0.1276","[추정]","05","0.981"],["kr","기준어","770300","1.0","1.0","","0.2351","[추정]","05","1.0"],["us","기준어","1626000","1.0","1.0","","0.0885","[추정]","06","0.936"],["jp","무기자차(미네랄·논케미컬)","126360","0.0578","0.0578","","-0.0091","[추정]","05","0.938"],["kr","무기자차(미네랄·논케미컬)","321100","0.4169","0.2883","","-0.0765","[실제 데이터]","06","1.0"],["us","무기자차(미네랄·논케미컬)","1045300","0.6429","0.6429","","-0.1732","[추정]","06","0.962"],["jp","선스틱(스틱형)","230360","0.1054","0.1054","","0.0438","[추정]","05","0.94"],["kr","선스틱(스틱형)","234590","0.3045","0.1753","","-0.3834","[실제 데이터]","05","1.0"],["us","선스틱(스틱형)","128630","0.0791","0.0791","","-0.0905","[추정]","06","0.952"],["jp","톤업·틴티드","146980","0.0673","0.0673","","-0.1743","[추정]","05","0.854"],["kr","톤업·틴티드","286198","0.3715","0.3235","","-0.0915","[추정]","04","1.0"],["us","톤업·틴티드","606600","0.3731","0.3731","","0.0341","[추정]","03","0.949"]],"types":["tag","text","num","dec2","dec2","text","pct","text","text","dec2"],"sort":2},{"rows":[["선스틱","kr","sun_stick","현지 고유","212160","True"],["선크림 무기 자차","kr","mineral","현지 고유","13310","True"],["톤업 선크림","kr","tone_up","현지 고유","288340","True"],["톤업 썬크림","kr","tone_up","현지 고유","147380","False"],["자외선 차단제","kr","__anchor__","기준어","172140","True"],["선크림 톤업","kr","tone_up","현지 고유","2658","True"],["무기자차 선크림","kr","mineral","현지 고유","248890","True"],["무기자차 썬크림","kr","mineral","현지 고유","64700","False"],["선크림 스틱","kr","sun_stick","현지 고유","8160","True"],["썬크림","kr","__anchor__","기준어","606840","True"],["선크림","kr","__anchor__","기준어","592150","False"],["선블록","kr","__anchor__","기준어","9980","True"],["무기자차","kr","mineral","현지 고유","62840","True"],["스틱 선크림","kr","sun_stick","현지 고유","21580","True"],["spf tint","us","__unmapped__","","565600","False"],["sunscreen tinted","us","__unmapped__","","565600","False"],["tinted sunscreen","us","tone_up","현지 고유","565600","False"],["tinted sunblock","us","tone_up","현지 고유","565600","True"],["block sun sunscreen","us","__unmapped__","","134300","False"],["sunblocks","us","__anchor__","기준어","134300","False"],["sunblock","us","__anchor__","기준어","134300","True"],["sun block sunscreen","us","__unmapped__","","134300","False"],["sunblock sunscreen","us","__unmapped__","","1477500","False"],["tinted spf","us","tone_up","현지 고유","59900","True"],["tint spf","us","__unmapped__","","59900","False"],["mineral sunscreens","us","mineral","현지 고유","951500","False"],["mineral sunscreen","us","mineral","현지 고유","951500","True"],["sunscreen cream","us","__unmapped__","","48700","False"],["sun cream","us","__anchor__","기준어","48700","True"],["sunscreen sticks","us","__unmapped__","","100200","False"],["stick sunblock","us","__unmapped__","","100200","False"],["sunscreen stick","us","sun_stick","현지 고유","100200","True"],["sunblock stick","us","__unmapped__","","100200","False"],["sunscreens","us","__anchor__","기준어","1477500","False"],["sunscreen","us","__anchor__","기준어","1477500","True"],["sun stick","us","sun_stick","현지 고유","14620","True"],["stick sunscreen","us","sun_stick","현지 고유","15370","True"],["zinc sunscreen","us","mineral","현지 고유","77000","True"],["zinc as sunscreen","us","__unmapped__","","77000","False"],["トーンアップ uv","jp","tone_up","현지 고유","21320","True"],["日焼け止め スティック","jp","sun_stick","현지 고유","136100","True"],["トーンアップ 日焼け止め","jp","tone_up","현지 고유","83800","True"],["日開け止め","jp","__unmapped__","","2169000","False"],["日焼け止め","jp","__anchor__","기준어","2169000","True"],["日焼け止めノンケミカル","jp","mineral","현지 고유","31380","True"],["uv スティック","jp","sun_stick","현지 고유","18090","True"],["サンスクリーン","jp","__anchor__","기준어","16100","True"],["スティック 日焼け止め","jp","sun_stick","현지 고유","79060","True"],["ノンケミカル 日焼け 止め","jp","mineral","현지 고유","95900","True"],["日焼け止め トーンアップ","jp","tone_up","현지 고유","43200","True"]],"types":["text","tag","text","text","num","text"],"sort":4}]</script>
 <script>
 (function(){
   var T=JSON.parse(document.getElementById("data").textContent);
