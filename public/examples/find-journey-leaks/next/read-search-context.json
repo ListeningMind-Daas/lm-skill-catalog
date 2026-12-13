@@ -1,0 +1,37 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "read-search-context",
+ "from_skill": "find-journey-leaks",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "조회 시점의 최근 월(월 단위 집계 · 기준월 미표기)",
+ "questions": [
+  {
+   "question": "표본을 늘려도 **이탈 상위 지점이 유지**됩니까?",
+   "branches": [
+    {
+     "if": "경쟁 선점 경로 수 기준 상위 순위가 이번과 같으면",
+     "then": "A1 · A2 실행 순서 유지"
+    },
+    {
+     "if": "경쟁 선점 경로 수 기준 1위 지점이 바뀌면",
+     "then": "A1 파일럿 대상을 새 1위 지점으로 교체"
+    },
+    {
+     "if": "자사 검색 지점 가운데 경쟁 선점 경로 수 1위가 «아식스 러닝화»에서 바뀌면",
+     "then": "A2 파일럿 대상을 새 1위 자사 검색 지점으로 교체(동률이면 경유 경로가 많은 지점)"
+    }
+   ],
+   "pass": [
+    {
+     "label": "주요 경로",
+     "value": "남자 런닝화 → 나이키 런닝화"
+    },
+    {
+     "label": "분석 키워드",
+     "value": "런닝화"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "decode-search-intent",
+ "from_skill": "find-taste-words",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "기준월 미사용 · 최근 12개월 검색량 합계",
+ "questions": [
+  {
+   "question": "«고소» 검색은 **구매 직전 단계**입니까?",
+   "branches": [
+    {
+     "if": "비교 · 구매 층 비중이 큼",
+     "then": "A1 파일럿 범위 유지"
+    },
+    {
+     "if": "정보 탐색 층 비중이 큼",
+     "then": "A1 문구를 정보 탐색 단계 안내 문구로 재설정"
+    }
+   ],
+   "pass": [
+    {
+     "label": "분석 키워드",
+     "value": "커피원두"
+    },
+    {
+     "label": "검색량 1위 취향 낱말",
+     "value": "고소"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

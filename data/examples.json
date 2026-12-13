@@ -78,13 +78,13 @@
     "calls": "keyword_info 2회 785"
   },
   "validate-product-ideas": {
-    "seed": "무기자차 톤업 선스틱",
+    "seed": "선세럼",
     "gl": "kr",
-    "date": "2026-12-09",
+    "date": "2026-12-13",
     "server": "운영",
-    "credits": 561,
-    "request": "\"무기자차 톤업 선스틱\" 수요 있을까?",
-    "calls": "keyword_info 3회 309 · intent_finder 6회 252"
+    "credits": 871,
+    "request": "선세럼에서 소비자가 기대하는 속성은?",
+    "calls": "keyword_info 4회 457 · intent_finder 6회 414"
   },
   "decode-search-intent": {
     "seed": "선크림",

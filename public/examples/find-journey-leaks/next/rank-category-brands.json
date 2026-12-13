@@ -1,0 +1,32 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "rank-category-brands",
+ "from_skill": "find-journey-leaks",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "조회 시점의 최근 월(월 단위 집계 · 기준월 미표기)",
+ "questions": [
+  {
+   "question": "**사전에 없는 브랜드 후보**는 실제 브랜드입니까?",
+   "branches": [
+    {
+     "if": "브랜드이고 재집계 뒤 1위 이탈 지점이 바뀌면",
+     "then": "A1 대상을 새 1위 이탈 지점으로 교체"
+    },
+    {
+     "if": "브랜드이고 1위 이탈 지점이 같으면",
+     "then": "현재 실행 순서 유지"
+    },
+    {
+     "if": "브랜드가 아니면",
+     "then": "현재 비율과 실행 순서 유지"
+    }
+   ],
+   "pass": [
+    {
+     "label": "자사 · 경쟁 브랜드"
+    }
+   ]
+  }
+ ]
+}

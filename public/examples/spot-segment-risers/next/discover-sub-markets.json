@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "discover-sub-markets",
+ "from_skill": "spot-segment-risers",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "분류 밖 검색어를 나누면 **후보 우선순위**가 바뀝니까?",
+   "branches": [
+    {
+     "if": "우선순위가 바뀌면",
+     "then": "새 순서로 실행 과제 재작성"
+    },
+    {
+     "if": "유지되면",
+     "then": "현재 실행 과제 유지"
+    }
+   ],
+   "pass": [
+    {
+     "label": "품목",
+     "value": "선크림"
+    },
+    {
+     "label": "분류 밖 검색어 비중",
+     "value": "66.7%"
+    }
+   ]
+  }
+ ]
+}

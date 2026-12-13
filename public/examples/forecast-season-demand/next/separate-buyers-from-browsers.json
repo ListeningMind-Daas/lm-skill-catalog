@@ -1,0 +1,37 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "separate-buyers-from-browsers",
+ "from_skill": "forecast-season-demand",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "증가 검색어가 **구매 직전 검색**에 해당합니까?",
+   "branches": [
+    {
+     "if": "구매 의도 비중 높음",
+     "then": "A1 콘텐츠를 구매 안내 중심으로 유지"
+    },
+    {
+     "if": "탐색 의도 비중 높음",
+     "then": "A1 콘텐츠를 비교 · 추천 정보 중심으로 교체"
+    }
+   ],
+   "pass": [
+    {
+     "label": "분석 키워드",
+     "value": "다이소 선크림 · 선크림 추천 · 다이소 선크림 추천"
+    },
+    {
+     "label": "세그먼트",
+     "value": "구매·비교"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

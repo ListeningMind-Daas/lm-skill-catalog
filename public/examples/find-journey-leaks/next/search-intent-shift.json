@@ -1,0 +1,32 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "search-intent-shift",
+ "from_skill": "find-journey-leaks",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "조회 시점의 최근 월(월 단위 집계 · 기준월 미표기)",
+ "questions": [
+  {
+   "question": "«남자 런닝화» 검색이 **자사 유입과 전환**으로 이어집니까?",
+   "branches": [
+    {
+     "if": "유입과 전환이 모두 기존 러닝화 안내 페이지 값 이상이면",
+     "then": "A1 확대 조건 적용"
+    },
+    {
+     "if": "유입은 기존 러닝화 안내 페이지 값 이상이고 전환이 기존 러닝화 안내 페이지 값 미만이면",
+     "then": "A1 페이지 내용 수정 후 같은 지표로 재측정"
+    },
+    {
+     "if": "유입이 기존 러닝화 안내 페이지 값 미만이면",
+     "then": "A1 파일럿 대상을 유입이 있는 검색으로 교체"
+    }
+   ],
+   "pass": [
+    {
+     "label": "검색 목적 묶음"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "read-search-context",
+ "from_skill": "rank-category-brands",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-09",
+ "questions": [
+  {
+   "question": "아식스 검색 뒤 **경쟁 브랜드 검색**이 이어집니까?",
+   "branches": [
+    {
+     "if": "경쟁 브랜드 검색이 이어지면",
+     "then": "A1 대상에 경쟁 비교 검색어 묶음 추가"
+    },
+    {
+     "if": "이어지지 않으면",
+     "then": "A1 대상 유지"
+    }
+   ],
+   "pass": [
+    {
+     "label": "기준 검색어",
+     "value": "아식스 러닝화"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}
