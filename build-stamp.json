@@ -20,16 +20,16 @@
     },
     "market": {
       "repo": "ListeningMind-Daas/lm-skills",
-      "version": "1.19.3"
+      "version": "1.20.0"
     },
     "tools": {
       "repo": "ListeningMind-Daas/lm-skills",
-      "version": "1.19.3"
+      "version": "1.20.0"
     },
     "starter": {
       "repo": "ListeningMind-Daas/lima-universal-starter",
       "version": "1.5.2"
     }
   },
-  "catalog_generated_at": "2026-12-13T15:19:16+00:00"
+  "catalog_generated_at": "2026-12-13T15:24:33+00:00"
 }
