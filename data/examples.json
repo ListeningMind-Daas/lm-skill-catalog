@@ -35,11 +35,11 @@
   "map-your-market": {
     "seed": "선크림",
     "gl": "kr",
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "server": "운영",
-    "credits": 6429,
+    "credits": 47322,
     "request": "선크림 키워드 유니버스 만들어줘",
-    "calls": "intent_finder 2회 4,100 · keyword_info 4회 2,329"
+    "calls": "intent_finder 9회 32,114 · keyword_info 16회 15,208"
   },
   "separate-buyers-from-browsers": {
     "seed": "선크림",

@@ -433,7 +433,7 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
 <tr>
 <td>마지막 달 미완결 의심</td>
 <td><code>last_month_suspect</code></td>
-<td>선크림 — 추세는 마지막 달을 뺀 창(2026-05<del>2026-07 vs 2025-05</del>2025-07)</td>
+<td>선크림 — 추세는 마지막 달을 뺀 창(2026-05~2026-07 vs 2025-05~2025-07)</td>
 </tr>
 <tr>
 <td>추세(전년 동기 · 마지막 달 제외)</td>
@@ -633,7 +633,7 @@ table.u td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-nume
  <div class="scroll"><table class="u"><thead><tr><th data-k="0">도구</th><th data-k="1">엔드포인트</th><th data-k="2">용도</th><th data-k="3">크레딧 결정식</th><th data-k="4">필수 인자</th><th data-k="5">dry-run 결과(모의)</th></tr></thead><tbody></tbody></table></div>
  <p class="foot">dry-run 의 «소진»은 모의 응답에 결정식을 적용한 값이다 — 실제로 쓴 크레딧은 0. 원본: tools.csv</p>
 </section>
-<p class="foot">plug-into-your-ai-agents 스킬 산출물을 그대로 옮긴 페이지 — 수치는 스킬 스크립트와 응답 원장에서 나왔다. 동봉 파일: tools.claude.json · tools.openai.json · dispatcher_example.py · system_rules.txt · ledger.jsonl(모의)</p>
+<p class="foot">plug-into-your-ai-agents 스킬 산출물을 그대로 옮긴 페이지 — 수치는 스킬 스크립트와 응답 원장에서 나왔습니다. 동봉 파일: tools.claude.json · tools.openai.json · dispatcher_example.py · system_rules.txt · ledger.jsonl(모의)</p>
 </div>
 <script type="application/json" id="data">[{"rows":[["lm_cluster_finder","POST /cluster_finder","시드 하나의 동시검색 군집을 조회한다","150×입력 키워드 + 50×고유 키워드(노드)","keyword · gl","성공 5 · 차단 3(per_call_cap 2, budget_guard 1) · 소진 3,500 · 결정식 일치"],["lm_cluster_keyword_list","POST /cluster_finder/keyword_list","lm_cluster_finder와 같은 동시검색 그래프에서 키워드 목록만 돌려준다(군집·관계 없음)","30×입력 키워드 + 2×반환 키워드 · 명세값 · 실측 대조 전 [가정]","keyword · gl","성공 1 · 차단 0 · 소진 52 · 결정식 일치"],["lm_intent_finder","POST /intent_finder/keyword_list","시드 키워드의 연관 검색어를 키워드 문자열 목록으로 돌려준다(지표 없음 — 지표는 lm_keyword_info로 붙인다)","30×입력 키워드 + 2×반환 키워드 · 명세값 · 실측 대조 전 [가정]","keywords · gl","성공 1 · 차단 0 · 소진 50 · 결정식 일치"],["lm_keyword_info","POST /keyword_info","키워드별 검색량·광고지표(ads_metrics) 또는 월별 시계열·의도·인구통계(all)를 조회한다","data_type별 — ads_metrics 1×키워드 · all 10×키워드","keywords · gl · data_type","성공 2 · 차단 2(two_stage 1, market_lock 1) · 소진 45 · 결정식 일치"],["lm_path_finder","POST /path_finder","키워드 앞뒤로 이어지는 세션 인접 검색 경로를 조회한다(집계 행동이지 개인 여정이 아님)","50×입력 키워드 + 40×경로 안 고유 키워드","keyword · gl","성공 2 · 차단 1(per_call_cap 1) · 소진 660 · 결정식 일치"],["lm_path_keyword_list","POST /path_finder/keyword_list","lm_path_finder의 경로에 등장하는 키워드 목록만 돌려준다(경로 순서·전이 없음)","30×입력 키워드 + 2×반환 키워드 · 명세값 · 실측 대조 전 [가정]","keyword · gl","성공 1 · 차단 0 · 소진 44 · 결정식 일치"],["lm_serp","POST /serp","키워드의 구글 검색결과 화면(SERP) 블록을 돌려준다","30×입력 키워드 (출력 무과금)","keyword · gl","성공 1 · 차단 1(invalid_args 1) · 소진 30 · 결정식 일치"],["lm_trend_finder","POST /trend_finder/issue_list","시드 키워드 하나 주변에서 최근 급부상한 이슈(키워드·이슈 점수·요약·출처 링크)를 돌려준다","50×입력 키워드 + 2×반환 이슈 · 빈 결과는 0(실측 1건 · 환경마다 확인)","keyword · gl","성공 1 · 차단 0 · 소진 64 · 결정식 일치"],["lm_usage_summary","GET /usage/summary","기간(from·to, YYYY-MM-DD) 동안 이 계정의 호출 수·에러율·엔드포인트별 호출 수·일별 시계열을 돌려준다","명세(v0.0.60)에 단가 없음 — 원장의 cost_detail로 확인한다","from · to","성공 1 · 차단 0 · 소진 0 · 결정식 대조 없음(단가 없음)"]],"types":["text","text","text","text","text","text"],"sort":0}]</script>
 <script>
