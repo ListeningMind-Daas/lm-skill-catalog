@@ -94,5 +94,13 @@
  "total-report": {
   "img": "/cards/total-report.png",
   "caption": "견본 · 전기차 · 세 리포트를 겹친 빈틈"
+ },
+ "lm-chart": {
+  "img": "/cards/lm-chart.png",
+  "caption": "데이터 모양별 차트 고르는 규칙 일부"
+ },
+ "listeningmind-universal": {
+  "img": "/cards/listeningmind-universal.png",
+  "caption": "알고 싶은 것과 이어지는 분석 7가지"
  }
 }
