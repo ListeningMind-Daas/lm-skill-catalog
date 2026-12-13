@@ -78,5 +78,21 @@
  "lm-skill-creator": {
   "img": "/cards/lm-skill-creator.png",
   "caption": "견본 · 선크림 성분 트렌드 스킬 골격"
+ },
+ "queryfinder-report": {
+  "img": "/cards/queryfinder-report.png",
+  "caption": "견본 · 전기차 · 검색 목적별 월 검색량"
+ },
+ "pathfinder-report": {
+  "img": "/cards/pathfinder-report.png",
+  "caption": "견본 · 전기차 · 흐름 유형별 대표 검색 경로"
+ },
+ "clusterfinder-report": {
+  "img": "/cards/clusterfinder-report.png",
+  "caption": "견본 · 전기차 · 군집별 종합 검색량"
+ },
+ "total-report": {
+  "img": "/cards/total-report.png",
+  "caption": "견본 · 전기차 · 세 리포트를 겹친 빈틈"
  }
 }
