@@ -62,6 +62,11 @@ export default function Library({ cards, filters }: { cards: LibCard[]; filters:
               <div className="doc-path">DaaS / 스킬 라이브러리</div>
               <h1>스킬 라이브러리</h1>
               <p>업무별 스킬을 검색하고 결과·설치 방법·명세를 확인하세요.</p>
+              <a className="intro-banner" href="/daas-skills/">
+                <span className="tag">처음이라면</span>
+                <span>DaaS 스킬 소개에서 실행 흐름과 시작 방법을 먼저 확인하세요.</span>
+                <span className="intro-banner-go" aria-hidden="true">→</span>
+              </a>
             </div>
             <input className="search" id="search" type="search" aria-label="스킬 검색" placeholder="업무 질문 또는 스킬 검색" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
