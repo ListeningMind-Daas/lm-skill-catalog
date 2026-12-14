@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "find-journey-leaks",
+ "from_skill": "total-report",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "미표기(조회 시점의 최근 3개월 월평균)",
+ "questions": [
+  {
+   "question": "추천 검색 뒤 **어느 브랜드로** 이어집니까?",
+   "branches": [
+    {
+     "if": "수입 브랜드 선점이 크면",
+     "then": "A2 비교 대상에 수입 모델 포함"
+    },
+    {
+     "if": "국산 브랜드 선점이 크면",
+     "then": "A2 비교 대상을 국산 차급별 모델 중심으로 구성"
+    }
+   ],
+   "pass": [
+    {
+     "label": "시드",
+     "value": "전기차 추천"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

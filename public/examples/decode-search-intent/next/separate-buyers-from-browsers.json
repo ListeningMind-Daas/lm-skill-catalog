@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "separate-buyers-from-browsers",
+ "from_skill": "decode-search-intent",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "**구매 단계 검색어**가 실제 구매 신호입니까?",
+   "branches": [
+    {
+     "if": "구매 신호로 확인되면",
+     "then": "구매 단계 검색어 목록을 확정합니다"
+    },
+    {
+     "if": "탐색 신호가 많으면",
+     "then": "단계 사전을 재설정하고 다시 집계합니다"
+    }
+   ],
+   "pass": [
+    {
+     "label": "구매 · 비교 단계 검색어",
+     "value": "선크림 추천 · 다이소 선크림 · 선스틱 추천 · px 선크림 · 올리브영 선크림"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

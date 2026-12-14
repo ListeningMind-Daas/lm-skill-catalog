@@ -1,0 +1,45 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "map-entry-situations",
+ "from_skill": "spot-trends",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "이 상승은 **어떤 구매 상황**에서 생깁니까?",
+   "branches": [
+    {
+     "if": "특정 상황에 상승이 집중되는 경우",
+     "then": "A1 콘텐츠를 그 상황 중심으로 재설정"
+    },
+    {
+     "if": "여러 상황에 고르게 퍼지는 경우",
+     "then": "A1 적용 대상 유지"
+    }
+   ],
+   "pass": [
+    {
+     "label": "카테고리 키워드",
+     "values": [
+      "선크림"
+     ]
+    },
+    {
+     "label": "국가",
+     "values": [
+      "kr"
+     ]
+    },
+    {
+     "label": "상승 검색어",
+     "values": [
+      "조선미녀 맑은쌀 선크림",
+      "ahc 썬크림",
+      "썬크림"
+     ]
+    }
+   ]
+  }
+ ]
+}

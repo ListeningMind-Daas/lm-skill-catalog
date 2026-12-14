@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "find-customer-needs",
+ "from_skill": "decode-search-intent",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "이 검색들 뒤의 **핵심 불편**은 무엇입니까?",
+   "branches": [
+    {
+     "if": "한두 유형으로 모이면",
+     "then": "그 불편을 콘텐츠 · 상품 검토 기준으로 정합니다"
+    },
+    {
+     "if": "흩어지면",
+     "then": "니즈 층 사전을 보강하고 다시 분류합니다"
+    }
+   ],
+   "pass": [
+    {
+     "label": "니즈 · 목표 표현 검색어",
+     "value": "워터프루프 선크림 · 파데프리 선크림 · 남자 썬크림 · 아기 선크림 · 바디 선크림"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

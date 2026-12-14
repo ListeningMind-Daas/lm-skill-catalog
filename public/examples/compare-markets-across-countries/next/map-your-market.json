@@ -1,0 +1,41 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "map-your-market",
+ "from_skill": "compare-markets-across-countries",
+ "from_report": "index.html",
+ "gl": "kr · us · jp",
+ "latest_month": "2026-09",
+ "questions": [
+  {
+   "question": "미국 하위 시장에서도 **무기자차 비율**이 높습니까?",
+   "branches": [
+    {
+     "if": "하위 구성에서도 높으면",
+     "then": "미국 «무기자차» 비율 차이를 나라 안 구조로 확인된 차이로 적습니다"
+    },
+    {
+     "if": "검색어 하나가 만든 높은 비율이면",
+     "then": "동의어 표를 재설정하고 비교를 다시 집계합니다"
+    }
+   ],
+   "pass": [
+    {
+     "label": "국가",
+     "value": "us"
+    },
+    {
+     "label": "기준 검색어",
+     "value": "sunscreen · sunblock · sun cream"
+    },
+    {
+     "label": "«무기자차» 검색어",
+     "value": "mineral sunscreen"
+    },
+    {
+     "label": "데이터 마지막 달",
+     "value": "2026-10"
+    }
+   ]
+  }
+ ]
+}

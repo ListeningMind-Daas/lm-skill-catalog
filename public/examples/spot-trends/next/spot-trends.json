@@ -1,0 +1,49 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "spot-trends",
+ "from_skill": "spot-trends",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "다음 기준월에도 **상승이 유지**됩니까?",
+   "branches": [
+    {
+     "if": "전년 동기 대비 상승이 유지되는 경우",
+     "then": "A1 단계적 확대"
+    },
+    {
+     "if": "증감률이 0 이하로 바뀌는 경우",
+     "then": "A1 현행으로 원복"
+    }
+   ],
+   "pass": [
+    {
+     "label": "분석 키워드",
+     "values": [
+      "선크림"
+     ]
+    },
+    {
+     "label": "국가",
+     "values": [
+      "kr"
+     ]
+    },
+    {
+     "label": "재집계 후보",
+     "values": [
+      "조선미녀 맑은쌀 선크림",
+      "ahc 썬크림",
+      "썬크림"
+     ]
+    },
+    {
+     "label": "판정 표",
+     "file": "trend_signals_sunscreen.csv"
+    }
+   ]
+  }
+ ]
+}

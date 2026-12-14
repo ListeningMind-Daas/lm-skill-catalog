@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "decode-search-intent",
+ "from_skill": "decode-search-intent",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "표본을 늘려도 **1위 층 비중**이 유지됩니까?",
+   "branches": [
+    {
+     "if": "유지되면",
+     "then": "«제품 유형» 층을 기준으로 구매 신호 검증으로 넘어갑니다"
+    },
+    {
+     "if": "바뀌면",
+     "then": "바뀐 1위 층으로 핵심 판단을 재설정합니다"
+    }
+   ],
+   "pass": [
+    {
+     "label": "시드",
+     "value": "선크림 · 선스틱 · 무기자차 선크림"
+    },
+    {
+     "label": "의도 사전",
+     "file": "intent_dict.json"
+    }
+   ]
+  }
+ ]
+}

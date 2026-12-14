@@ -1,0 +1,37 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "benchmark-competitors",
+ "from_skill": "track-search-share",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-09",
+ "questions": [
+  {
+   "question": "점유 변화가 **월별로도 같은 방향**입니까?",
+   "branches": [
+    {
+     "if": "같은 방향일 경우",
+     "then": "A1 유지"
+    },
+    {
+     "if": "월마다 갈릴 경우",
+     "then": "A1 보류 후 월간 추적 대상으로 판정"
+    }
+   ],
+   "pass": [
+    {
+     "label": "브랜드 사전",
+     "file": "themes.json"
+    },
+    {
+     "label": "비교 브랜드",
+     "value": "달바 · 라운드랩 · 닥터지 · 헤라 · 조선미녀 · AHC"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

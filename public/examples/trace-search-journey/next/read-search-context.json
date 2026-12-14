@@ -1,0 +1,56 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "read-search-context",
+ "from_skill": "trace-search-journey",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "최신 월 스냅샷",
+ "questions": [
+  {
+   "question": "**다음 검색 1위**는 어떤 목적의 검색입니까?",
+   "branches": [
+    {
+     "if": "비교 · 선택 목적이 많은 경우",
+     "then": "A1 안내를 비교 정보 중심으로 유지"
+    },
+    {
+     "if": "다른 품목 · 브랜드 탐색 목적이 많은 경우",
+     "then": "A1 적용 대상을 해당 지점으로 재설정"
+    }
+   ],
+   "pass": [
+    {
+     "label": "분석 키워드",
+     "values": [
+      "선크림"
+     ]
+    },
+    {
+     "label": "국가",
+     "values": [
+      "kr"
+     ]
+    },
+    {
+     "label": "주요 경로",
+     "values": [
+      "선크림 → 선크림 올리브 영 → 다이소 선크림 (7경로)",
+      "선크림 → 선크림 추천 → 피부과 선크림 추천 (4경로)",
+      "선크림 → 선크림 추천 → 올리브영 선크림 추천 (2경로)"
+     ]
+    },
+    {
+     "label": "바로 다음 검색 상위",
+     "values": [
+      "선크림 추천 (17건)",
+      "선크림 올리브 영 (7건)"
+     ]
+    },
+    {
+     "label": "경로 표",
+     "file": "journey_edges_sunscreen-kr.csv"
+    }
+   ]
+  }
+ ]
+}

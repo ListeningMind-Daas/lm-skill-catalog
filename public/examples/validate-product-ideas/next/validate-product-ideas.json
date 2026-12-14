@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "validate-product-ideas",
+ "from_skill": "validate-product-ideas",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-11",
+ "questions": [
+  {
+   "question": "**표현을 바꾸면** 검색 신호가 잡힙니까?",
+   "branches": [
+    {
+     "if": "잡히면",
+     "then": "그 표현으로 속성 시드를 교체하고 다시 집계합니다"
+    },
+    {
+     "if": "잡히지 않으면",
+     "then": "그 속성을 검색 신호 없음으로 확정합니다"
+    }
+   ],
+   "pass": [
+    {
+     "label": "검색 신호 없는 속성",
+     "value": "백탁 없음, 산뜻 · 가벼움, 순함 · 민감"
+    },
+    {
+     "label": "속성 사전",
+     "file": "layers.json"
+    }
+   ]
+  }
+ ]
+}

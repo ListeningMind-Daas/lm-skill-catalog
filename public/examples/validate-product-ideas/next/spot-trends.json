@@ -1,0 +1,37 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "spot-trends",
+ "from_skill": "validate-product-ideas",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-11",
+ "questions": [
+  {
+   "question": "«촉촉 · 수분» 속성의 **상승세**가 지속됩니까?",
+   "branches": [
+    {
+     "if": "지속되면",
+     "then": "«촉촉 · 수분» 속성을 제품 컨셉 검증 대상으로 확정합니다"
+    },
+    {
+     "if": "꺾이면",
+     "then": "일시적 관심으로 분류하고 다른 속성을 다시 봅니다"
+    }
+   ],
+   "pass": [
+    {
+     "label": "«촉촉 · 수분» 방향 판정 검색어 5개",
+     "value": "메디힐 수분 선세럼 · 메디힐 마데카소사이드 수분 선세럼 · 마데카소사이드 수분 선세럼 · 수분 선세럼 · 벤튼 시카 수분 선세럼"
+    },
+    {
+     "label": "데이터 기준월",
+     "value": "2026-11"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

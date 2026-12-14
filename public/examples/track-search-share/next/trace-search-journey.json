@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "trace-search-journey",
+ "from_skill": "track-search-share",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-09",
+ "questions": [
+  {
+   "question": "달바 검색 뒤 **경쟁 브랜드로 이탈**합니까?",
+   "branches": [
+    {
+     "if": "이탈 비중이 클 경우",
+     "then": "A1 적용 대상을 이탈 지점으로 재설정"
+    },
+    {
+     "if": "작을 경우",
+     "then": "A1 유지"
+    }
+   ],
+   "pass": [
+    {
+     "label": "기준 검색어",
+     "value": "달바 선크림 · 달바 톤업 선크림 · 달바 워터풀 톤업 선크림"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

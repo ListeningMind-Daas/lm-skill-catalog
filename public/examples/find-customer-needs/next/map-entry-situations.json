@@ -1,0 +1,37 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "map-entry-situations",
+ "from_skill": "find-customer-needs",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "«세안·지우기 부담» 불편은 **어떤 상황**에서 검색됩니까?",
+   "branches": [
+    {
+     "if": "특정 상황에 모이면",
+     "then": "A2 적용 대상을 그 상황으로 재설정"
+    },
+    {
+     "if": "흩어지면",
+     "then": "A2 유지"
+    }
+   ],
+   "pass": [
+    {
+     "label": "불편 상위 항목",
+     "value": "세안·지우기 부담"
+    },
+    {
+     "label": "대표 검색어",
+     "value": "선크림 세안"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

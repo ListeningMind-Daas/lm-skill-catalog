@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "find-journey-leaks",
+ "from_skill": "separate-buyers-from-browsers",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "탐색 검색 뒤 **어디서 이탈**합니까?",
+   "branches": [
+    {
+     "if": "이탈 지점이 모이면",
+     "then": "A2 적용 대상을 그 지점으로 재설정"
+    },
+    {
+     "if": "흩어지면",
+     "then": "A2 유지"
+    }
+   ],
+   "pass": [
+    {
+     "label": "탐색 상위 검색어",
+     "value": "선크림 추천 · 선스틱 추천 · 톤업 선크림 추천"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

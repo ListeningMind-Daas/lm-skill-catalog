@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "read-search-context",
+ "from_skill": "track-search-share",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-09",
+ "questions": [
+  {
+   "question": "달바 검색은 **어떤 목적**으로 찾습니까?",
+   "branches": [
+    {
+     "if": "비교 · 구매 목적일 경우",
+     "then": "A1 유지"
+    },
+    {
+     "if": "정보 탐색 목적일 경우",
+     "then": "A1 콘텐츠 형식 재설정"
+    }
+   ],
+   "pass": [
+    {
+     "label": "기준 검색어",
+     "value": "달바 선크림"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

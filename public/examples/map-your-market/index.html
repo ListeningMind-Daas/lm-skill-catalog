@@ -1,45 +1,1727 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>선크림 검색어 분류 데이터셋 · map-your-market 산출물 예시</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<style>
-:root{--page:#fbfafb;--surface:#fff;--line:#eae8ee;--ink:#3d3a46;--soft:#5d596a;--mute:#6a6773;--brand:#5e2cc9;--brand50:#e2e0f8}
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:14px/1.65 "Noto Sans KR",-apple-system,system-ui,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:28px 20px 48px}
-.eyebrow{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.04em}
-h1{font-size:24px;margin:6px 0 6px;font-weight:700}h2{font-size:16px;margin:28px 0 10px}
-.lead{font-size:15px;color:var(--soft);margin:0 0 14px}
-.cta{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;border-radius:8px;padding:9px 16px;font-weight:700}
-.cta:hover{opacity:.92}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:16px}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}dt{color:var(--mute);font-size:13px}dd{margin:0;font-variant-numeric:tabular-nums}
-table{border-collapse:collapse;width:100%;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}thead th{background:#f7f6f8;color:var(--mute);font-weight:500;white-space:nowrap}
-tbody th{font-weight:600;white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-ul{padding-left:20px;color:var(--soft)}li{margin:4px 0}.note{font-size:12.5px;color:var(--mute)}
-</style></head><body><div class="wrap">
-<div class="eyebrow">map-your-market 산출물 예시 · 실측</div>
-<h1>선크림 검색어 분류 데이터셋</h1>
-<p class="lead">이 스킬의 결과는 엑셀 파일 한 개입니다. 선크림 검색어를 논브랜드 · 브랜드 · 세부 카테고리별 시트로 묶어 검색량 순으로 정리했습니다.</p>
-<a class="cta" href="excel/">엑셀 화면으로 보기</a>
-<p class="note">엑셀 화면은 받은 파일과 같은 시트 구성이며, 시트마다 앞 200행까지 보입니다. 파일 이름은 선크림_검색키워드_분류_데이터셋.xlsx입니다.</p>
+<!doctype html><html lang="ko" class="tot"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>선크림 시장 검색어 지도</title><style>
+:root{--bg:#fbfbfc;--fg:#17171f;--body:#3f3f4a;--mute:#6b6b78;--line:#dcdbe5;--panel:#f0eff5;--card:#fff;
+--pri:#4b2bd0;--neg:#b42318;--pos:#1f6f43;--warn-bg:#fff4e0;--warn:#8a4b00;
+--s0:#4b2bd0;--s1:#c2410c;--s2:#0f766e;--s3:#a21caf;--s4:#475569;--s5:#b45309;
+--sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121218;--fg:#ececf3;--body:#c9c9d4;--mute:#9a9aa8;--line:#34343f;
+--panel:#1e1e27;--card:#191921;--pri:#a594ff;--neg:#ff8a7a;--pos:#6ee0a0;--warn-bg:#3a2a10;--warn:#ffc77a;
+--s0:#a594ff;--s1:#ff9a5c;--s2:#4fd1c5;--s3:#e879f9;--s4:#a3b1c6;--s5:#fbbf24;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121218;--fg:#ececf3;--body:#c9c9d4;--mute:#9a9aa8;--line:#34343f;--panel:#1e1e27;--card:#191921;
+--pri:#a594ff;--neg:#ff8a7a;--pos:#6ee0a0;--warn-bg:#3a2a10;--warn:#ffc77a;--s0:#a594ff;--s1:#ff9a5c;--s2:#4fd1c5;--s3:#e879f9;--s4:#a3b1c6;--s5:#fbbf24;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+.page{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:32px 20px 80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:14px}nav.toc ol{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+nav.toc a{color:var(--body);text-decoration:none}nav.toc ol.sub{margin:4px 0 0 14px;gap:3px;font-size:13px}nav.toc a:hover,nav.toc a:focus-visible{color:var(--pri);text-decoration:underline}
+main{min-width:0;display:flex;flex-direction:column;gap:44px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0}h2{font-size:23px;margin:0 0 14px}h3{font-size:17px;margin:20px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:1px;color:var(--mute);font-weight:700}
+.boundary{border:2px solid var(--warn);background:var(--warn-bg);color:var(--fg);border-radius:10px;padding:12px 16px;font-weight:700}
+.lede,.prose{max-width:72ch;color:var(--body);margin:0 0 12px}.lede{font-size:18px}
+section>.kicker{font-size:12px;color:var(--mute);font-weight:700;letter-spacing:1px}
+.fact{display:inline;margin:0;padding:0;letter-spacing:0;white-space:nowrap;font-weight:700;color:var(--fg);text-decoration:underline dotted var(--mute);text-underline-offset:3px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{word-break:keep-all;overflow-wrap:normal}tbody th,tbody td:first-child{white-space:nowrap}td.note{min-width:16em}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--panel);font-size:13px;color:var(--mute)}td.num,th.num{text-align:right;white-space:nowrap}
+td.note{color:var(--mute);font-size:13.5px}caption{caption-side:top;text-align:left;padding:8px 12px;font-weight:700}
+table.kv th{width:9em;color:var(--mute);font-weight:600}
+table.heat td.hm{text-align:center;background:color-mix(in srgb,var(--pri) calc(var(--a)*45%),var(--card));min-width:64px}
+table.heat td.hm b{display:block}table.heat td.hm small{color:var(--body)}table.heat td.na{color:var(--mute);text-align:center}
+.fig{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px}
+.fig figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.fig figcaption .take{color:var(--body);max-width:72ch}
+.scroll{overflow-x:auto}.chart{width:100%;min-width:640px;height:auto;display:block}
+.chart .grid{stroke:var(--line)}.chart .axis{stroke:var(--mute);stroke-width:1.2}.chart .tick{fill:var(--mute);font-size:12px}
+.chart .lab{fill:var(--fg);font-size:12.5px;font-weight:600}.chart .ln{fill:none;stroke-width:2.4}
+.chart .bar{fill:var(--pos)}.chart .bar.neg{fill:var(--neg)}.chart .ln.own{stroke-width:4}.chart .bar.own{stroke:var(--fg);stroke-width:2}.chart .own{font-weight:800}.chart .pt{fill:color-mix(in srgb,var(--pri) 35%,transparent);stroke:var(--pri)}.chart .rd-grid{fill:none;stroke:var(--line,#e3e1e8);stroke-width:1}.chart .rd-grid.off{stroke-dasharray:3 5;opacity:.6}.chart .rd-s0{fill:color-mix(in srgb,var(--focus,#ff5b60) 16%,transparent);stroke:var(--focus,#ff5b60);stroke-width:2.4}.chart .rd-s1{fill:color-mix(in srgb,var(--fg) 6%,transparent);stroke:var(--mute,#6b6878);stroke-width:2}.chart .rd-s0.dot{fill:var(--focus,#ff5b60)}.chart .rd-s1.dot{fill:var(--mute,#6b6878)}.chart .leg{fill:none}.chart .lab.off{fill:var(--mute,#6b6878);font-weight:500}.chart.radar{max-width:640px;margin:0 auto;display:block}
+.chart .pt.legend{fill:none}
+.chart.flow{min-width:900px}.flow .fl{fill:none;stroke:var(--line);stroke-opacity:1}.flow .fl.on{stroke-opacity:.6}
+.flow .fn rect{fill:var(--card);stroke:var(--line);stroke-width:1}.flow .fn.on rect{fill:var(--card);stroke-width:2}
+.flow .fn.on.s0 rect,.flow .fn.on.s1 rect,.flow .fn.on.s2 rect,.flow .fn.on.s3 rect,.flow .fn.on.s4 rect,.flow .fn.on.s5 rect{fill:var(--card)}
+.flow .fn.root rect{fill:var(--pri);stroke:var(--pri)}.flow .fn.root .nl,.flow .fn.root .ns{fill:var(--card)}
+.flow text{stroke:none}.flow .nl{fill:var(--fg);font-size:12.5px;font-weight:700}.flow .nl.two{font-size:11px}.flow .ns{fill:var(--mute);font-size:11px}.flow .sh{fill:var(--mute);font-size:11.5px;font-weight:700}
+.flow .tg rect{fill:var(--card);stroke:var(--mute)}.flow .tg text{font-size:10.5px;font-weight:700;fill:var(--mute)}
+.flow .tg.up rect{stroke:var(--pos)}.flow .tg.up text{fill:var(--pos)}.flow .tg.down rect{stroke:var(--neg)}.flow .tg.down text{fill:var(--neg)}
+.flow .mk text{fill:var(--card);font-size:11.5px;font-weight:800}.flow .mk circle{stroke:none}
+.flow .fl.on.s0{stroke:var(--s0)}.flow .fl.on.s1{stroke:var(--s1)}.flow .fl.on.s2{stroke:var(--s2)}.flow .fl.on.s3{stroke:var(--s3)}.flow .fl.on.s4{stroke:var(--s4)}.flow .fl.on.s5{stroke:var(--s5)}
+.flow .fn.on.s0 rect{stroke:var(--s0)}.flow .fn.on.s1 rect{stroke:var(--s1)}.flow .fn.on.s2 rect{stroke:var(--s2)}.flow .fn.on.s3 rect{stroke:var(--s3)}.flow .fn.on.s4 rect{stroke:var(--s4)}.flow .fn.on.s5 rect{stroke:var(--s5)}
+.s0{stroke:var(--s0);fill:var(--s0)}.s1{stroke:var(--s1);fill:var(--s1)}.s2{stroke:var(--s2);fill:var(--s2)}.s3{stroke:var(--s3);fill:var(--s3)}.s4{stroke:var(--s4);fill:var(--s4)}.s5{stroke:var(--s5);fill:var(--s5)}
+.chart .ln.s0,.chart .ln.s1,.chart .ln.s2,.chart .ln.s3,.chart .ln.s4,.chart .ln.s5{fill:none}
+.tbl>dl.meta{padding:8px 12px 0;margin:0}dl.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;font-size:13px;color:var(--mute)}dl.meta div{display:flex;gap:6px}dl.meta dt{font-weight:700;white-space:nowrap;flex:none}dl.meta dd{margin:0}
+.card{border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:10px;background:var(--card);padding:12px 16px;margin:12px 0;max-width:880px}
+.card.action{border-left-color:var(--s2)}.card header{font-size:13px;color:var(--mute);margin-bottom:6px}
+.card dl{margin:0;display:grid;gap:6px}.card dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px}.card dt{color:var(--mute);font-size:14px}.card dd{margin:0}
+.card ul{margin:0;padding-left:18px}.cid{font-family:var(--mono);font-weight:700;color:var(--fg)}
+.chip{font:600 12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--pri);text-decoration:none}.chip.act{color:var(--s2)}
+details.more{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--card)}details.more summary{cursor:pointer;font-weight:700}
+.note{font-size:13px;color:var(--mute);margin:6px 0}
+ol.calls{margin:6px 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:4px;max-width:900px}ol.calls code{font:13px var(--mono)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px}
+button.theme{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+@media (max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 16px 60px}nav.toc{position:static}
+.card dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media print{nav.toc,button.theme{display:none}.page{display:block;max-width:none;padding:0}body{background:#fff;color:#000;font-size:11pt}
+.fig,.card,tr{break-inside:avoid}thead{display:table-header-group}.scroll,.tbl{overflow:visible}.chart{min-width:0}h2{break-after:avoid}
+details.more>*{display:block}details::details-content{content-visibility:visible;display:block}a{color:inherit}}
+.tasks{display:grid;gap:10px;margin:12px 0}.task{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.task header{display:flex;gap:8px;align-items:baseline}.task p{margin:0;color:var(--body);font-size:14px}.task .lab{font-weight:700;color:var(--mute);font-size:12px;margin-right:4px}
+.task footer{font-size:12.5px;color:var(--mute)}details.tmore>summary{cursor:pointer;font-size:12.5px;color:var(--mute)}details.tmore[open]{display:flex;flex-direction:column;gap:4px}.task footer a{color:var(--pri)}
+.no{font:700 11px var(--mono);color:var(--card);background:var(--pri);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.kws{display:flex;flex-wrap:wrap;gap:4px}.kw{font:12px var(--sans);border:1px solid var(--pri);color:var(--pri);background:var(--card);border-radius:12px;padding:0 8px;cursor:pointer}
+.kw:hover{background:var(--pri);color:var(--card)}.kw.off{cursor:default;border-color:var(--line);color:var(--mute)}.kw.off:hover{background:var(--card);color:var(--mute)}
+.kpis{display:flex;flex-wrap:wrap;gap:8px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.kpi small{display:block;color:var(--mute);font-size:11.5px}.kpi b{font-size:16px;font-variant-numeric:tabular-nums}
+/* ── dashboard 레이아웃 — 한 열 · 패널 상자 · 촘촘한 글자 (경로 맵과 같은 토큰) */
+html.dash{--bg:#f6f7f9;--fg:#1d2330;--body:#2b3240;--mute:#5d6676;--line:#e3e6eb;--panel:#eef1f5;--card:#fff;--pri:#2f5bd3;--s0:#2f5bd3;
+--sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){html.dash:not([data-theme=light]){--bg:#14171c;--fg:#e6e9ee;--body:#cdd3dd;--mute:#9aa3b2;--line:#2c323c;--panel:#262b34;--card:#1c2027;--pri:#7f9cff;--s0:#7f9cff;color-scheme:dark}}
+html.dash[data-theme=dark]{--bg:#14171c;--fg:#e6e9ee;--body:#cdd3dd;--mute:#9aa3b2;--line:#2c323c;--panel:#262b34;--card:#1c2027;--pri:#7f9cff;--s0:#7f9cff;color-scheme:dark}
+html.dash body{font:14px/1.6 var(--sans)}
+.dwrap{max-width:1280px;margin:0 auto;padding:24px 18px 48px;display:flex;flex-direction:column;gap:14px}
+html.dash h1{font-size:22px;line-height:1.3}html.dash h2{font-size:15px;margin:0 0 10px}html.dash h3{font-size:13.5px;margin:14px 0 6px}
+html.dash .eyebrow{font-size:12px;letter-spacing:0;font-weight:600}
+html.dash .boundary{border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--card);font-weight:600;font-size:13.5px;padding:10px 14px;margin:0}
+html.dash .lede,html.dash .prose{max-width:none;font-size:14px}html.dash .lede{font-size:15px;margin:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+details.fold>summary::-webkit-details-marker{display:none}details.fold>summary h2{margin:0}
+details.fold>summary::after{content:"펼치기 ▾";font-size:12px;color:var(--mute);white-space:nowrap}details.fold[open]>summary::after{content:"접기 ▴"}
+details.fold[open]>summary{margin-bottom:10px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px}nav.tabs a{font-size:12.5px;border:1px solid var(--line);background:var(--card);color:var(--body);border-radius:14px;padding:2px 10px;text-decoration:none}
+nav.tabs a:hover{border-color:var(--pri);color:var(--pri)}
+html.dash .tasks{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}html.dash .task{background:var(--bg)}
+html.dash table{font-size:13px}html.dash th,html.dash td{padding:6px 10px}html.dash .tbl,html.dash .fig,html.dash details.more{background:var(--card)}
+html.dash .card{max-width:none;padding:10px 14px}html.dash .card dt{font-size:13px}html.dash .card dl div{grid-template-columns:8em minmax(0,1fr)}
+html.dash .note{font-size:12.5px}
+@media (max-width:700px){.dwrap{padding:16px 16px 40px}html.dash .card dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+/* ── consulting 레이아웃 — 답 먼저 한 장 */
+.ans .answer{font-size:18px;font-weight:700;line-height:1.55;margin:0}.ans .sup{margin:10px 0 0;padding-left:18px;color:var(--body)}.ans .sup li{margin:2px 0}
+.ans .kpis{margin-top:12px}
+.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.msg h3{font-size:15px;margin:0;line-height:1.45}.msg ul{margin:0;padding-left:16px;color:var(--body);font-size:13px}.msg li{margin:2px 0}
+.msg .sowhat{margin:auto 0 0;border-top:1px solid var(--line);padding-top:8px;font-size:13px}.msg .sowhat b{color:var(--pri)}
+.msg .conf{font-size:11.5px;color:var(--mute)}.msg .fig{border:0;padding:0;margin:4px 0}.msg .chart{min-width:0}
+.impl{margin:0;font-size:14.5px;font-weight:600}.impl small{font-weight:400;color:var(--mute)}
+table.recs td{vertical-align:top}table.recs td:first-child{width:40px}.ph{border:1px dashed var(--warn);background:var(--warn-bg);border-radius:4px;padding:0 4px;font-size:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}.risks h3,.next h3{margin:0 0 6px}
+.risks ul,.next ol,.next ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--body)}.nq{margin-top:8px}.nq.sep{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.nq p{margin:0;font-size:13px}.nq p.note{margin-top:4px}.nq p.to{margin-top:6px;font-size:12.5px}.nq .sk{display:inline-block;border:1px solid var(--line);border-radius:2px;padding:1px 7px;font-weight:600}.nq .ps{color:var(--mute)}.basis caption{text-align:left;font-weight:600;padding:0 0 6px}.basis th{white-space:nowrap}p.basis-line{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+h2.bk{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media print{html.dash .dwrap{max-width:none;padding:0}nav.tabs{display:none}details.fold>summary::after{content:none}}
+</style><style>/* shared-asset: lm-skills/shared · report-theme.css — 통합 분석 리포트(total-report) 서식
+ * 고치지 않는다: dev 저장소 packaging/build_report_theme.py 가 total-report 스타일시트에서 만든다. */
 
-<div class="card"><dl>
-<dt>분석 시작 키워드</dt><dd>선크림</dd>
-<dt>검색 시장</dt><dd>kr</dd>
-<dt>검색량 기간</dt><dd>2022-11 ~ 2026-10</dd>
-<dt>데이터 기준월</dt><dd>2026-10 (검색량의 마지막 달)</dd>
-<dt>작성일</dt><dd>2026-12-10</dd>
-<dt>수집 범위</dt><dd>수집 검색어 15,233개 = 분석 대상 15,208개 + 제외 25개 · 누락 0 · 생략·요약 없음<br>브랜드 · 제품 라인 이름으로 넓히는 수집 단계는 분석 요청자의 결정으로 생략했습니다(예산 안에서 진행). 브랜드 분류는 상위어와 세부 카테고리에서 모은 검색어에만 적용했습니다.</dd>
-<dt>출처</dt><dd>ListeningMind DaaS API · intent_finder(수집) · keyword_info(48개월 검색량) · 네이버+구글 합계</dd>
-<dt>이번 분석 소진</dt><dd>47,322 크레딧 (intent_finder 9회 32,114 · keyword_info 16회 15,208)</dd>
-</dl></div>
+/* === design-tokens.css === */
+/**
+ * 디자인 시스템 - 일관된 CSS 규칙
+ * 타이포그래피, 색상, 간격, Border Radius, Border Width
+ */
 
-<h2>시트 구성</h2>
-<table><thead><tr><th>시트</th><th>검색어 수</th><th>내용</th><th>엑셀 화면</th></tr></thead><tbody><tr><th scope="row">논브랜드</th><td class="n">8,360건</td><td>브랜드가 없는 검색어 · 세부 카테고리 → 유형 → 세부 그룹으로 묶음</td><td class="n">앞 200행</td></tr><tr><th scope="row">브랜드</th><td class="n">6,848건</td><td>브랜드가 들어간 검색어(여러 브랜드 비교 포함) · 브랜드 → 제품 라인 → 유형 → 세부 그룹으로 묶음</td><td class="n">앞 200행</td></tr><tr><th scope="row">먹는 자외선 차단제｜유형별</th><td class="n">8건</td><td>세부 카테고리 «먹는 자외선 차단제»의 검색어 전체(브랜드 · 논브랜드)</td><td class="n">전체</td></tr><tr><th scope="row">선스틱｜유형별</th><td class="n">2,697건</td><td>세부 카테고리 «선스틱»의 검색어 전체(브랜드 · 논브랜드)</td><td class="n">앞 200행</td></tr><tr><th scope="row">선쿠션｜유형별</th><td class="n">812건</td><td>세부 카테고리 «선쿠션»의 검색어 전체(브랜드 · 논브랜드)</td><td class="n">앞 200행</td></tr><tr><th scope="row">선스프레이·미스트｜유형별</th><td class="n">676건</td><td>세부 카테고리 «선스프레이·미스트»의 검색어 전체(브랜드 · 논브랜드)</td><td class="n">앞 200행</td></tr><tr><th scope="row">선젤·에센스·세럼｜유형별</th><td class="n">912건</td><td>세부 카테고리 «선젤·에센스·세럼»의 검색어 전체(브랜드 · 논브랜드)</td><td class="n">앞 200행</td></tr><tr><th scope="row">선로션·플루이드·밀크｜유형별</th><td class="n">622건</td><td>세부 카테고리 «선로션·플루이드·밀크»의 검색어 전체(브랜드 · 논브랜드)</td><td class="n">앞 200행</td></tr><tr><th scope="row">선파우더｜유형별</th><td class="n">128건</td><td>세부 카테고리 «선파우더»의 검색어 전체(브랜드 · 논브랜드)</td><td class="n">전체</td></tr><tr><th scope="row">선크림 일반｜유형별</th><td class="n">9,353건</td><td>세부 카테고리 «선크림 일반»의 검색어 전체(브랜드 · 논브랜드)</td><td class="n">앞 200행</td></tr><tr><th scope="row">제외 키워드</th><td class="n">25건</td><td>「선크림」와 관계없어 분석에서 뺀 검색어와 뺀 이유. 지우지 않고 모두 남겼습니다.</td><td class="n">전체</td></tr><tr><th scope="row">분류 기준</th><td class="n"></td><td>세부 카테고리·유형·브랜드·제외를 판정한 단어 목록 (같은 결과를 다시 만들 때 기준).</td><td class="n">앞 200행</td></tr><tr><th scope="row">전체 목록</th><td class="n">15,208건</td><td>분석 대상 검색어 전체를 묶음 없이 한 줄씩 나열한 원본 데이터. 필터·피벗용.</td><td class="n">앞 200행</td></tr></tbody></table>
-<p class="note">검색어 수는 목차 시트의 값이고, 시트의 행 수에는 묶음 머리줄이 더해져 있습니다.</p>
+/* Font imports handled by globals.css */
 
-<h2>엑셀 파일 읽는 법</h2>
-<p class="note">목차 시트의 «보는 법»에서 옮겼습니다.</p>
-<ul><li>브랜드가 없는 검색어는 「논브랜드」 시트 1장에, 브랜드가 들어간 검색어(여러 브랜드 비교 포함)는 「브랜드」 시트 1장에 모았습니다. 세부 카테고리마다 있는 「유형별」 시트에는 그 세부 카테고리의 검색어 전체(브랜드·논브랜드 모두)가 들어 있습니다.</li><li>왼쪽의 +/− 버튼(또는 상단 숫자 버튼)으로 묶음을 접고 펼칩니다. 논브랜드는 세부 카테고리 → 유형 → 세부 그룹, 브랜드는 브랜드 → 제품 라인 → 유형 → 세부 그룹, 유형별은 유형 → 세부 그룹 → 브랜드 순서입니다.</li><li>묶음과 검색어는 최근 12개월 검색량이 큰 순서로 정렬되어 있습니다. 그 기간 검색량이 없는 검색어는 수집 순서(쿼리파인더 검색량 순)를 따릅니다.</li><li>「최근 12개월 합계」는 2025-11~2026-10(12개월) 검색량의 합입니다. 그 기간에 값이 있는 달이 없으면 비워 둡니다.</li><li>「전년 동기 대비」는 2026-08~2026-10 합계를 1년 전 같은 3개월(2025-08~2025-10) 합계와 견준 값입니다. 1년 전 값이 0이거나 빠진 달이 있으면 비워 둡니다.</li><li>「같은 검색」 열에 대표 검색어가 적힌 행은 48개월 검색량이 대표 검색어와 똑같아 같은 검색으로 본 표기 변형입니다. 행은 그대로 두고, 묶음 합계에는 대표 검색어만 한 번 넣었습니다.</li></ul>
-</div></body></html>
+/* ========== CSS Custom Properties (Design Tokens) ========== */
+:root {
+  /* ----- Font Family ----- */
+  --font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, Sans-serif;
+
+  /* ----- Typography (폰트 굵기 / 줄높이 / 크기) ----- */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-tight: 1.4;
+  --font-size-display: 48px;  /* Display */
+  --font-size-headline1: 32px;
+  --font-size-headline2: 28px;
+  --font-size-headline3: 24px;
+  --font-size-headline4: 20px;
+  --font-size-headline5: 18px;
+  --font-size-b1: 16px;
+  --font-size-b2: 14px;
+  --font-size-b3: 13px;
+  --font-size-b4: 12px;
+  --font-size-cap: 11px;      /* Cap */
+
+  /* ----- Brand Colors ----- */
+  --brand-coral-lightest: #FFF0F6;
+  --brand-coral-main:     #FF247A;   /* LM Coral Pink  PANTONE 2039C */
+  --brand-coral-darker:   #A81650;
+
+  --brand-magenta-lightest: #F8E6F4;
+  --brand-magenta-main:     #CD3197;  /* LM Magenta  PANTONE 3527C */
+  --brand-magenta-darker:   #821E60;
+
+  --brand-purple-lightest: #FEF9FF;
+  --brand-purple-lighter:  #F5E6FA;
+  --brand-purple-main:     #AA18CC;  /* LM Purple  PANTONE 254C */
+  --brand-purple-darker:   #7A1194;
+
+  --brand-violet-lightest: #EDE6FF;
+  --brand-violet-main:     #7F18FF;  /* LM Violet  PANTONE 2091C */
+  --brand-violet-darker:   #5A10B8;
+
+  --brand-gradient: linear-gradient(135deg, #FF247A 0%, #CD3197 100%);
+
+  /* ----- Grayscale (블루그레이) ----- */
+  --white: #FFFFFF;
+  --gray-50: #F9FAFB;
+  --gray-100: #F7F8FA;
+  --gray-200: #E3E8F2;
+  --gray-300: #D1D9E6;
+  --gray-400: #AAB4C4;
+  --gray-500: #7A8699;
+  --gray-600: #586882;
+  --gray-700: #3B4A60;
+  --gray-800: #1E2A3A;
+  --gray-900: #101828;
+  --black: #000000;
+
+  /* ----- System Colors ----- */
+  /* PayPal (DEPRECATED — 정리 Phase에서 결제 페이지 sync 후 일괄 제거) */
+  --paypal-primary: #0070ba;
+  --paypal-primary-dark: #005ea6;
+  --paypal-logo-light: #c2e0f4;
+
+  --success-light: #EDF9F6;
+  --success-main: #1ABC9C;
+  --success-dark: #148F77;
+  --error-lightest: #FFF0F6;
+  --error-lighter:  #FFF0F6;
+  --error-light:    #FFAED0;
+  --error-main:     var(--brand-coral-main);
+  --error-dark:     var(--brand-coral-darker);
+  --error-darker:   #7A0F38;
+  --warning-lighter: #FFFBE6;
+  --warning-main: #FBBD08;
+  --warning-dark: #8A6600;
+
+  /* ----- Overlay Colors (반투명 레이어용 — rgba 직접 사용 금지) ----- */
+  --overlay-dark-72: rgba(16, 24, 40, 0.72);    /* gray-900@72% — 미디어 그라디언트 */
+  --overlay-dark-0: rgba(16, 24, 40, 0);         /* gray-900@0%  — 그라디언트 끝 투명 */
+  --overlay-white-82: rgba(255, 255, 255, 0.82); /* white@82%   — 히어로 설명 텍스트 */
+  --overlay-white-25: rgba(255, 255, 255, 0.25); /* white@25%   — 미디어 카드 버튼 hover */
+  --overlay-backdrop: rgba(16, 24, 40, 0.45);    /* gray-900@45% — 모바일 사이드바 백드롭 */
+
+  /* ----- Layout Tokens (컴포넌트 치수 — 8px 그리드 외 설계 고정값) ----- */
+  --sidebar-width: 280px;
+  --sidebar-width-collapsed: 53px;
+  --process-panel-width: 320px;
+  --process-panel-width-desktop: 420px;
+  --page-header-height: 56px;
+  --wizard-tab-bar-height: 48px; /* 모바일 setup wizard 탭바 높이 */
+  /*
+   * 본문 min-height(calc(100vh − 헤더 − 아래 값))용 푸터 예약 높이(대략값).
+   * 런타임에 SiteFooter(shared/layout/SiteFooter.tsx)가 실제 offsetHeight 를 측정해 덮어씀.
+   * 아래 정적 값은 SSR / 측정 전 fallback.
+   */
+  --site-footer-reserved-height: 180px;
+  --site-footer-compact-reserved-height: 72px;
+  --settings-bar-height: calc(var(--spacing-5xl) - var(--spacing-2xs)); /* 46px */
+  --btn-height-xl: 52px;
+  --process-panel-action-bar-height: 56px;
+  --process-panel-sheet-height: 65vh;
+
+  /* ----- Spacing (8px 기반) ----- */
+  --spacing-none: 0;
+  --spacing-3xs: 1px;      /* 0.0625rem */
+  --spacing-2xs: 2px;      /* 0.125rem */
+  --spacing-xs: 4px;       /* 0.25rem */
+  --spacing-sm: 8px;       /* 0.5rem */
+  --spacing-md: 12px;      /* 0.75rem */
+  --spacing-lg: 16px;      /* 1rem */
+  --spacing-xl: 20px;      /* 1.25rem */
+  --spacing-2xl: 24px;     /* 1.5rem */
+  --spacing-3xl: 32px;     /* 2rem */
+  --spacing-4xl: 40px;     /* 2.5rem */
+  --spacing-5xl: 48px;     /* 3rem */
+  --spacing-6xl: 64px;     /* 4rem */
+  --spacing-7xl: 80px;     /* 5rem */
+  --spacing-8xl: 96px;     /* 6rem */
+  --spacing-9xl: 112px;    /* 7rem */
+
+  /* ----- Border Radius ----- */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* ----- Border Width ----- */
+  --border-none: 0;
+  --border-thin: 1px;           /* 0.0625rem */
+  --border-default: 2px;        /* 0.125rem */
+  --border-thick: 3px;          /* 0.1875rem */
+  --border-extra-thick: 4px;    /* 0.25rem */
+
+  /* ----- Transition ----- */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.35s ease;
+
+  /* ----- Z-Index Scale ----- */
+  --z-base: 1;
+  --z-header: 10;
+  --z-sidebar: 100;
+  --z-dropdown: 200;
+  --z-backdrop: 290;
+  --z-sidebar-mobile: 300; /* 모바일 오버레이 사이드바 — 백드롭(290) 위에 위치 */
+  --z-process-sheet: 310;
+  --z-modal: 500;
+  --z-modal-dropdown: 600;
+  --z-toast: 700;
+
+  /* ----- Breakpoints (media query 기준값 — CSS 변수 미지원, 숫자 그대로 사용)
+     Mobile : max-width 767px
+     Tablet : 768px ~ 1279px
+     Desktop: min-width 1280px
+  ----- */
+
+  /* ----- Shadow (Figma Shadow Scale 참조) ----- */
+  /* 중요도·계층에 맞게 적용. 색상: gray-800 기반 rgba */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(30, 42, 58, 0.04);                                    /* 미세한 깊이감, 구분선 */
+  --shadow-sm: 0 1px 3px rgba(30, 42, 58, 0.06), 0 1px 2px rgba(30, 42, 58, 0.04);  /* 미세한 깊이감, 구분선 */
+  --shadow-md: 0 4px 6px -1px rgba(30, 42, 58, 0.08), 0 2px 4px -2px rgba(30, 42, 58, 0.05);  /* 카드, 드롭다운 */
+  --shadow-lg: 0 10px 15px -3px rgba(30, 42, 58, 0.08), 0 4px 6px -4px rgba(30, 42, 58, 0.05); /* 모달, 팝오버 */
+  --shadow-xl: 0 20px 25px -5px rgba(30, 42, 58, 0.1), 0 8px 10px -6px rgba(30, 42, 58, 0.06); /* 다이얼로그, 드로어 */
+  --shadow-2xl: 0 25px 50px -12px rgba(30, 42, 58, 0.15);                            /* 최상위 레이어 */
+}
+
+html[lang="en"] {
+  --font-family: var(--font-noto-sans, 'Noto Sans'), -apple-system, BlinkMacSystemFont, Sans-serif;
+}
+
+html[lang="ja"] {
+  --font-family: var(--font-noto-sans-jp, 'Noto Sans JP'), -apple-system, BlinkMacSystemFont, Sans-serif;
+}
+
+/* ========== Base / Reset ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid var(--gray-400); outline-offset: 2px; }
+
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-b1);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  color: var(--gray-900);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== Border Radius Utility Classes ----- */
+.radius-none   { border-radius: var(--radius-none); }
+.radius-sm     { border-radius: var(--radius-sm); }
+.radius-md     { border-radius: var(--radius-md); }
+.radius-lg     { border-radius: var(--radius-lg); }
+.radius-xl     { border-radius: var(--radius-xl); }
+.radius-2xl    { border-radius: var(--radius-2xl); }
+.radius-full   { border-radius: var(--radius-full); }
+
+/* ========== Border Width Utility Classes ----- */
+.border-none         { border-width: var(--border-none); }
+
+
+/* ========== Color Utility Classes (배경/텍스트) ----- */
+.bg-white       { background-color: var(--white); }
+.text-disabled  { color: var(--gray-500); }
+.text-error     { color: var(--error-main); }
+
+/* ========== Global Scrollbar ========== */
+* { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.is-scrolling { scrollbar-color: var(--gray-300) transparent; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: transparent; border-radius: var(--radius-sm); }
+.is-scrolling::-webkit-scrollbar-thumb { background: var(--gray-300); }
+
+/* ========== Scroll Utilities ========== */
+.scroll-y { overflow-y: auto; }
+.scroll   { overflow: auto; }
+
+
+/* === report-shell.css === */
+/* =====================================================================
+   report-shell.css
+   리포트 공통 레이아웃 / 툴바 / 뷰 전환 / 대시보드 / A4 뷰 / 인쇄
+   의존: design-system.css
+   6개 에이전트 공용: audience-analysis, brand-context, market-synthesis,
+                      brand-share, decision-factors, trend-analysis
+   ===================================================================== */
+
+/* ===== Main Layout ===== */
+.rpt-main {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column;
+  height: 100vh; /* fallback: dvh 미지원 브라우저 */
+  height: 100dvh; /* 모바일 툴바에 하단 콘텐츠 가려지는 문제 해결 */
+  overflow: hidden;
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sidebar--collapsed ~ .rpt-main { margin-left: var(--sidebar-width-collapsed); }
+
+/* ===== Toolbar ===== */
+.rpt-toolbar {
+  position: sticky; top: 0;
+  height: 56px; z-index: 200; flex-shrink: 0;
+  background: var(--white);
+  border-bottom: var(--border-thin) solid var(--gray-200);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--spacing-2xl);
+  gap: var(--spacing-lg);
+  box-shadow: var(--shadow-xs);
+}
+.rpt-toolbar__left  { display: flex; align-items: center; gap: var(--spacing-md); min-width: 0; flex: 1; }
+.rpt-toolbar__right { display: flex; align-items: center; gap: var(--spacing-sm); flex: 1; justify-content: flex-end; }
+
+.rpt-product-badge {
+  display: flex; align-items: center; gap: var(--spacing-sm);
+  min-width: 0; flex: 1;
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-900);
+}
+.rpt-product-badge__label { flex-shrink: 0; }
+.rpt-product-badge__sep { color: var(--gray-300); flex-shrink: 0; }
+.rpt-product-badge__text {
+  min-width: 0; flex: 1;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: var(--font-weight-regular);
+  color: var(--gray-500);
+}
+
+/* ===== View Toggle ===== */
+.view-toggle {
+  display: flex;
+  border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-md); overflow: hidden;
+}
+.view-toggle-btn {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: none; background: none; cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--font-size-b4);
+  font-weight: var(--font-weight-medium);
+  color: var(--gray-500);
+  display: flex; align-items: center; gap: 5px;
+  transition: background 0.15s, color 0.15s;
+}
+.view-toggle-btn.active { background: var(--gray-800); color: var(--white); }
+.view-toggle-btn:not(.active):hover { background: var(--gray-100); color: var(--gray-700); }
+
+/* ===== Print Button ===== */
+.rpt-print-btn {
+  display: inline-flex; align-items: center; gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-md);
+  background: none; cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--font-size-b3);
+  font-weight: var(--font-weight-medium);
+  color: var(--gray-600);
+  transition: background 0.15s;
+}
+.rpt-print-btn:hover { background: var(--gray-100); }
+
+/* ===== Dashboard View ===== */
+.view-dash { flex: 1; overflow-y: auto; background: var(--gray-100); position: relative; min-height: 0; }
+
+/* view-dash 안 footer: view-dash 배경(gray-100)과 일체화 */
+.view-dash .site-footer {
+  background: transparent !important;
+}
+.dash-scroll {
+  max-width: 1024px; margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-2xl) var(--spacing-7xl);
+  display: flex; flex-direction: column; gap: 0;
+}
+
+/* ===== Dashboard Cover (listeningmind-ai-design report-components.css 동일) ===== */
+.dash-cover-block { flex-shrink: 0; margin-bottom: var(--spacing-lg); }
+.dash-cover-gradient {
+  background: linear-gradient(135deg, rgb(10, 5, 16) 0%, rgb(26, 8, 48) 50%, rgb(13, 21, 40) 100%);
+  padding: 22px 28px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  position: relative;
+  overflow: hidden;
+}
+.dash-cover-gradient::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -30px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(170, 24, 204, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+.dash-cover-gradient::after {
+  content: "";
+  position: absolute;
+  bottom: -30px;
+  left: 35%;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(255, 36, 122, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.dash-cover-eyebrow {
+  font-size: 11px; font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 6px;
+  position: relative;
+}
+.dash-cover-title    { font-size: 20px; font-weight: 700; color: white; line-height: 1.35; margin-bottom: 8px; position: relative; }
+.dash-cover-category { font-size: 13px; color: rgba(255, 255, 255, 0.55); position: relative; }
+.dash-cover-meta     { font-size: 11px; color: rgba(255, 255, 255, 0.35); margin-top: 12px; position: relative; }
+
+/* ===== Dashboard Tabs ===== */
+.dash-tabs {
+  position: sticky; top: 0; z-index: 60;
+  margin: 0 calc(-1 * var(--spacing-2xl)) var(--spacing-lg);
+  padding: 0 var(--spacing-2xl);
+  background: var(--gray-100);
+  border-bottom: var(--border-thin) solid var(--gray-200);
+  box-shadow: 0 1px 0 rgba(16,24,40,0.04);
+}
+.dash-tabs__inner { display: flex; gap: 2px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.dash-tabs__inner::-webkit-scrollbar { display: none; }
+.dash-tab {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: var(--spacing-xs);
+  padding: var(--spacing-md); border: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  background: transparent; cursor: pointer;
+  font-family: var(--font-family); font-size: var(--font-size-b3);
+  font-weight: var(--font-weight-semibold); color: var(--gray-600);
+  transition: color 0.15s, border-color 0.15s; white-space: nowrap;
+}
+.dash-tab:hover  { color: var(--gray-900); }
+.dash-tab.active { color: var(--gray-800); border-bottom-color: var(--gray-800); }
+.dash-tab-panel        { display: none; animation: mrTabIn 0.22s ease; }
+.dash-tab-panel.active { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+@keyframes mrTabIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== Dashboard Card ===== */
+.dash-card {
+  background: var(--white);
+  border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs); overflow: hidden;
+  margin-bottom: var(--spacing-lg);
+}
+.dash-card__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-bottom: var(--border-thin) solid var(--gray-100);
+}
+.dash-card__title    { font-size: var(--font-size-b2); font-weight: var(--font-weight-bold); color: var(--gray-900); }
+.dash-card__subtitle { font-size: var(--font-size-b4); font-weight: var(--font-weight-medium); color: var(--gray-500); margin-left: var(--spacing-sm); }
+.dash-card__badge    { font-size: var(--font-size-b4); color: var(--gray-500); background: var(--gray-100); padding: 2px 8px; border-radius: var(--radius-full); font-weight: var(--font-weight-medium); }
+.dash-card__body     { padding: var(--spacing-lg) var(--spacing-xl); display: flex; flex-direction: column; gap: var(--spacing-md); }
+
+/* Dashboard readability overrides */
+.view-dash .dash-scroll      { font-size: var(--font-size-b2); line-height: var(--line-height-normal); }
+.view-dash .dash-card__title { font-size: var(--font-size-b1); }
+
+/* ===== Loading / Error Overlay ===== */
+@keyframes pipeline-spin { to { transform: rotate(360deg); } }
+.pipeline-loading {
+  position: absolute; inset: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; font-family: inherit;
+}
+.pipeline-spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--gray-200); border-top-color: var(--gray-800);
+  border-radius: 50%; animation: pipeline-spin .8s linear infinite;
+}
+.pipeline-msg       { font-size: 14px; color: var(--gray-600); text-align: center; }
+.pipeline-error-msg { font-size: 14px; color: var(--error-main); text-align: center; max-width: 400px; }
+.pipeline-error-title {
+  font-size: var(--font-size-b1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-900);
+  text-align: center;
+  margin: 0 0 8px;
+}
+.pipeline-error-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 480px;
+  padding: 0 16px;
+}
+.pipeline-loading--error { gap: 8px; }
+.pipeline-retry-btn {
+  margin-top: 12px; padding: 8px 20px;
+  border: var(--border-thin) solid var(--gray-300); border-radius: var(--radius-md);
+  background: var(--white); cursor: pointer; font-size: 13px; font-family: inherit;
+}
+.pipeline-retry-btn:hover { background: var(--gray-100); }
+
+/* ===== A4 View ===== */
+.view-a4  { flex: 1; overflow-y: auto; background: var(--gray-200); min-height: 0; }
+.a4-scroll { padding: var(--spacing-4xl) var(--spacing-2xl) var(--spacing-7xl); }
+.rpt-page {
+  width: 794px; height: 1123px; background: var(--white);
+  box-shadow: 0 2px 16px rgba(16,24,40,0.10), 0 0 0 1px rgba(16,24,40,0.04);
+  margin: 0 auto var(--spacing-4xl); position: relative;
+  display: flex; flex-direction: column;
+}
+.rpt-page > .page-body { flex: 1; }
+.page-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 40px 12px;
+  border-bottom: var(--border-thin) solid var(--gray-200);
+}
+.page-hd__brand  { font-size: 10px; font-weight: var(--font-weight-black); color: var(--gray-800); letter-spacing: 0.08em; text-transform: uppercase; }
+.page-hd__report { font-size: 10px; color: var(--gray-400); }
+.page-hd__num    { font-size: 10px; color: var(--gray-400); }
+.page-body       { padding: 32px 40px 36px; display: flex; flex-direction: column; gap: var(--spacing-lg); }
+
+/* ===== Section Header ===== */
+.sec-hd { margin-bottom: 20px; }
+.view-a4 .sec-hd { margin-top: 48px; }
+.view-a4 .page-body > .sec-hd:first-child { margin-top: 0; }
+.sec-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.sec-eyebrow__line { width: 20px; height: 2px; background: var(--gray-800); flex-shrink: 0; }
+.sec-eyebrow__text { font-size: 10px; font-weight: var(--font-weight-bold); color: var(--gray-800); text-transform: uppercase; letter-spacing: 0.12em; }
+.sec-title { font-size: 22px; font-weight: var(--font-weight-black); color: var(--gray-900); line-height: var(--line-height-snug); margin-bottom: 6px; }
+.sec-desc  { font-size: var(--font-size-b3); color: var(--gray-500); line-height: var(--line-height-normal); }
+
+/* ===== Cover ===== */
+.rpt-page--cover { height: 1123px; display: flex; flex-direction: column; }
+.cover-body {
+  background: linear-gradient(135deg, #001233 0%, var(--gray-800) 55%, var(--gray-700) 100%);
+  padding: 52px 48px 44px; flex: 1;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+.cover-body::before {
+  content: ''; position: absolute;
+  top: -80px; right: -60px; width: 280px; height: 280px;
+  border-radius: 50%; background: rgba(122, 172, 246, 0.08);
+}
+.cover-lm { font-size: 11px; font-weight: var(--font-weight-black); color: var(--gray-300); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: var(--spacing-3xl); position: relative; z-index: 1; }
+.cover-type-label { font-size: var(--font-size-b3); font-weight: var(--font-weight-medium); color: rgba(255,255,255,0.5); margin-bottom: 8px; position: relative; z-index: 1; }
+.cover-title { font-size: 42px; font-weight: var(--font-weight-black); color: var(--white); line-height: 1.1; margin-bottom: 10px; position: relative; z-index: 1; }
+.cover-category { font-size: var(--font-size-b2); color: rgba(255,255,255,0.65); margin-bottom: var(--spacing-2xl); position: relative; z-index: 1; max-width: 500px; line-height: 1.7; }
+.cover-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 11px; color: rgba(255,255,255,0.45); position: relative; z-index: 1; }
+.cover-meta-sep { opacity: 0.4; }
+.cover-footer { background: rgba(16,24,40,0.35); padding: 12px 48px; display: flex; align-items: center; justify-content: space-between; }
+.cover-footer__text { font-size: 10px; color: rgba(255,255,255,0.35); }
+
+/* A4 view shell overrides */
+.view-a4 .sec-hd   { margin-bottom: var(--spacing-md); }
+.view-a4 .dash-card { margin-bottom: var(--spacing-md); }
+
+/* A4 Prose */
+.a4-prose { font-size: var(--font-size-b2); line-height: 1.8; color: var(--gray-700); }
+.a4-prose p + p { margin-top: var(--spacing-md); }
+
+/* 모바일 전용 헤더 (데스크톱에서 숨김) */
+.rpt-mobile-header {
+  display: none;
+}
+
+/* ===== Responsive: Mobile (<768px) ===== */
+@media (max-width: 767px) {
+  .rpt-main,
+  .sidebar--collapsed ~ .rpt-main {
+    margin-left: 0;
+  }
+
+  /* 모바일 헤더 표시 */
+  .rpt-mobile-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--white);
+    border-bottom: var(--border-thin) solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .rpt-mobile-header__title {
+    font-size: var(--font-size-b1);
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+  }
+  
+  /* 기존 툴바 숨김 */
+  .rpt-toolbar {
+    display: none !important;
+  }
+}
+
+/* ===== Responsive: Small Mobile (≤480px) ===== */
+@media (max-width: 480px) {
+  .rpt-toolbar {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .view-toggle-btn span:not(.sr-only),
+  .rpt-print-btn span:not(.sr-only) {
+    display: none;
+  }
+  
+  .view-toggle-btn svg,
+  .rpt-print-btn svg {
+    margin: 0;
+  }
+  
+  .rpt-product-badge__text {
+    font-size: var(--font-size-b4);
+  }
+}
+
+/* ===== Print ===== */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { display: block !important; height: auto !important; overflow: visible !important; background: white !important; }
+  .sidebar, .rpt-toolbar { display: none !important; }
+  .rpt-main  { display: block !important; margin-left: 0 !important; height: auto !important; overflow: visible !important; }
+  .view-dash { display: none !important; }
+  .view-a4   { display: block !important; flex: none !important; height: auto !important; overflow: visible !important; background: white !important; }
+  .a4-scroll { padding: 0 !important; }
+  .rpt-page  { width: 210mm !important; height: auto !important; overflow: visible !important; box-shadow: none !important; margin: 0 !important; break-after: page; page-break-after: always; }
+  .rpt-page--cover { height: 297mm !important; }
+  .rpt-page:last-child { break-after: auto !important; page-break-after: auto !important; }
+  .pp-card   { break-inside: avoid; page-break-inside: avoid; }
+  .type-card { break-inside: avoid; page-break-inside: avoid; }
+  .action-card { break-inside: avoid; page-break-inside: avoid; }
+}
+
+/* === audience-shared.css === */
+/* =====================================================================
+   audience-shared.css
+   ListeningMind.AI audience-analysis.css 에서 .mr-summary-box* 만 발췌.
+   ReportPurposeBox 가 사용하는 공통 스타일.
+   ===================================================================== */
+
+.mr-summary-box {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--gray-100);
+  border: var(--border-thin) solid var(--gray-200);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.mr-summary-box--dash { padding: 20px 24px; margin: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.mr-summary-box--insight {
+  background: var(--gray-100);
+  border: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 16px 20px;
+  margin: 0;
+}
+.mr-summary-box--insight .mr-summary-box__title { color: var(--gray-800); }
+.mr-summary-box__title {
+  font-size: var(--font-size-cap); font-weight: var(--font-weight-bold);
+  color: var(--gray-800);
+  letter-spacing: 0.08em; margin-bottom: var(--spacing-xs);
+}
+.mr-summary-box p    { font-size: var(--font-size-b3); line-height: 1.7; }
+.mr-summary-text     { font-size: 14px; line-height: 1.7; }
+.mr-summary-text--sm { font-size: 13px; line-height: 1.7; }
+
+/* A4 view 에서 mr-summary-box 의 radius 보강 (audience-analysis.css 의 .view-a4 override) */
+.view-a4 .mr-summary-box { border-radius: var(--radius-md); margin-bottom: var(--spacing-md); }
+
+/* === report-components.css === */
+/* =====================================================================
+   report-components.css
+   리포트 공용 컴포넌트 — 인사이트 박스 / 바 차트 / 액션 그리드
+   의존: design-system.css, report-shell.css
+   6개 에이전트 공용: audience-analysis, brand-context, market-synthesis,
+                      brand-share, decision-factors, trend-analysis
+   ===================================================================== */
+
+/* ===== Insight Box ===== */
+.insight-box { padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-md); margin-bottom: var(--spacing-lg); }
+.insight-box--primary { background: var(--white); border: var(--border-thin) solid var(--gray-200); }
+.insight-box__title { font-size: var(--font-size-b4); font-weight: var(--font-weight-bold); color: var(--gray-800); margin-bottom: var(--spacing-sm); }
+
+/* ===== Bar Chart ===== */
+.bar-chart { display: flex; flex-direction: column; gap: 7px; }
+.bar-row   { display: flex; align-items: center; gap: var(--spacing-sm); }
+.bar-row__label { width: 240px; font-size: var(--font-size-cap); color: var(--gray-700); flex-shrink: 0; line-height: var(--line-height-snug); display: flex; align-items: center; gap: var(--spacing-sm); }
+.bar-row__track { flex: 1; height: 20px; background: var(--gray-100); border-radius: var(--radius-sm); overflow: hidden; }
+.bar-row__fill {
+  height: 100%; border-radius: var(--radius-sm);
+  background: var(--gray-800);
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: var(--spacing-xs); min-width: var(--spacing-2xl);
+  font-size: var(--font-size-cap); font-weight: var(--font-weight-bold); color: var(--white);
+  transition: width 0.6s ease;
+}
+.bar-row__pct { font-size: var(--font-size-cap); color: var(--gray-500); width: 40px; text-align: right; flex-shrink: 0; }
+
+/* ===== Proportion Block (R2 시안 Z) ===== */
+.propblock { margin-bottom: var(--spacing-md); }
+.propblock__strip {
+  display: flex; height: 36px;
+  border-radius: var(--radius-md); overflow: hidden;
+  gap: 2px; margin-bottom: 14px;
+}
+.propblock__seg {
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--font-size-cap); font-weight: var(--font-weight-bold);
+  color: var(--white); overflow: hidden; white-space: nowrap; padding: 0 6px;
+}
+.propblock__legend {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px;
+}
+.propblock__item {
+  display: flex; align-items: flex-start; gap: 7px; min-height: 34px;
+}
+.propblock__dot {
+  width: 9px; height: 9px; border-radius: 2px;
+  flex-shrink: 0; margin-top: 3px;
+}
+.propblock__label {
+  flex: 1; font-size: var(--font-size-b4); color: var(--gray-700);
+  line-height: var(--line-height-snug);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.propblock__pct {
+  font-size: var(--font-size-b4); font-weight: var(--font-weight-bold);
+  color: var(--gray-700); white-space: nowrap; flex-shrink: 0; padding-top: 1px;
+}
+
+/* ===== Action Grid ===== */
+.action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md); }
+.action-card { background: var(--white); border: var(--border-thin) solid var(--gray-200); border-radius: var(--radius-lg); overflow: hidden; }
+.action-card__header { padding: var(--spacing-md) var(--spacing-xl); display: flex; align-items: center; gap: var(--spacing-sm); border-bottom: var(--border-thin) solid var(--gray-100); }
+.action-dot             { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.action-dot--now        { background: var(--gray-700); }
+.action-dot--future     { background: var(--brand-purple-main); }
+.action-card__title     { font-size: var(--font-size-b2); font-weight: var(--font-weight-bold); }
+.action-card__body      { padding: var(--spacing-lg) var(--spacing-xl); }
+.action-item            { margin-bottom: var(--spacing-md); }
+.action-item:last-child { margin-bottom: 0; }
+.action-item__title     { font-size: var(--font-size-b2); font-weight: var(--font-weight-medium); margin-bottom: var(--spacing-xs); }
+.action-item__desc      { font-size: var(--font-size-b3); line-height: 1.7; color: var(--gray-600); }
+.action-divider         { height: 1px; background: var(--gray-100); margin: var(--spacing-sm) 0; }
+
+/* Dashboard readability overrides */
+.view-dash .action-item__title { font-size: 14px; }
+.view-dash .action-item__desc  { font-size: 13px; }
+.view-dash .bar-row__label     { font-size: var(--font-size-b2); }
+
+/* A4 view overrides */
+.view-a4 .insight-box { margin-bottom: var(--spacing-md); }
+
+/* ===== Responsive: Mobile (≤767px) ===== */
+@media (max-width: 767px) {
+  .action-grid { grid-template-columns: 1fr; }
+  .change-grid { grid-template-columns: 1fr; }
+  .type-grid { grid-template-columns: 1fr; }
+  .br-card-grid { grid-template-columns: 1fr; }
+  .br-card__metrics { grid-template-columns: repeat(3, 1fr); }
+
+  /* bar-chart: 라벨 240px 고정 → grid 2열 (라벨+퍼센트 1행, 트랙 전체 2행) */
+  .bar-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: var(--spacing-sm);
+    row-gap: var(--spacing-2xs);
+    align-items: center;
+  }
+  .bar-row__label { width: auto; grid-column: 1; grid-row: 1; }
+  .bar-row__pct   { width: auto; grid-column: 2; grid-row: 1; text-align: right; }
+  .bar-row__track { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+
+  /* tr-card 모바일 간소화 */
+  .tr-card { padding: var(--spacing-md) var(--spacing-lg); }
+  .tr-card__header { flex-direction: column-reverse; gap: var(--spacing-2xs); }
+  .tr-card__signal { flex-direction: row; align-items: center; align-self: flex-end; gap: 0; }
+  .tr-card__signal .sig { display: none; }
+  .sig-txt { display: inline; }
+
+  /* propblock 모바일: 1열, 블록 높이 증가 */
+  .propblock__strip { height: 44px; }
+  .propblock__legend { grid-template-columns: 1fr; }
+  .propblock__item { min-height: 28px; }
+}
+
+/* ===== 데이터 부족 안내 (Report 패밀리 DATA_INSUFFICIENT) ===== */
+.pipeline-nodata {
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--spacing-md); max-width: 460px; width: 100%;
+  padding: 0 var(--spacing-2xl); text-align: center;
+  margin: 0 auto var(--spacing-6xl);
+}
+.pipeline-nodata__icon {
+  width: var(--spacing-6xl); height: var(--spacing-6xl); border-radius: var(--radius-full);
+  background: var(--gray-100);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--spacing-xs);
+}
+.pipeline-nodata__title {
+  font-size: var(--font-size-headline5); font-weight: var(--font-weight-bold); color: var(--gray-900);
+  margin: 0; line-height: var(--line-height-tight);
+}
+.pipeline-nodata__desc {
+  font-size: var(--font-size-b2); color: var(--gray-500); line-height: var(--line-height-normal); margin: 0;
+}
+.pipeline-nodata__desc strong { color: var(--gray-700); font-weight: var(--font-weight-semibold); }
+.pipeline-nodata__hint {
+  background: var(--gray-50); border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-lg); padding: var(--spacing-md) var(--spacing-xl);
+  width: 100%; box-sizing: border-box; text-align: left;
+}
+.pipeline-nodata__hint-title {
+  font-size: var(--font-size-cap); font-weight: var(--font-weight-semibold); color: var(--gray-400);
+  letter-spacing: .04em; text-transform: uppercase; margin-bottom: var(--spacing-sm);
+}
+.pipeline-nodata__hint-row {
+  display: flex; align-items: center; gap: var(--spacing-sm);
+  font-size: var(--font-size-b3); margin-bottom: var(--spacing-sm);
+}
+.pipeline-nodata__hint-row:last-child { margin-bottom: 0; }
+.pipeline-nodata__badge--before {
+  padding: var(--spacing-2xs) var(--spacing-sm); border-radius: var(--radius-sm);
+  background: var(--gray-100); color: var(--gray-500);
+  font-size: var(--font-size-b4);
+}
+.pipeline-nodata__badge--after {
+  padding: var(--spacing-2xs) var(--spacing-sm); border-radius: var(--radius-sm);
+  background: var(--gray-100); color: var(--gray-800);
+  font-size: var(--font-size-b4); font-weight: var(--font-weight-semibold);
+}
+.pipeline-nodata__arrow { color: var(--gray-400); font-size: var(--font-size-b3); flex-shrink: 0; }
+.pipeline-nodata > .btn { margin-top: var(--spacing-lg); }
+
+/* === customer-analysis.css === */
+/*
+   customer-analysis.css
+   원본: listeningmind-ai-design/pages/agents/audience-analysis/run.html <style> 블록 (페르소나 카드)
+        + listeningmind-ai-design/styles/components/report-components.css:500-512 (.persona-card 컨테이너·번호)
+   의존: design-tokens.css (CSS 변수), audience-analysis.css (dash-* / rpt-* / cover-* 공통 레이아웃)
+
+   페르소나 카드 구조:
+     head (번호 · 이름 · 메타)
+     body × 3 (① WHO · ② KBF · ③ 종합결론 = 인사이트 + 근거 키워드)
+   세 묶음 모두 동일 클래스 .persona-card__body — 관리 일원화
+*/
+
+/* 페르소나 카드 컨테이너 — dash-card 베이스 위에 padding 분리 */
+.persona-card { padding: var(--spacing-xl); border-bottom: 1px solid var(--gray-100); }
+.persona-card:first-child { padding-top: var(--spacing-lg); }
+.persona-card:last-child { border-bottom: none; }
+
+.persona-card__head { padding: 0; border: none; }
+.persona-card__body { margin-top: var(--spacing-lg); margin-left: var(--spacing-5xl); padding-left: var(--spacing-sm); }
+/* 항목 간격은 페르소나 padding이 담당 → 컨테이너 gap 제거 */
+.persona-card .dash-card__body { gap: 0; }
+
+.persona-card__top { display: flex; gap: var(--spacing-lg); align-items: flex-start; }
+/* 카드 번호 (01, 02 ...) — 원본: report-components.css:506-508 */
+.persona-card__num { font-size: 28px; font-weight: 900; color: var(--gray-200); line-height: 1; flex-shrink: 0; min-width: 40px; text-align: right; letter-spacing: -0.02em; }
+/* 카드 헤더 메인 영역 (제목 + 메타) — 원본: report-components.css:510-512 */
+.persona-card__topmain { flex: 1; min-width: 0; }
+
+.persona-card__titlerow { display: flex; align-items: center; gap: var(--spacing-sm); flex-wrap: wrap; min-height: 28px; }
+.persona-card__name { font-size: var(--font-size-b1); font-weight: 700; color: var(--gray-900); line-height: 1.35; }
+.persona-relbadge { font-size: var(--font-size-cap); font-weight: 600; color: var(--brand-magenta-darker); background: var(--brand-magenta-lightest); border-radius: var(--radius-sm); padding: 2px 7px; }
+.persona-card__meta { margin-top: var(--spacing-xs); display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-lg); font-size: var(--font-size-b4); color: var(--gray-600); }
+.persona-card__meta b { color: var(--gray-800); font-weight: 600; }
+
+/* A4 뷰: 카드 분해 후 head 간격으로 카드 구분 */
+.view-a4 .persona-card__top { margin-top: var(--spacing-6xl); }
+
+.persona-section-desc { font-size: var(--font-size-b4); color: var(--gray-500); line-height: 1.5; margin: 0; padding: var(--spacing-md) var(--spacing-xl) 0; }
+
+/* 소제목 — 세 묶음 동일. ③ 묶음 내부 두 번째 subhead만 추가 간격 */
+.persona-subhead { font-size: var(--font-size-b4); font-weight: 700; color: var(--gray-500); margin: 0 0 var(--spacing-sm); display: flex; align-items: center; gap: var(--spacing-sm); }
+.persona-subhead__badge { font-size: 10px; font-weight: 600; color: var(--gray-500); background: var(--gray-100); border-radius: var(--radius-sm); padding: 1px 6px; letter-spacing: 0.02em; }
+.persona-insight + .persona-subhead { margin-top: var(--spacing-lg); }
+
+/* ① WHO — 박스 안에 [설명 + fields(하위 근거)] */
+.persona-who { background: var(--gray-50); border-radius: var(--radius-md); padding: var(--spacing-md) 14px; }
+.persona-who__text { font-size: var(--font-size-b4); color: var(--gray-800); line-height: 1.6; }
+.persona-fields { margin-top: var(--spacing-md); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-sm); }
+.persona-field { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: var(--spacing-md); }
+.persona-field__label { font-size: var(--font-size-cap); font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: var(--spacing-xs); }
+.persona-field__val { font-size: var(--font-size-b4); color: var(--gray-800); line-height: 1.5; }
+
+/* ② KBF — factor 제목 + 키워드 chip 배열 */
+.persona-kbf { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.persona-kbf__row { background: var(--gray-50); border-radius: var(--radius-md); padding: var(--spacing-md) 13px; }
+.persona-kbf__factor { font-size: var(--font-size-b3); font-weight: 700; color: var(--gray-900); margin-bottom: var(--spacing-xs); }
+.persona-kbf__kws { display: flex; flex-wrap: wrap; gap: 5px; }
+.persona-kbf__kw { font-size: var(--font-size-cap); padding: 2px 7px; border-radius: var(--radius-sm); background: #fff; color: var(--gray-600); border: 1px solid var(--gray-200); }
+
+/* ③ 종합 결론 — insight 박스 (label + text) + 근거 키워드 chip */
+.persona-insight { border-left: 3px solid var(--brand-purple-main); background: var(--brand-purple-lightest); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: var(--spacing-md) 14px; }
+.persona-insight__label { font-size: var(--font-size-cap); font-weight: 700; color: var(--brand-purple-darker); margin-bottom: var(--spacing-xs); }
+.persona-insight__text { font-size: var(--font-size-b3); color: var(--gray-800); line-height: 1.55; }
+.persona-ev-note { font-size: var(--font-size-cap); font-weight: 400; color: var(--gray-400); margin-left: auto; }
+.persona-ev { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+.persona-ev__item { font-size: var(--font-size-cap); padding: 3px 9px; border-radius: var(--radius-sm); background: var(--gray-50); color: var(--gray-700); border: 1px solid var(--gray-200); display: inline-flex; gap: var(--spacing-sm); align-items: baseline; }
+.persona-ev__vol { font-size: 10px; color: var(--brand-purple-main); font-weight: 700; }
+
+@media (max-width: 640px) {
+  .persona-fields { grid-template-columns: 1fr; }
+  .persona-card__top { gap: var(--spacing-md); }
+  .persona-card__num { font-size: 20px; min-width: 28px; }
+  .persona-card__body { margin-left: 0; padding-left: 0; }
+}
+
+/* ───────────────────────────────────────────────
+   실행 제안 패널 — 액션 카드 (rpt-act-card)
+   원본: listeningmind-ai-design/styles/components/report-components.css:155-171
+   ─────────────────────────────────────────────── */
+.rpt-act-list { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.rpt-act-card { border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 13px 15px; background: #fff; }
+.rpt-act-card__title { font-size: var(--font-size-b3); font-weight: 700; color: var(--gray-900); margin-bottom: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-sm); }
+.rpt-act-card__body { font-size: var(--font-size-b3); color: var(--gray-700); line-height: 1.55; }
+.rpt-act-empty { color: var(--gray-400); font-size: 12px; padding: var(--spacing-md); }
+
+/* action-dot 디자인 원본 크기로 정렬 (8px) — ListeningMind.AI 기본 10px 보다 작음 */
+.rpt-act-card .action-dot { width: 8px; height: 8px; }
+/* future 도트 색상 — 디자인은 회색 (gray-400) 이지만 ListeningMind.AI 는 보라색 유지 가능
+   디자인 기준: .action-dot--future { background: var(--gray-400); } */
+.rpt-act-card .action-dot--future { background: var(--gray-400); }
+/* query-opportunity 확장: #1958 ④ 세부 인사이트 카드 (총평/실행과 구분되는 마젠타 점) */
+.rpt-act-card .action-dot--insight { background: var(--brand-magenta-main); }
+/* evidence 캡 밖 키워드 안내 칩 */
+.persona-ev__more { color: var(--gray-500); font-style: normal; }
+
+/* 그룹 검색량 뱃지 마우스오버 툴팁 — 전체 member 키워드+검색량.
+   본문은 10행 높이로 고정, 초과분은 스크롤. 우상단 X 로 닫기(JS). */
+.persona-card__volbadge { position: relative; cursor: pointer; }
+.persona-card__volbadge .volbadge-tip {
+  display: none; position: absolute; top: 100%; left: 0; z-index: 30;
+  margin-top: 6px; min-width: 240px; max-width: 360px;
+  background: #fff; border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm); box-shadow: 0 6px 20px rgba(0,0,0,.14);
+  text-align: left; cursor: default; overflow: hidden;
+}
+/* 목록은 클릭으로 연다(tip-open). 마우스오버 시엔 native title 힌트만 뜬다. */
+.persona-card__volbadge.tip-open .volbadge-tip { display: block; }
+.volbadge-tip__head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--gray-100);
+  position: sticky; top: 0; background: #fff;
+}
+.volbadge-tip__title { font-size: 11px; font-weight: 700; color: var(--gray-900); }
+.volbadge-tip__close {
+  border: 0; background: transparent; color: var(--gray-500);
+  font-size: 16px; line-height: 1; cursor: pointer; padding: 0 2px; border-radius: 4px;
+}
+.volbadge-tip__close:hover { color: var(--gray-900); background: var(--gray-100); }
+/* 본문: 10행 높이(행 약 22px)로 고정, 초과분 스크롤.
+   span 은 기본 inline 이라 max-height 가 안 먹으므로 block 필수. */
+.volbadge-tip__body { display: block; max-height: 220px; overflow-y: auto; padding: 4px 0; }
+.volbadge-tip__row {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 3px 12px; font-size: 11px; font-weight: 500; white-space: nowrap;
+}
+.volbadge-tip__kw { color: var(--gray-700); }
+.volbadge-tip__vol { color: var(--brand-purple-main); font-variant-numeric: tabular-nums; }
+/* 인쇄(A4)에서는 호버가 무의미하므로 툴팁 숨김 */
+@media print { .persona-card__volbadge .volbadge-tip { display: none !important; } }
+
+/* === total-overview.css === */
+/* =====================================================================
+   total-overview.css
+   total-report 엄브렐러 전용 스킨 — 다른 finder CSS 위에 얹힌다(overlay.css 직전).
+   담당: 통합 커버(.tot-cover) · 상단 4탭 nav(.tot-tabnav) · 외곽 탭 패널(.tot-panel)
+        · 탭 1 통합 요약의 6개 교차 인사이트 모듈(.ti-*).
+   설계: design-tokens.css 의 변수만 사용(하드코딩 hex 0 · 라이트 전용 — finder 본문과 톤 일치).
+   finder 본문(.dash-card / .persona-card / .flow-* / .cl-*)은 각 finder CSS가
+   그대로 스타일하므로 여기서 건드리지 않는다.
+   ===================================================================== */
+
+/* 탭별 강조색 — WHO(cluster)·WHAT(query)·HOW(path) 삼분할을 shell 팔레트로 근사 */
+.tot-tab--t, .tot-panel--t { --tot-accent: var(--gray-800); --tot-wash: var(--gray-100); }
+.tot-tab--q, .tot-panel--q { --tot-accent: var(--brand-purple-main); --tot-wash: var(--brand-purple-lighter); }
+.tot-tab--p, .tot-panel--p { --tot-accent: var(--brand-coral-main); --tot-wash: var(--brand-coral-lightest); }
+.tot-tab--c, .tot-panel--c { --tot-accent: var(--success-main); --tot-wash: var(--success-light); }
+
+/* ===== 통합 커버 ===== */
+.tot-cover {
+  background: linear-gradient(135deg, var(--brand-purple-lighter) 0%, var(--white) 62%);
+  border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-3xl) var(--spacing-3xl) var(--spacing-2xl);
+  margin-bottom: var(--spacing-lg);
+}
+.tot-cover__eyebrow {
+  font-size: var(--font-size-b4); font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-purple-darker);
+}
+.tot-cover__title {
+  font-size: var(--font-size-headline2); font-weight: var(--font-weight-black);
+  letter-spacing: -0.02em; color: var(--gray-900); margin-top: var(--spacing-md);
+  line-height: var(--line-height-snug);
+}
+.tot-cover__cat {
+  display: inline-block; margin-top: var(--spacing-md);
+  font-size: var(--font-size-b1); font-weight: var(--font-weight-bold);
+  color: var(--brand-purple-main); background: var(--brand-purple-lightest);
+  border-radius: var(--radius-md); padding: var(--spacing-xs) var(--spacing-md);
+}
+.tot-cover__meta {
+  margin-top: var(--spacing-lg); font-size: var(--font-size-b3); color: var(--gray-500);
+  display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-lg);
+}
+.tot-cover__summary {
+  margin-top: var(--spacing-xl); background: var(--white);
+  border: var(--border-thin) solid var(--gray-200);
+  border-left: var(--border-extra-thick) solid var(--brand-purple-main);
+  border-radius: var(--radius-md); padding: var(--spacing-lg) var(--spacing-xl);
+}
+.tot-cover__summary-t {
+  font-size: var(--font-size-b4); font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-purple-darker);
+}
+.tot-cover__summary p {
+  margin-top: var(--spacing-sm); color: var(--gray-700);
+  font-size: var(--font-size-b2); line-height: var(--line-height-normal);
+}
+
+/* ===== 상단 4탭 nav ===== */
+.tot-tabnav {
+  position: sticky; top: 0; z-index: 70;
+  display: flex; gap: var(--spacing-sm);
+  margin: 0 0 var(--spacing-lg);
+  padding: var(--spacing-sm);
+  background: var(--white);
+  border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto; scrollbar-width: none;
+}
+.tot-tabnav::-webkit-scrollbar { display: none; }
+.tot-tab {
+  flex: 1 1 auto; min-width: 132px;
+  display: flex; flex-direction: column; gap: 2px; align-items: center;
+  border: none; background: transparent; cursor: pointer;
+  font-family: inherit; font-weight: var(--font-weight-bold); font-size: var(--font-size-b2);
+  color: var(--gray-600); padding: var(--spacing-md) var(--spacing-md);
+  border-radius: var(--radius-md); white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.tot-tab__slug {
+  font-size: var(--font-size-cap); font-weight: var(--font-weight-medium); color: var(--gray-400);
+}
+.tot-tab:hover { background: var(--gray-100); }
+.tot-tab.is-active { background: var(--tot-wash); color: var(--tot-accent); }
+.tot-tab.is-active .tot-tab__slug { color: inherit; opacity: 0.75; }
+
+/* ===== 외곽 탭 패널 ===== */
+.tot-panel { display: none; }
+.tot-panel.is-active { display: block; animation: totFade 0.25s ease; }
+@keyframes totFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.tot-panel__head {
+  display: flex; align-items: center; gap: var(--spacing-md);
+  margin: var(--spacing-xs) 0 var(--spacing-lg);
+}
+.tot-panel__k {
+  flex: 0 0 auto; font-size: var(--font-size-b4); font-weight: var(--font-weight-bold);
+  color: var(--white); background: var(--tot-accent);
+  padding: var(--spacing-2xs) var(--spacing-sm); border-radius: var(--radius-sm);
+}
+.tot-panel__title { font-size: var(--font-size-headline5); font-weight: var(--font-weight-extrabold); color: var(--gray-900); }
+.tot-panel__sub { margin-left: auto; font-size: var(--font-size-b3); color: var(--gray-500); text-align: right; }
+
+/* finder 내부 서브탭(.dash-tabs)은 외곽 4탭 아래에 놓이므로 sticky 를 해제 */
+.tot-panel .dash-tabs { position: static; margin-top: 0; }
+
+/* ===== no-data 탭 ===== */
+.tot-nodata .dash-card__body { color: var(--gray-500); text-align: center; padding: var(--spacing-4xl) var(--spacing-xl); }
+
+
+/* =====================================================================
+   탭 1 — 통합 요약: 6개 교차 인사이트 모듈
+   ===================================================================== */
+
+/* ---- 시맨틱 색 토큰 레이어(mock semantics → shell tokens) ----
+   대시보드(.tot-panel--t)와 A4(.ti-scope) 양쪽에 스코프. 전부 design-token 참조. */
+.tot-panel--t, .ti-scope {
+  --ti-who: var(--success-main);        --ti-who-wash: var(--success-light);
+  --ti-what: var(--brand-purple-main);  --ti-what-wash: var(--brand-purple-lighter);
+  --ti-how: var(--brand-coral-main);    --ti-how-wash: var(--brand-coral-lightest);
+  --ti-good: var(--success-main);       --ti-good-dark: var(--success-dark);  --ti-good-wash: var(--success-light);
+  --ti-bad: var(--error-main);          --ti-bad-dark: var(--error-dark);     --ti-bad-wash: var(--error-lightest);
+  --ti-warn: var(--warning-main);       --ti-warn-dark: var(--warning-dark);  --ti-warn-wash: var(--warning-lighter);
+  --ti-hub: var(--brand-violet-main);   --ti-hub-dark: var(--brand-violet-darker); --ti-hub-wash: var(--brand-violet-lightest);
+}
+
+.ti-lede {
+  color: var(--gray-700); font-size: var(--font-size-b2);
+  line-height: var(--line-height-normal); max-width: 78ch;
+  margin: 0 0 var(--spacing-lg);
+}
+.ti-lede strong { color: var(--brand-purple-darker); }
+
+/* 읽는 법 박스 */
+.ti-readguide {
+  background: var(--brand-purple-lightest);
+  border: var(--border-thin) solid var(--gray-200);
+  border-left: var(--border-extra-thick) solid var(--brand-purple-main);
+  border-radius: var(--radius-md); padding: var(--spacing-lg) var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+}
+.ti-readguide__t {
+  font-size: var(--font-size-b3); font-weight: var(--font-weight-bold);
+  color: var(--brand-purple-darker); margin-bottom: var(--spacing-sm);
+}
+.ti-readguide__list { display: grid; gap: var(--spacing-xs); font-size: var(--font-size-b3); color: var(--gray-700); }
+.ti-readguide__list strong { color: var(--gray-900); }
+
+/* recap 스트립 */
+.ti-recap { display: grid; gap: var(--spacing-md); grid-template-columns: 1fr; margin-bottom: var(--spacing-lg); }
+@media (min-width: 720px) { .ti-recap { grid-template-columns: repeat(3, 1fr); } }
+.ti-rc {
+  border: var(--border-thin) solid var(--gray-200);
+  border-left: var(--border-thick) solid var(--rc-c, var(--gray-400));
+  border-radius: var(--radius-md); background: var(--white);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+.ti-rc--q { --rc-c: var(--ti-what); } .ti-rc--p { --rc-c: var(--ti-how); } .ti-rc--c { --rc-c: var(--ti-who); }
+.ti-rc__h { font-size: var(--font-size-b4); font-weight: var(--font-weight-bold); letter-spacing: 0.03em; color: var(--rc-c); }
+.ti-rc__v { font-size: var(--font-size-b3); color: var(--gray-700); margin-top: var(--spacing-xs); }
+.ti-rc__v strong { color: var(--gray-900); }
+
+/* 통합 요약 박스 */
+.ti-overview {
+  background: var(--white); border: var(--border-thin) solid var(--gray-200);
+  border-left: var(--border-extra-thick) solid var(--brand-purple-main);
+  border-radius: var(--radius-md); padding: var(--spacing-lg) var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+.ti-overview__t {
+  font-size: var(--font-size-b4); font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-purple-darker);
+}
+.ti-overview p { margin: var(--spacing-sm) 0 0; color: var(--gray-700); font-size: var(--font-size-b2); line-height: var(--line-height-normal); }
+
+.ti-modules { display: grid; gap: var(--spacing-lg); }
+
+/* ---- 모듈 카드 ---- */
+.ti-mod {
+  background: var(--white); border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden;
+}
+.ti-mod__sum { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-lg) var(--spacing-xl); }
+.ti-mod__sum::-webkit-details-marker { display: none; }
+.ti-mod__hd { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-sm); }
+.ti-mod__mn {
+  flex: 0 0 auto; font-size: var(--font-size-b4); font-weight: var(--font-weight-bold);
+  color: var(--white); background: var(--brand-purple-main); border-radius: var(--radius-sm);
+  padding: var(--spacing-2xs) var(--spacing-sm);
+}
+.ti-mod__ttl h3 { font-size: var(--font-size-b1); font-weight: var(--font-weight-extrabold); color: var(--gray-900); }
+.ti-mod__der { font-size: var(--font-size-b4); color: var(--gray-500); margin-top: 2px; }
+.ti-mod__chev { margin-left: auto; color: var(--gray-400); transition: transform var(--transition-base); }
+.ti-mod[open] .ti-mod__chev { transform: rotate(90deg); }
+.ti-mod__body { padding: 0 var(--spacing-xl) var(--spacing-xl); }
+
+/* '쉽게 말하면' 마이크로카피 */
+.ti-plain {
+  font-size: var(--font-size-b3); color: var(--gray-700);
+  background: var(--gray-50); border: var(--border-thin) dashed var(--gray-300);
+  border-radius: var(--radius-md); padding: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+.ti-plain strong { color: var(--brand-purple-darker); font-weight: var(--font-weight-bold); }
+
+/* LLM 노트 / 정직성 캐비앗 */
+.ti-note, .ti-cellnote { font-size: var(--font-size-b3); color: var(--gray-700); line-height: var(--line-height-normal); }
+.ti-note { border-left: var(--border-thick) solid var(--ti-hub); padding-left: var(--spacing-md); margin-top: var(--spacing-sm); }
+.ti-note__lb, .ti-cellnote__lb { font-weight: var(--font-weight-bold); color: var(--ti-hub-dark); }
+.ti-cellnotes { display: grid; gap: var(--spacing-xs); margin-top: var(--spacing-md); }
+.ti-cellnote { border-left: var(--border-default) solid var(--gray-300); padding-left: var(--spacing-sm); }
+.ti-honest {
+  margin-top: var(--spacing-md); font-size: var(--font-size-b3); color: var(--gray-700);
+  background: var(--success-light); border: var(--border-thin) solid color-mix(in srgb, var(--success-main) 25%, var(--gray-200));
+  border-radius: var(--radius-md); padding: var(--spacing-sm) var(--spacing-md);
+}
+.ti-honest__lb { font-weight: var(--font-weight-bold); color: var(--success-dark); text-transform: uppercase; font-size: var(--font-size-cap); letter-spacing: 0.03em; }
+
+/* ---- 공용 바+배지 프리미티브 ---- */
+.ti-rows { display: grid; gap: var(--spacing-sm); }
+.ti-row { display: grid; grid-template-columns: 168px 1fr auto; gap: var(--spacing-md); align-items: center; font-size: var(--font-size-b3); }
+@media (max-width: 620px) { .ti-row { grid-template-columns: 1fr; gap: var(--spacing-2xs); } }
+.ti-row__lbl { font-weight: var(--font-weight-semibold); color: var(--gray-900); }
+.ti-row__lbl small { display: block; color: var(--gray-500); font-weight: var(--font-weight-regular); font-size: var(--font-size-b4); }
+.ti-row__right { min-width: 72px; text-align: right; }
+.ti-row__val { font-variant-numeric: tabular-nums; color: var(--gray-600); font-size: var(--font-size-b4); }
+
+.ti-bar { height: 10px; border-radius: var(--radius-sm); background: var(--gray-100); overflow: hidden; position: relative; }
+.ti-bar__fill { display: block; height: 100%; border-radius: var(--radius-sm); background: var(--ti-what); }
+.ti-bar__fill--who { background: var(--ti-who); }
+.ti-bar__fill--what { background: var(--ti-what); }
+.ti-bar__fill--how { background: var(--ti-how); }
+.ti-bar__fill--good { background: var(--ti-good); }
+.ti-bar__fill--bad { background: var(--ti-bad); }
+.ti-bar__fill--warn { background: var(--ti-warn); }
+.ti-bar__fill--hub { background: var(--ti-hub); }
+.ti-bar__fill--na { background: var(--gray-300); }
+
+.ti-badge {
+  font-size: var(--font-size-cap); font-weight: var(--font-weight-bold);
+  padding: var(--spacing-2xs) var(--spacing-sm); border-radius: var(--radius-full);
+  white-space: nowrap; display: inline-block;
+}
+.ti-badge--anchor, .ti-badge--good { color: var(--white); background: var(--ti-good); }
+.ti-badge--bad { color: var(--white); background: var(--ti-bad); }
+.ti-badge--half, .ti-badge--warn { color: var(--ti-warn-dark); background: var(--ti-warn-wash); border: var(--border-thin) solid color-mix(in srgb, var(--ti-warn) 45%, transparent); }
+.ti-badge--biased, .ti-badge--muted { color: var(--gray-600); background: var(--gray-100); border: var(--border-thin) solid var(--gray-300); }
+.ti-badge--hub { color: var(--white); background: var(--ti-hub); }
+
+/* ---- M1 커버리지 갭 (UpSet) ---- */
+.ti-upset { display: grid; gap: var(--spacing-sm); }
+.ti-up { display: grid; grid-template-columns: 76px 1fr auto; gap: var(--spacing-md); align-items: center; }
+.ti-up__set { display: flex; gap: 3px; }
+.ti-dot { width: 14px; height: 14px; border-radius: var(--radius-sm); border: var(--border-default) solid var(--gray-300); background: var(--gray-100); }
+.ti-dot--q.is-on { background: var(--ti-what); border-color: var(--ti-what); }
+.ti-dot--p.is-on { background: var(--ti-how); border-color: var(--ti-how); }
+.ti-dot--c.is-on { background: var(--ti-who); border-color: var(--ti-who); }
+.ti-up__val { text-align: right; font-variant-numeric: tabular-nums; color: var(--gray-600); font-size: var(--font-size-b4); }
+.ti-covmeter { margin-top: var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-md); font-size: var(--font-size-b3); color: var(--gray-700); }
+.ti-covmeter__track { flex: 1; height: 9px; border-radius: var(--radius-sm); background: var(--gray-100); overflow: hidden; }
+.ti-covmeter__track > i { display: block; height: 100%; background: var(--ti-who); }
+.ti-covmeter__n { font-variant-numeric: tabular-nums; color: var(--success-dark); }
+.ti-gaps { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-top: var(--spacing-md); }
+.ti-gapchip {
+  font-size: var(--font-size-b4); padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-md); background: var(--error-lightest);
+  border: var(--border-thin) solid color-mix(in srgb, var(--error-main) 22%, var(--gray-200));
+  color: var(--gray-700);
+}
+.ti-gapchip b { color: var(--gray-900); }
+.ti-gapchip__lb { color: var(--gray-500); }
+.ti-chip__trend { color: var(--warning-dark); font-weight: var(--font-weight-bold); margin-left: var(--spacing-2xs); }
+
+/* ---- M2 허브 역할 불일치 ---- */
+.ti-hub { display: grid; gap: var(--spacing-md); }
+.ti-hubrow {
+  display: grid; grid-template-columns: 168px 1fr auto; gap: var(--spacing-md); align-items: center;
+  border: var(--border-thin) solid var(--gray-200); border-radius: var(--radius-md);
+  padding: var(--spacing-md) var(--spacing-lg); background: var(--white);
+}
+@media (max-width: 640px) { .ti-hubrow { grid-template-columns: 1fr; } }
+.ti-hubrow__head { display: flex; flex-direction: column; gap: var(--spacing-2xs); align-items: flex-start; }
+.ti-hubrow__kw { font-weight: var(--font-weight-bold); color: var(--gray-900); font-size: var(--font-size-b2); }
+.ti-hubrow__weak { display: block; font-size: var(--font-size-b4); color: var(--warning-dark); font-weight: var(--font-weight-regular); }
+.ti-hubrow__val { font-size: var(--font-size-b4); color: var(--gray-500); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ti-hubrow__rx { grid-column: 1 / -1; font-size: var(--font-size-b3); color: var(--gray-700); border-left: var(--border-thick) solid var(--ti-hub); padding-left: var(--spacing-md); }
+.ti-gauges { display: grid; gap: var(--spacing-2xs); }
+.ti-axis { display: grid; grid-template-columns: 44px 1fr auto; gap: var(--spacing-sm); align-items: center; font-size: var(--font-size-b4); color: var(--gray-500); }
+.ti-axis__lb { white-space: nowrap; }
+.ti-axis .ti-bar { height: 7px; }
+.ti-axis__na { font-size: var(--font-size-cap); color: var(--gray-400); }
+
+/* ---- M3 페르소나 × 여정 매트릭스 ---- */
+.ti-mx { overflow-x: auto; }
+.ti-mxgrid { display: grid; gap: var(--spacing-xs); min-width: 560px; font-size: var(--font-size-b3); }
+.ti-mxh { font-weight: var(--font-weight-bold); color: var(--gray-500); font-size: var(--font-size-b4); text-transform: uppercase; padding: var(--spacing-xs) var(--spacing-sm); text-align: center; }
+.ti-mxh--p { text-align: left; }
+.ti-mxr { font-weight: var(--font-weight-semibold); color: var(--gray-900); padding: var(--spacing-sm); background: var(--gray-100); border-radius: var(--radius-sm); display: flex; align-items: center; gap: var(--spacing-xs); flex-wrap: wrap; }
+.ti-cell { border-radius: var(--radius-sm); padding: var(--spacing-sm); text-align: center; font-variant-numeric: tabular-nums; color: var(--gray-900); border: var(--border-thin) solid transparent; min-width: 0; }
+.ti-cell__vol { font-weight: var(--font-weight-semibold); }
+.ti-cell__kw { font-size: var(--font-size-cap); color: var(--gray-600); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ti-cell--empty { color: var(--gray-400); background: var(--gray-50); }
+.ti-cell--gap {
+  background: repeating-linear-gradient(45deg, var(--gray-100), var(--gray-100) 5px, transparent 5px, transparent 10px);
+  border: var(--border-default) dashed var(--ti-bad); color: var(--ti-bad-dark); font-weight: var(--font-weight-bold);
+  display: flex; align-items: center; justify-content: center;
+}
+.ti-cell--slope { display: flex; align-items: center; justify-content: center; }
+.ti-spark { display: block; }
+.ti-heat-legend { display: flex; gap: var(--spacing-lg); flex-wrap: wrap; margin-top: var(--spacing-md); font-size: var(--font-size-b4); color: var(--gray-500); }
+.ti-heat-sw { width: 12px; height: 12px; border-radius: var(--radius-sm); display: inline-block; margin-right: var(--spacing-xs); vertical-align: -2px; background: color-mix(in srgb, var(--ti-what) 45%, var(--white)); }
+.ti-heat-sw--gap { background: transparent; border: var(--border-default) dashed var(--ti-bad); }
+
+/* ---- M5 전환 회랑 표 ---- */
+.ti-tw { overflow-x: auto; }
+.ti-table { border-collapse: collapse; width: 100%; font-size: var(--font-size-b3); min-width: 480px; }
+.ti-table th, .ti-table td { text-align: left; padding: var(--spacing-sm) var(--spacing-md); border-bottom: var(--border-thin) solid var(--gray-200); }
+.ti-table thead th { font-size: var(--font-size-b4); text-transform: uppercase; letter-spacing: 0.03em; color: var(--gray-500); background: var(--gray-100); }
+.ti-linkkw { font-weight: var(--font-weight-semibold); color: var(--gray-900); }
+.ti-num { font-variant-numeric: tabular-nums; }
+.ti-dir { font-weight: var(--font-weight-bold); white-space: nowrap; }
+.ti-dir--fwd { color: var(--success-dark); }
+.ti-dir--rev { color: var(--error-dark); }
+.ti-dir--none { color: var(--gray-500); }
+
+/* ---- M6 우선순위 백로그 (칸반) ---- */
+.ti-kpis { display: flex; gap: var(--spacing-md); flex-wrap: wrap; margin-bottom: var(--spacing-lg); }
+.ti-kpi { flex: 1; min-width: 150px; background: var(--gray-100); border: var(--border-thin) solid var(--gray-200); border-radius: var(--radius-md); padding: var(--spacing-md) var(--spacing-lg); }
+.ti-kpi__n { font-size: var(--font-size-headline3); font-weight: var(--font-weight-extrabold); font-variant-numeric: tabular-nums; }
+.ti-kpi__n--bad { color: var(--ti-bad-dark); }
+.ti-kpi__n--hub { color: var(--ti-hub-dark); }
+.ti-kpi__n--good { color: var(--success-dark); }
+.ti-kpi__l { font-size: var(--font-size-b4); color: var(--gray-500); margin-top: 2px; }
+.ti-kan { display: grid; gap: var(--spacing-md); }
+@media (min-width: 760px) { .ti-kan { grid-template-columns: repeat(3, 1fr); } }
+.ti-col__ch { font-size: var(--font-size-b4); font-weight: var(--font-weight-extrabold); letter-spacing: 0.03em; text-transform: uppercase; padding: var(--spacing-xs) var(--spacing-md); border-radius: var(--radius-sm); display: inline-block; margin-bottom: var(--spacing-sm); }
+.ti-col--now .ti-col__ch { color: var(--white); background: var(--ti-good); }
+.ti-col--next .ti-col__ch { color: var(--white); background: var(--brand-purple-main); }
+.ti-col--later .ti-col__ch { color: var(--ti-hub-dark); background: var(--ti-hub-wash); border: var(--border-thin) solid color-mix(in srgb, var(--ti-hub) 35%, transparent); }
+.ti-task { border: var(--border-thin) solid var(--gray-200); border-radius: var(--radius-md); padding: var(--spacing-md); background: var(--white); margin-bottom: var(--spacing-sm); }
+.ti-task__tt { font-weight: var(--font-weight-bold); color: var(--gray-900); font-size: var(--font-size-b3); }
+.ti-task__body { font-size: var(--font-size-b4); color: var(--gray-600); margin-top: var(--spacing-2xs); }
+.ti-task__sc { display: flex; align-items: center; gap: var(--spacing-sm); margin: var(--spacing-sm) 0 var(--spacing-xs); }
+.ti-task__num { font-weight: var(--font-weight-extrabold); font-variant-numeric: tabular-nums; font-size: var(--font-size-b1); color: var(--gray-900); }
+.ti-stack { display: flex; height: 8px; border-radius: var(--radius-sm); overflow: hidden; flex: 1; background: var(--gray-100); }
+.ti-stack__seg { display: block; height: 100%; }
+.ti-stack__seg--vol { background: var(--ti-what); }
+.ti-stack__seg--int { background: var(--brand-violet-main); }
+.ti-stack__seg--mom { background: var(--ti-good); }
+.ti-stack__seg--str { background: var(--ti-warn); }
+.ti-stack__seg--leak { background: var(--ti-bad); }
+.ti-task__chips { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin-top: var(--spacing-xs); }
+.ti-kc { font-size: var(--font-size-b4); background: var(--gray-100); border: var(--border-thin) solid var(--gray-200); border-radius: var(--radius-sm); padding: 2px var(--spacing-sm); color: var(--gray-700); }
+.ti-task__src { font-size: var(--font-size-cap); color: var(--gray-500); margin-top: var(--spacing-xs); }
+.ti-stack-legend, .ti-leak-legend { font-size: var(--font-size-b4); color: var(--gray-500); }
+.ti-stack-legend { display: flex; gap: var(--spacing-lg); flex-wrap: wrap; margin-top: var(--spacing-md); }
+.ti-stack-legend i { width: 10px; height: 10px; border-radius: var(--radius-sm); display: inline-block; margin-right: var(--spacing-xs); vertical-align: -1px; }
+.ti-leak-legend { margin-top: var(--spacing-md); padding: var(--spacing-sm) var(--spacing-md); background: var(--gray-100); border-radius: var(--radius-md); line-height: var(--line-height-normal); }
+.ti-leak-legend strong { color: var(--gray-800); }
+
+/* ---- A4(인쇄) — 항상 펼친 flat 모듈 ---- */
+.ti-mod--flat { box-shadow: none; margin-bottom: var(--spacing-lg); break-inside: avoid; page-break-inside: avoid; }
+.ti-scope .ti-recap { break-inside: avoid; }
+
+/* ===== 인쇄 — 대시보드(외곽탭)는 overlay.css 가 숨기고 view-a4 만 출력 ===== */
+@media print {
+  .tot-tabnav { display: none !important; }
+  .ti-mod, .ti-hubrow, .ti-task, .ti-up { break-inside: avoid; page-break-inside: avoid; }
+}
+
+/* === overlay.css === */
+/* =====================================================================
+   overlay.css
+   스킬 전용 wrapper: 사이드바 없는 단독 HTML 환경에 맞춘 보정 +
+   뷰 토글(대시보드/A4) + 미니 툴바 + 인쇄 강제 A4 출력.
+   ===================================================================== */
+
+/* 단독 HTML — ListeningMind.AI 의 .rpt-main 사이드바 오프셋 제거.
+   페이지 전체를 채우도록 보정. */
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--font-family);
+  background: var(--gray-100);
+  color: var(--gray-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 스크롤은 페이지 전체가 담당 (ListeningMind.AI 는 .rpt-main 내부 스크롤). */
+.view-dash, .view-a4 { min-height: 100vh; }
+
+/* ===== A4 page sizing (no JS paginate) =====
+   ListeningMind.AI 는 useA4Paginate 가 런타임에 .rpt-page 를 복제해 콘텐츠를 페이지
+   단위로 옮긴다. 단독 HTML 환경에선 그 훅이 없으므로 render_report.py 가
+   페르소나 카드마다 새 .rpt-page 를 emit 한다 (components.py:a4_body_page_html).
+   그래도 한 카드가 1013px 를 넘는 극단적 케이스에 대비해 본문 페이지의 고정
+   높이를 풀고 min-height 만 유지한다. cover 페이지는 1123px 고정. */
+.view-a4 .rpt-page:not(.rpt-page--cover) {
+  height: auto;
+  min-height: 1123px;
+}
+.view-a4 .page-body > * { break-inside: avoid; page-break-inside: avoid; }
+
+/* ===== View Toggle ===== */
+body.view-mode-dash .view-a4   { display: none; }
+body.view-mode-a4   .view-dash { display: none; }
+
+/* ===== Mini Toolbar (스킬 전용 - 화면에서만 보임) ===== */
+.mini-toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 6px 8px;
+  background: var(--white);
+  border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-family);
+}
+
+.mini-toolbar__view {
+  display: flex;
+  border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mini-toolbar__view button {
+  border: none;
+  background: var(--white);
+  padding: 5px 12px;
+  font-size: var(--font-size-b4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-600);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.mini-toolbar__view button.active {
+  background: var(--gray-800);
+  color: var(--white);
+}
+
+.mini-toolbar__view button:not(.active):hover {
+  background: var(--gray-100);
+  color: var(--gray-800);
+}
+
+.mini-toolbar__print {
+  border: var(--border-thin) solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  padding: 5px 12px;
+  font-size: var(--font-size-b4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-700);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.mini-toolbar__print:hover { background: var(--gray-100); }
+
+/* ===== Print Override =====
+   인쇄는 어떤 모드에 있건 A4 만 출력.
+   ListeningMind.AI 의 report-shell.css @media print 가 .view-dash 를 숨기지만
+   .view-mode-a4 일 때 .view-dash 는 이미 display:none, .view-mode-dash 일 때는
+   .view-a4 가 display:none 인 상태를 뒤집어야 한다. */
+@media print {
+  .mini-toolbar { display: none !important; }
+  body.view-mode-dash .view-dash,
+  body.view-mode-a4   .view-dash { display: none !important; }
+  body.view-mode-dash .view-a4,
+  body.view-mode-a4   .view-a4 { display: block !important; }
+
+  /* 인쇄 시에도 데스크톱 그리드 유지. 일부 브라우저는 인쇄 미리보기에서
+     뷰포트를 화면 폭으로 잡아 max-width:767px 모바일 규칙이 발동한다. */
+  .ticker-list { grid-template-columns: repeat(2, 1fr) !important; }
+  .ticker-row { flex-wrap: nowrap !important; }
+  .ticker-kw  { flex: 1 1 auto !important; font-size: var(--font-size-b3) !important; }
+  .ticker-vol { margin-left: 10px !important; }
+  .change-grid { grid-template-columns: 1fr 1fr !important; }
+  .ctx-grid    { grid-template-columns: repeat(3, 1fr) !important; }
+  .type-grid   { grid-template-columns: repeat(2, 1fr) !important; }
+  .action-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .br-card-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .persona-fields { grid-template-columns: repeat(3, 1fr) !important; }
+  .cmp-table   { min-width: auto !important; font-size: var(--font-size-b3) !important; }
+}
+
+/* ===== Force desktop layout in narrow viewports =====
+   ListeningMind.AI 의 모바일 미디어쿼리(@media max-width:767px)는 사이드바·툴바·
+   2열 그리드를 1열로 떨어뜨린다. Claude Desktop 의 내장 HTML 미리뷰는
+   뷰포트가 좁은 경우가 많아 그 규칙이 의도치 않게 작동한다. 우리 스킬은
+   "maistro 와 동일한 데스크톱 레이아웃" 을 목표로 하므로 좁은 뷰포트에서도
+   2열 그리드와 트렌드 ticker 2열을 유지하도록 강제한다. */
+@media (max-width: 767px) {
+  .ticker-list { grid-template-columns: repeat(2, 1fr) !important; }
+  .ticker-row { flex-wrap: nowrap !important; }
+  .ticker-kw  { flex: 1 1 auto !important; font-size: var(--font-size-b3) !important; }
+  .ticker-vol { margin-left: 10px !important; }
+  .change-grid { grid-template-columns: 1fr 1fr !important; }
+  .ctx-grid    { grid-template-columns: repeat(3, 1fr) !important; }
+  .type-grid   { grid-template-columns: repeat(2, 1fr) !important; }
+  .action-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .br-card-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .persona-fields { grid-template-columns: repeat(3, 1fr) !important; }
+  .cmp-table   { min-width: auto !important; font-size: var(--font-size-b3) !important; }
+}
+</style><style>
+/* 밝은 서식만 — 시스템이 어둡게여도 옛 렌더러의 어두운 값(--pos · --neg · 계열색)이 흰 바탕에 섞이지 않게 고정한다(선택자 우선순위 0,3,0) */
+:root.tot:not([data-theme=_]){--bg:var(--white);--fg:var(--gray-900);--body:var(--gray-700);--mute:var(--gray-500);--line:var(--gray-200);--panel:var(--gray-100);
+--card:var(--white);--pri:var(--brand-purple-main);--neg:#b42318;--pos:#1f6f43;--warn-bg:#fff4e0;--warn:#8a4b00;
+--s0:var(--brand-purple-main);--s1:#c2410c;--s2:#0f766e;--s3:#1d4ed8;--s4:#475569;--s5:#b45309;--sans:var(--font-family);color-scheme:light}
+html.tot body{font-size:15px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+html.tot .tot-cover .answer{font-size:17px;font-weight:700;line-height:1.55;margin:0;color:var(--gray-900)}
+html.tot .tot-cover .sup{margin:8px 0 0;padding-left:18px;color:var(--gray-700)}html.tot .tot-cover .sup li{margin:2px 0}
+html.tot .ti-mod__body ul.pts{margin:0 0 8px;padding-left:18px;color:var(--gray-700)}html.tot .ti-mod__body ul.pts li{margin:3px 0}
+html.tot .ti-mod__body .fig{border:0;padding:0;margin:8px 0}html.tot .ti-mod__body .tbl{margin:8px 0}
+html.tot .sowhat{margin:8px 0 0}html.tot .conf{font-size:12.5px;color:var(--gray-500);margin-top:6px}
+html.tot .risks h3,html.tot .next h3{font-size:15px;margin:0 0 6px}html.tot .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--spacing-lg)}
+/* 핑크 톤 배제(2026-12-13 사용자): 코랄 · 마젠타 · 코랄 오류색을 바이올렛 · 퍼플 · 빨강으로 */
+html.tot{--brand-purple-lightest:var(--brand-violet-lightest);--brand-purple-lighter:var(--brand-violet-lightest);--brand-purple-main:var(--brand-violet-main);--brand-purple-darker:var(--brand-violet-darker);--brand-coral-lightest:var(--brand-violet-lightest);--brand-coral-main:var(--brand-violet-main);--brand-coral-darker:var(--brand-violet-darker);--brand-magenta-lightest:var(--brand-violet-lightest);--brand-magenta-main:var(--brand-violet-main);--brand-magenta-darker:var(--brand-violet-darker);--brand-gradient:linear-gradient(135deg,#7F18FF 0%,#AA18CC 100%);--error-lightest:#FEF3F2;--error-lighter:#FEE4E2;--error-light:#FDA29B;--error-main:#D92D20;--error-dark:#B42318;--error-darker:#912018;--ti-how:var(--brand-violet-main);--ti-how-wash:var(--brand-violet-lightest)}
+@media print{html.tot body .view-dash{display:block !important}html.tot .ti-mod__body{display:block !important}}
+html.tot .ti-honest.lim{background:var(--warning-lighter);border-color:color-mix(in srgb,var(--warning-main) 35%,var(--gray-200))}html.tot .ti-honest.lim .ti-honest__lb{color:var(--warning-dark)}
+html.tot .ti-mod__chev{color:var(--gray-600);font-size:13px;white-space:nowrap}html.tot .ti-mod__chev::before{content:"펼치기 ▸"}html.tot .ti-mod[open] .ti-mod__chev{transform:none}html.tot .ti-mod[open] .ti-mod__chev::before{content:"접기 ▾"}html.tot .ti-mod__ttl h2{font-size:17px;margin:0;line-height:1.45}
+html.tot .ti-foot{font-size:12px;color:var(--gray-500);margin:var(--spacing-lg) 0 0}
+@media print{html.tot details.ti-mod>*{display:block}}
+</style><style>
+/* 세 문서(리스닝마인드 분석 리포트 · 전략 브리프 · 부록) — 회색 바탕 · 코랄(카드 이미지와 같은 #ff5b60 · 2026-12-13 사용자)은 답 선과 강조 한 곳에만 */
+html.tot{--brand-violet-lightest:#f4f3f6;--brand-violet-main:#4a4653;--brand-violet-darker:#2b2830;--brand-purple-lightest:#f4f3f6;--brand-purple-lighter:#f4f3f6;
+--brand-purple-main:#4a4653;--brand-purple-darker:#2b2830;--brand-magenta-lightest:#f4f3f6;--brand-magenta-main:#4a4653;--brand-magenta-darker:#2b2830;
+--brand-coral-lightest:#f4f3f6;--brand-coral-main:#4a4653;--brand-coral-darker:#2b2830;--success-light:#f4f3f6;--success-main:#4a4653;--success-dark:#2b2830;
+--ti-how:#4a4653;--ti-how-wash:#f4f3f6;--ti-hub:#4a4653;--ti-hub-dark:#2b2830;--ti-hub-wash:#f4f3f6;--focus:#ff5b60;--focus-wash:#fff0f0}
+:root.tot:not([data-theme=_]){--pri:#4a4653;--pos:#4a4653;--neg:#a19dab;--s0:#4a4653;--s1:#a19dab;--s2:#2b2830;--s3:#c9c6d0;--s4:#6e6a78;--s5:#e3e1e7}
+html.tot body{background:#f4f3f6;margin:0}
+.d3-bar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e3e1e7}
+.d3-bar>div{max-width:1110px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.d3-bar .t{font-weight:600;color:#2b2830;font-size:14px;margin-right:auto}.d3-bar .t small{font-weight:400;color:#6e6a78;margin-left:8px;font-size:12.5px}
+.d3-bar a.tab,.d3-bar a.dl{font-size:13px;padding:6px 12px;border:1px solid #e3e1e7;border-radius:2px;color:#4a4653;text-decoration:none;background:#fff}
+.d3-bar a.tab.on{border-color:#2b2830;color:#2b2830;font-weight:600;box-shadow:inset 0 -2px 0 var(--focus)}
+.d3-bar a.dl:hover,.d3-bar a.tab:hover{border-color:#a19dab}.d3-bar .sp{width:1px;height:22px;background:#e3e1e7;margin:0 4px}
+.d3-bar button.pr{font:inherit;font-size:13px;padding:6px 12px;border:0;border-radius:2px;background:#2b2830;color:#fff;cursor:pointer}
+.d3-doc{display:grid;grid-template-columns:220px minmax(0,840px);gap:24px;justify-content:center;align-items:start;padding:24px 16px}
+html.js .d3-doc{display:none}html.js .d3-doc.on{display:grid}
+.d3-nav{position:sticky;top:64px;background:#fff;border:1px solid #e3e1e7;border-top:2px solid #2b2830;border-radius:2px;padding:14px;font-size:12.5px;line-height:1.45}
+.d3-nav .k{font-size:11.5px;color:#6e6a78;font-weight:600}.d3-nav .n{font-weight:600;color:#2b2830;margin:2px 0 10px;padding-bottom:8px;border-bottom:1px solid #ebe9ee}
+.d3-nav a{display:block;color:#4a4653;text-decoration:none;padding:4px 6px;border-radius:2px}.d3-nav a:hover{background:#f4f3f6;color:#2b2830}
+.d3-nav a.on{color:#2b2830;font-weight:600;box-shadow:inset 2px 0 0 var(--focus);background:#f8f7f9}
+.d3-nav .ft{margin-top:10px;padding-top:8px;border-top:1px solid #ebe9ee;color:#6e6a78;font-size:12px}.d3-nav .ft b{display:block;color:#2b2830;font-weight:600}
+.d3-sheets{display:flex;flex-direction:column;gap:24px;min-width:0}
+.d3-sheet{background:#fff;border:1px solid #e3e1e7;border-radius:2px;padding:32px 36px;scroll-margin-top:72px}
+.d3-h{border-bottom:1px solid #e3e1e7;padding-bottom:10px;margin-bottom:18px}.d3-sheet.first .d3-h{border-bottom:2px solid #2b2830}
+.d3-h span{display:block;font-size:12px;color:#6e6a78;font-weight:600}.d3-h strong{display:block;font-size:21px;line-height:1.4;color:#2b2830;margin-top:2px}
+.d3-h p{margin:6px 0 0;color:#6e6a78;font-size:13px}
+.d3-sheet .ti-mod{border:0 !important;border-top:1px solid #ebe9ee !important;border-radius:0 !important;box-shadow:none !important;padding-left:0 !important;padding-right:0 !important;margin:0 !important;background:transparent !important}
+.d3-sheet .ti-mod:first-of-type{border-top:0 !important}
+.d3-sheet .ti-kpis{margin:16px 0}.d3-sheet .ti-kpis>*{border-radius:2px !important;border:1px solid #ebe9ee !important;background:#fff !important;box-shadow:none !important}
+.d3-sheet .tot-cover{background:#fff !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;margin:0 !important}
+.d3-sheet .tot-cover__eyebrow{color:#6e6a78 !important}
+.d3-sheet .tot-cover__summary{background:#fff !important;box-shadow:none !important;border:0 !important;border-left:3px solid var(--focus) !important;border-radius:0 !important}
+.d3-sheet .ti-honest{background:#f8f7f9 !important;border-color:#ebe9ee !important;border-radius:2px !important}.d3-sheet .ti-honest *{color:inherit}
+.d3-sheet .ti-mod__mn{background:#fff !important;color:#4a4653 !important;border:1px solid #c9c6d0 !important}
+.d3-sheet .tbl,.d3-sheet .fig{border-radius:2px}
+.d3-sub{font-size:15px;color:#2b2830;margin:22px 0 6px;padding-top:14px;border-top:1px solid #ebe9ee}.d3-sub:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.d3-ans{border-left:3px solid var(--focus);padding:2px 0 2px 14px;margin:0 0 14px;font-weight:600;font-size:15px;line-height:1.6;color:#2b2830}
+.d3-3col{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e3e1e7;border-radius:2px}
+.d3-3col>div{padding:14px 16px;font-size:13px;line-height:1.6}.d3-3col>div+div{border-left:1px solid #e3e1e7}
+.d3-3col h4{margin:0 0 8px;font-size:12.5px;color:#2b2830;padding-bottom:6px;border-bottom:1px solid #ebe9ee}.d3-3col ul{margin:0;padding-left:16px}.d3-3col li{margin:3px 0}
+p.basis-line{font-size:12.5px;color:#6e6a78;margin:12px 0 0}p.basis-line b{color:#4a4653}
+.d3-card{border:1px solid #e3e1e7;border-radius:2px;padding:14px 16px;margin:0 0 12px;break-inside:avoid}
+.d3-card .hd{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid #ebe9ee;padding-bottom:8px;margin-bottom:8px}
+.d3-card .d3-no{font-size:11.5px;color:#4a4653;border:1px solid #c9c6d0;border-radius:2px;padding:1px 6px;white-space:nowrap}
+.d3-card h4{margin:0;font-size:14px;color:#2b2830;line-height:1.45}.d3-card .der{font-size:12px;color:#6e6a78;margin-top:2px}
+.d3-card ul{margin:0 0 6px;padding-left:18px;font-size:13px}.d3-card .sowhat{font-size:13px}
+.d3-kv{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 14px}.d3-kv th,.d3-kv td{border-bottom:1px solid #ebe9ee;padding:9px 10px;text-align:left;vertical-align:top}
+.d3-kv th{width:150px;background:#f8f7f9;color:#2b2830;font-weight:600}.d3-kv caption{text-align:left;font-weight:600;padding:0 0 6px;color:#2b2830}
+.d3-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.d3-steps>div{border:1px solid #e3e1e7;border-top:2px solid #2b2830;border-radius:2px;padding:12px 14px;font-size:12.5px;line-height:1.55}
+.d3-steps .s{font-size:11.5px;color:#6e6a78;font-weight:600}.d3-steps b.q{display:block;color:#2b2830;font-size:13px;margin:4px 0 6px}.d3-steps ul{padding-left:16px;margin:0 0 6px}
+.d3-steps .sk{display:inline-block;border:1px solid #c9c6d0;border-radius:2px;padding:1px 7px;font-weight:600;color:#2b2830;margin:2px 0}
+.d3-kick{margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #ebe9ee}.d3-kick span{display:block;font-size:11px;letter-spacing:.12em;color:var(--focus);font-weight:700}
+.d3-kick b{display:block;font-size:13.5px;color:#4a4653;margin-top:2px}
+.d3-thesis{border:1px solid #e3e1e7;border-radius:2px;padding:14px 16px;margin:0 0 12px}.d3-thesis .lb{font-size:12.5px;font-weight:700;color:#2b2830;margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.d3-tag{display:inline-block;margin-left:10px;padding:1px 8px;border:1px solid #c9c6d0;font-size:11.5px;font-weight:500;color:#4a4653;vertical-align:middle;letter-spacing:0}
+.d3-thesis .th-pts{margin:8px 0 0;padding-left:18px;font-size:13px;color:#4a4653}.d3-thesis .th-pts li{margin:2px 0}
+.d3-thesis .tg{font-size:11.5px;font-weight:600;color:#4a4653;border:1px solid #c9c6d0;border-radius:2px;padding:1px 7px}.d3-thesis .d3-ans{margin:0}
+.d3-play thead th{background:#2b2830;color:#fff}.d3-play tbody th{width:170px}.d3-steps p.how{margin:0 0 6px;color:#4a4653}
+.sk-tg{margin:8px 0 4px;border:1px solid #e3e1e7;border-radius:2px;background:#fff}
+.stc-wrap{margin:6px 0 14px}.stc-h{font-size:11.5px;font-weight:600;color:#6e6a78;margin-bottom:6px}
+.stc-row{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.stc{flex:1 1 200px;border:1px solid #e3e1e7;border-top:2px solid #2b2830;border-radius:2px;padding:10px 12px;background:#fff}
+.stc:first-child{border-top-color:#ff5b60}
+.stc-id{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#2b2830;padding:1px 7px;border-radius:2px;margin-bottom:6px}
+.stc:first-child .stc-id{background:#ff5b60}
+.stc-t{font-size:13px;line-height:1.55;color:#2b2830}.stc-ar{align-self:center;color:#8d8996;font-size:16px}
+.prose-pts{margin:6px 0 10px;padding-left:20px}.prose-pts li{margin:3px 0}
+.paa-list{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:8px 0 4px}
+.paa{background:#f4f3f6;border-radius:28px;max-width:100%;transition:border-radius .15s}
+.paa[open]{border-radius:14px;background:#f7f6f9;width:100%}
+.paa>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:13px 26px 13px 20px;font-size:15px;color:#2b2830;line-height:1.45}
+.paa>summary::-webkit-details-marker{display:none}
+.paa-ic{flex:none;color:#8d8996}.paa-q b{font-weight:700;color:#1f1c24}.paa-q{font-weight:400}
+.paa-st{flex:none;margin-left:auto;padding-left:12px;font-size:11.5px;font-weight:600;color:#6e6a78}
+.paa:hover>summary .paa-ic,.paa[open]>summary .paa-ic{color:#ff5b60}
+.paa-bd{padding:0 22px 14px 52px;font-size:13px;line-height:1.6;color:#4a4653}.paa-bd p{margin:4px 0}.paa-bd ul{margin:2px 0 4px;padding-left:18px}
+.paa-lb{display:inline-block;min-width:64px;margin-right:8px;font-size:11.5px;font-weight:600;color:#6e6a78}
+@media print{.paa{break-inside:avoid}}
+.sk-tg summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;padding:7px 10px;font-size:12.5px}
+.sk-tg summary::-webkit-details-marker{display:none}.sk-tg summary::before{content:"▸";color:#6e6a78;margin-right:2px}.sk-tg[open] summary::before{content:"▾"}
+.sk-tg summary .sk{flex:1 1 12em;min-width:0;font-weight:600;color:#2b2830;border:0;padding:0;margin:0;display:inline}
+.sk-link{font-size:12px;color:var(--focus);text-decoration:none;white-space:nowrap;font-weight:600}.sk-link:hover{text-decoration:underline}.sk-link.off{color:#a19dab;font-weight:400}
+.sk-kv{width:100%;border-collapse:collapse;font-size:12.5px;border-top:1px solid #ebe9ee}.sk-kv th,.sk-kv td{padding:6px 10px;border-bottom:1px solid #f4f3f6;text-align:left;vertical-align:top}
+.sk-kv th{width:84px;color:#6e6a78;font-weight:600}.sk-kv code{font-size:11.5px;background:#f4f3f6;padding:0 4px;border-radius:2px}
+@media print{.sk-tg{border:0}.sk-tg summary::before{content:""}.sk-link{display:none}}
+.d3-note{border-top:1px solid #e3e1e7;margin-top:18px;padding-top:12px;color:#6e6a78;font-size:12.5px}.d3-note b{display:block;color:#4a4653;margin-bottom:4px}.d3-note ul{margin:0;padding-left:16px}
+html.tot .chart .bar{fill:#4a4653}html.tot .chart .bar.neg{fill:#a19dab}html.tot .chart .bar.own{fill:var(--focus);stroke:none}
+html.tot .chart .ln.own{stroke:var(--focus)}html.tot .chart .lab.own,html.tot .chart .tick.own{fill:var(--focus)}
+html.tot .chart .pt.own{fill:var(--focus-wash);stroke:var(--focus);stroke-width:2}
+html.tot .flow .fn.own rect{fill:var(--focus-wash);stroke:var(--focus);stroke-width:2}html.tot .flow .fl.own{stroke:var(--focus)}
+html.tot table.heat th.own{color:var(--focus)}
+html.tot .ti-foot{max-width:1110px;margin:0 auto;padding:0 16px 32px}
+.d3-doc.d3-view,html.js .d3-doc.d3-view.on{grid-template-columns:minmax(0,1100px)}
+.d3-bar a.tab.vw{border-style:dashed}.d3-bar a.tab.vw.on{border-style:solid}
+.xv-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.xv-h a.dl{font-size:13px;padding:7px 14px;border-radius:2px;background:#2b2830;color:#fff;text-decoration:none;white-space:nowrap}
+.xv-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}.xv-tabs button{font:inherit;font-size:12.5px;padding:5px 10px;border:1px solid #e3e1e7;border-radius:2px;background:#fff;color:#4a4653;cursor:pointer}
+.xv-tabs button.on{border-color:#2b2830;color:#2b2830;font-weight:600;box-shadow:inset 0 -2px 0 var(--focus)}
+.xv-tbl{overflow:auto;max-height:70vh;border:1px solid #e3e1e7;border-radius:2px}.xv-tbl table{border-collapse:collapse;font-size:12.5px;min-width:100%}
+.xv-tbl th,.xv-tbl td{border-bottom:1px solid #ebe9ee;border-right:1px solid #f4f3f6;padding:5px 8px;text-align:left;vertical-align:top;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}
+.xv-tbl thead th{position:sticky;top:0;background:#f8f7f9;color:#2b2830}.xv-tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.slide-frame{border:1px solid #e3e1e7;border-radius:2px;box-shadow:0 1px 3px rgba(43,40,48,.08)}.slide-frame svg{display:block;width:100%;height:auto}
+.slide-sv .sv{display:flex;flex-direction:column;width:100%;height:100%;box-sizing:border-box;font-family:Pretendard,"Malgun Gothic",Arial,sans-serif;line-height:1.3;overflow:hidden}
+.slide-sv .sv p{margin:0 0 2px}
+@media print{.d3-view{display:none !important}}
+@media (max-width:980px){.d3-doc,html.js .d3-doc.on{grid-template-columns:1fr}.d3-nav{position:static}.d3-3col{grid-template-columns:1fr}.d3-3col>div+div{border-left:0;border-top:1px solid #e3e1e7}}
+@media print{@page{size:A4 portrait;margin:12mm 13mm}html.tot body{background:#fff}.d3-bar,.d3-nav{display:none !important}
+ .d3-doc,html.js .d3-doc.on{display:block;padding:0}html.js .d3-doc:not(.on){display:none !important}
+ .d3-sheet{border:0;padding:0;break-before:page}.d3-sheet.first{break-before:auto}.d3-sheet svg,.d3-sheet tr,.d3-card,.d3-steps>div,.d3-3col{break-inside:avoid}}
+</style></head><body class="view-mode-docs">
+<header class="d3-bar"><div><span class="t">선크림 시장 검색어 지도<small>기준월 2026-10 · 한국</small></span><a class="tab" href="#report" data-doc="report">리스닝마인드 분석 리포트</a><a class="tab" href="#brief" data-doc="brief">전략 브리프</a><a class="tab" href="#appx" data-doc="appx">부록 데이터</a><span class="sp"></span><button class="pr" type="button">A4 인쇄 · PDF 저장</button></div></header><div class="d3-doc" id="report"><nav class="d3-nav" aria-label="리스닝마인드 분석 리포트 목차"><div class="k">리스닝마인드 분석 리포트 목차</div><div class="n">선크림 시장 검색어 지도</div><a href="#r0">00. 경영진 요약 (Executive Summary)</a><a href="#r1">01. 핵심 결론 및 주요 지표</a><a href="#r2">02. 핵심 지표 분석</a><a href="#r3">03. 핵심 인사이트</a><a href="#r4">04. 전략적 시사점 및 실행 과제</a><a href="#r5">05. 리스크 및 후속 검증</a><a href="#r6">06. 분석 범위 및 데이터</a><a href="#r7">07. 분석 방법론 및 검토 기록</a><div class="ft">기준월<b>2026-10</b>한국</div></nav><main class="d3-sheets"><section class="d3-sheet first" id="r0"><div class="d3-kick"><span>LISTENINGMIND ANALYSIS REPORT</span><b>선크림 시장 검색어 지도</b></div><header class="d3-h"><span>00 · 경영진 요약 (Executive Summary)</span><strong>선크림 시장 검색어 지도</strong><p>실측 예시 · 조회일 2026-12-10 · 분류 사전은 예시 · 한국 · 기준월 2026-10</p></header><div class="d3-ans">논브랜드 검색이 가장 큰 «선스틱»부터 콘텐츠 파일럿으로 검증합니다.<span class="d3-tag">검색 관심 지표 기반 가설 · 사내 지표 검증 · 수집 범위 판정 보류</span></div><div class="d3-3col"><div><h4>현황 (Situation)</h4><ul><li>검색어 <span class="fact" title="[실제 데이터] · C1~C9">15,208개</span>(중복 행 <span class="fact" title="[실제 데이터] · C11~C26">176개</span> 포함) · 최근 12개월 검색량 <span class="fact" title="[추정] · C11~C26">25,809,720건</span></li><li>논브랜드 비중 <span class="fact" title="[추정] · C11~C26">43.7%</span></li><li>«선스틱» 논브랜드 검색량 <span class="fact" title="[추정] · C11~C26">1,079,318건</span></li></ul></div><div><h4>우선 실행 과제 (Priority Action)</h4><ul><li>A1 «선스틱» 논브랜드 콘텐츠 파일럿</li><li>A2 브랜드 사전 점검 후 논브랜드 재집계</li><li>A3 확장 수집 후 수집 범위 재판정</li></ul></div><div><h4>핵심 리스크 (Key Risks)</h4><ul><li>검색량 기준 근사, 구매 · 판매 미반영</li><li>수집 범위 판정 보류, 수집 범위 밖 검색어 미확인</li><li>검색량 없는 검색어 <span class="fact" title="[실제 데이터] · C11~C26">1,644개</span> 미반영</li><li>A1 대상은 A2 · A3 결과로 재확인 전까지 잠정</li></ul></div></div><p class="basis-line" role="note"><b>분석 전제</b> 분류 사전: 스킬 기본 · 비즈니스 맥락: 예시 · 판정 규칙: 가정 5개. 사내 기준 보강 시 변동 가능 항목: 세부 카테고리 비율 · 논브랜드 비중 · 주목 세부 카테고리(«선크림 일반»을 뺀 세부 카테고리 중 논브랜드 검색량이 가장 큰 곳) · 실행 과제의 대상과 기준값.</p></section><section class="d3-sheet" id="r1"><header class="d3-h"><span>01 · 핵심 결론 및 주요 지표</span><strong>핵심 결론 및 주요 지표</strong></header><div class="tot-cover"><div class="tot-cover__eyebrow">실측 예시 · 조회일 2026-12-10 · 분류 사전은 예시 · 한국 · 기준월 2026-10</div><div class="tot-cover__summary"><div class="tot-cover__summary-t">핵심 결론<span class="d3-tag">검색 관심 지표 기반 가설 · 사내 지표 검증 · 수집 범위 판정 보류</span></div><p class="answer">논브랜드 검색이 가장 큰 «선스틱»부터 콘텐츠 파일럿으로 검증합니다.</p><ul class=sup><li>«선스틱»의 논브랜드 검색량은 <span class="fact" title="[추정] · C11~C26">1,079,318건</span>으로 «선크림 일반»을 뺀 세부 카테고리 중 가장 큽니다 [추정].</li>
+<li>«선스틱» 논브랜드 검색은 전년 동기 3개월 대비 <span class="fact" title="[추정] · C11~C26">-13.0%</span>입니다(결측 월 없는 검색어 <span class="fact" title="[실제 데이터] · C11~C26">919개</span> 기준).</li>
+<li>1단계 수집이 조회 한도에 걸려 수집 범위 판정을 보류했습니다.</li></ul></div><div class="ti-honest lim" role="note"><span class="ti-honest__lb">분석 범위</span> <ul class=prose-pts><li>«선크림» 시드에서 수집한 검색어를 분류 사전의 제형 축으로 나누고 최근 12개월 검색량과 전년 동기 3개월 증감을 집계했습니다.</li><li>검색량은 검색 관심의 크기이며 판매가 아닙니다.</li><li>수집 범위 판정은 보류 상태이며, 변화의 원인은 판정하지 않습니다.</li></ul></div><div class="ti-honest basis-note" role="note"><span class="ti-honest__lb">분석 전제</span> 분류 사전: 스킬 기본 · 비즈니스 맥락: 예시 · 판정 규칙: 가정 5개. 사내 기준 보강 시 변동 가능 항목: 세부 카테고리 비율 · 논브랜드 비중 · 주목 세부 카테고리(«선크림 일반»을 뺀 세부 카테고리 중 논브랜드 검색량이 가장 큰 곳) · 실행 과제의 대상과 기준값.</div></div><div class="ti-kpis"><div class="ti-kpi"><div class="ti-kpi__n"><span class="fact" title="[실제 데이터] · C1~C9">15,208개</span></div><div class="ti-kpi__l">검색어 수</div></div><div class="ti-kpi"><div class="ti-kpi__n"><span class="fact" title="[추정] · C11~C26">25,809,720건</span></div><div class="ti-kpi__l">최근 12개월 검색량</div></div><div class="ti-kpi"><div class="ti-kpi__n"><span class="fact" title="[추정] · C11~C26">43.7%</span></div><div class="ti-kpi__l">논브랜드 비중</div></div><div class="ti-kpi"><div class="ti-kpi__n"><span class="fact" title="[추정] · C11~C26">1,079,318건</span></div><div class="ti-kpi__l">«선스틱» 논브랜드 검색량</div></div></div></section><section class="d3-sheet" id="r2"><header class="d3-h"><span>02 · 핵심 지표 분석</span><strong>검색량 대부분은 «선크림 일반» 검색이고, 세부 유형 중 «선스틱»의 논브랜드 검색이 가장 큽니다</strong></header><figure class="fig wide"><figcaption><b>세부 카테고리별 검색량</b><span class="take">막대 = 세부 카테고리의 최근 12개월 검색량 · 논브랜드 검색량은 부록 세부 카테고리 구성 표</span></figcaption><div class="scroll"><svg viewBox="0 0 860 260" class="chart" role="img" aria-label="세부 카테고리별 검색량 · 막대 = 세부 카테고리의 최근 12개월 검색량 · 논브랜드 검색량은 부록 세부 카테고리 구성 표"><text x="212" y="27" class="tick" text-anchor="end"><title>선크림 일반</title>선크림 일반</text><rect x="220.0" y="14" width="480.0" height="20" class="bar"/><text x="710" y="27" class="lab">20,443,017건</text><text x="212" y="57" class="tick own" text-anchor="end"><title>선스틱</title>선스틱</text><rect x="220.0" y="44" width="61.0" height="20" class="bar own"/><text x="710" y="57" class="lab">2,596,065건</text><text x="212" y="87" class="tick" text-anchor="end"><title>선쿠션</title>선쿠션</text><rect x="220.0" y="74" width="24.8" height="20" class="bar"/><text x="710" y="87" class="lab">1,054,118건</text><text x="212" y="117" class="tick" text-anchor="end"><title>선젤·에센스·세럼</title>선젤·에센스·세럼</text><rect x="220.0" y="104" width="23.0" height="20" class="bar"/><text x="710" y="117" class="lab">980,249건</text><text x="212" y="147" class="tick" text-anchor="end"><title>선스프레이·미스트</title>선스프레이·미스트</text><rect x="220.0" y="134" width="8.2" height="20" class="bar"/><text x="710" y="147" class="lab">350,273건</text><text x="212" y="177" class="tick" text-anchor="end"><title>선로션·플루이드·밀크</title>선로션·플루이드·밀크</text><rect x="220.0" y="164" width="5.8" height="20" class="bar"/><text x="710" y="177" class="lab">247,518건</text><text x="212" y="207" class="tick" text-anchor="end"><title>선파우더</title>선파우더</text><rect x="220.0" y="194" width="3.0" height="20" class="bar"/><text x="710" y="207" class="lab">129,310건</text><text x="212" y="237" class="tick" text-anchor="end"><title>먹는 자외선 차단제</title>먹는 자외선 차단제</text><rect x="220.0" y="224" width="1.0" height="20" class="bar"/><text x="710" y="237" class="lab">9,170건</text><line x1="220.0" x2="220.0" y1="6" y2="250" class="axis"/></svg></div><dl class="meta"><div><dt>기간</dt><dd>2026-10까지 12개월</dd></div><div><dt>단위</dt><dd>건(최근 12개월 합)</dd></div><div><dt>계산법</dt><dd>검색어를 분류 사전의 제형 축으로 나눈 뒤 세부 카테고리마다 검색량 합 · 같은 검색의 중복 행 제외</dd></div><div><dt>출처</dt><dd>검색량 조회 응답 · 분류 사전(호출 기록 참고)</dd></div><div><dt>한계</dt><dd>분류는 검색어 표기 기준 [추정] · 검색량 없는 검색어 미포함 · 수집 범위 판정 보류</dd></div></dl></figure><figure class="fig wide"><figcaption><b>논브랜드 검색 증감</b><span class="take">막대 = 세부 카테고리 논브랜드 검색어의 2026-08~2026-10 검색량 합의 2025-08~2025-10 대비 증감률 · 옆 숫자 = 절대 증감(건)</span></figcaption><div class="scroll"><svg viewBox="0 0 876 260" class="chart" role="img" aria-label="논브랜드 검색 증감 · 막대 = 세부 카테고리 논브랜드 검색어의 2026-08~2026-10 검색량 합의 2025-08~2025-10 대비 증감률 · 옆 숫자 = 절대 증감(건)"><text x="212" y="27" class="tick" text-anchor="end"><title>선파우더</title>선파우더</text><rect x="220.0" y="14" width="240.0" height="20" class="bar neg"/><text x="710" y="27" class="lab">-54.1% · 절대 -8,663</text><text x="212" y="57" class="tick" text-anchor="end"><title>선스프레이·미스트</title>선스프레이·미스트</text><rect x="324.7" y="44" width="135.3" height="20" class="bar neg"/><text x="710" y="57" class="lab">-30.5% · 절대 -19,393</text><text x="212" y="87" class="tick" text-anchor="end"><title>먹는 자외선 차단제</title>먹는 자외선 차단제</text><rect x="372.2" y="74" width="87.8" height="20" class="bar neg"/><text x="710" y="87" class="lab">-19.8% · 절대 -340</text><text x="212" y="117" class="tick" text-anchor="end"><title>선쿠션</title>선쿠션</text><rect x="382.8" y="104" width="77.2" height="20" class="bar neg"/><text x="710" y="117" class="lab">-17.4% · 절대 -15,273</text><text x="212" y="147" class="tick own" text-anchor="end"><title>선스틱</title>선스틱</text><rect x="402.3" y="134" width="57.7" height="20" class="bar neg own"/><text x="710" y="147" class="lab">-13.0% · 절대 -29,118</text><text x="212" y="177" class="tick" text-anchor="end"><title>선크림 일반</title>선크림 일반</text><rect x="460.0" y="164" width="8.0" height="20" class="bar"/><text x="710" y="177" class="lab">+1.8% · 절대 +33,788</text><text x="212" y="207" class="tick" text-anchor="end"><title>선로션·플루이드·밀크</title>선로션·플루이드·밀크</text><rect x="460.0" y="194" width="59.9" height="20" class="bar"/><text x="710" y="207" class="lab">+13.5% · 절대 +2,841</text><text x="212" y="237" class="tick" text-anchor="end"><title>선젤·에센스·세럼</title>선젤·에센스·세럼</text><rect x="460.0" y="224" width="94.9" height="20" class="bar"/><text x="710" y="237" class="lab">+21.4% · 절대 +9,939</text><line x1="460.0" x2="460.0" y1="6" y2="250" class="axis"/></svg></div><dl class="meta"><div><dt>기간</dt><dd>2025-08~2025-10 대비 2026-08~2026-10</dd></div><div><dt>단위</dt><dd>% · 옆 숫자 = 검색량 증감(건)</dd></div><div><dt>계산법</dt><dd>세부 카테고리별 논브랜드 검색어의 3개월 월 검색량 합을 전년 같은 3개월과 비교 · 결측 월이 있는 검색어 제외</dd></div><div><dt>출처</dt><dd>검색량 조회 응답 → 월별 검색량(호출 기록 참고)</dd></div><div><dt>한계</dt><dd>3개월 한 창의 값 · 마지막 달 완결 점검 통과 · 원인 미판정</dd></div></dl></figure></section><section class="d3-sheet" id="r3"><header class="d3-h"><span>03 · 핵심 인사이트</span><strong>핵심 인사이트 4가지</strong></header><section class="ti-mod ti-mod--flat" id="M1"><div class="ti-mod__hd"><span class="ti-mod__mn">01</span><div class="ti-mod__ttl"><h2>검색량 대부분은 세부 유형이 적히지 않은 «선크림 일반» 검색입니다</h2><div class=ti-mod__der>근거 강도 중간 · 검색어별 합산 · 분류 사전 기준</div></div></div><div class="ti-mod__body"><ul class="pts"><li>세부 유형이 적히지 않은 «선크림 일반» 검색이 전체 검색량의 <span class="fact" title="[추정] · C11~C26">79.2%</span>입니다 [추정].</li><li>«선스틱»이 전체 검색량의 <span class="fact" title="[추정] · C11~C26">10.1%</span>로 세부 유형 중 가장 크고, «선쿠션»이 <span class="fact" title="[추정] · C11~C26">4.1%</span>로 뒤를 잇습니다 [추정].</li><li>세부 카테고리는 «선크림 일반»과 제형 <span class="fact" title="[실제 데이터] · 분류 사전">7개</span>로 나눴습니다.</li></ul><div class="ti-plain sowhat"><strong>전략적 함의</strong> 세부 유형을 적은 검색 중 «선스틱»이 가장 커서 (해석), A1은 «선스틱» 검색에서 시작합니다 (가설)</div></div></section><section class="ti-mod ti-mod--flat" id="M2"><div class="ti-mod__hd"><span class="ti-mod__mn">02</span><div class="ti-mod__ttl"><h2>브랜드 이름이 분류되지 않은 검색이 전체 검색량의 <span class="fact" title="[추정] · C11~C26">43.7%</span>입니다</h2><div class=ti-mod__der>근거 강도 중간 · 브랜드 분류는 수집 검색어 기준 · 브랜드와 제품 라인 추가 수집은 생략</div></div></div><div class="ti-mod__body"><ul class="pts"><li>브랜드가 분류되지 않은 검색은 전체 최근 12개월 검색량의 <span class="fact" title="[추정] · C11~C26">43.7%</span>입니다 [추정].</li><li>«선스틱»의 논브랜드 검색량은 <span class="fact" title="[추정] · C11~C26">1,079,318건</span>으로 «선크림 일반»을 뺀 세부 카테고리 중 가장 큽니다 [추정].</li><li>«선스프레이·미스트»는 논브랜드 비중이 <span class="fact" title="[추정] · C11~C26">69.7%</span>로 «선스틱»(<span class="fact" title="[추정] · C11~C26">41.6%</span>)보다 높습니다 [추정].</li></ul><div class="ti-plain sowhat"><strong>전략적 함의</strong> 브랜드를 정하기 전 검색으로 볼 수 있는 비중이 커서 (해석), 진입 여지는 논브랜드 검색어 대응 콘텐츠 파일럿으로 검증합니다 (가설)</div></div></section><section class="ti-mod ti-mod--flat" id="M3"><div class="ti-mod__hd"><span class="ti-mod__mn">03</span><div class="ti-mod__ttl"><h2>«선스틱» 논브랜드 검색은 전년 동기보다 줄고 있습니다</h2><div class=ti-mod__der>근거 강도 중간 · 결측 월이 있는 검색어 제외 · 3개월 한 창의 값</div></div></div><div class="ti-mod__body"><ul class="pts"><li>결측 월 없는 «선스틱» 논브랜드 검색어 <span class="fact" title="[실제 데이터] · C11~C26">919개</span>의 최근 3개월 검색량은 전년 동기 3개월 대비 <span class="fact" title="[추정] · C11~C26">-13.0%</span>입니다.</li><li>논브랜드 검색이 늘고 있는 곳은 «선젤·에센스·세럼»(<span class="fact" title="[추정] · C11~C26">+21.4%</span>) · «선로션·플루이드·밀크»(<span class="fact" title="[추정] · C11~C26">+13.5%</span>)입니다.</li><li>«선크림 일반» 논브랜드 검색은 같은 기간 <span class="fact" title="[추정] · C11~C26">+1.8%</span>입니다.</li></ul><div class="ti-plain sowhat"><strong>전략적 함의</strong> «선스틱» 논브랜드 수요가 줄고 있어 (해석), 감소가 이어지는지 다시 집계해 A1 대상을 재설정할지 정합니다 (가설)</div></div></section><section class="ti-mod ti-mod--flat" id="M4"><div class="ti-mod__hd"><span class="ti-mod__mn">04</span><div class="ti-mod__ttl"><h2>수집 범위가 아직 확정되지 않았습니다</h2><div class=ti-mod__der>근거 강도 높음 · 수집 단계별 신규 검색량 직접 계산</div></div></div><div class="ti-mod__body"><ul class="pts"><li>1단계 연관 검색어 조회가 조회 한도(<span class="fact" title="[실제 데이터] · C1">10,000개</span>)만큼 검색어를 모아 목록이 잘렸습니다.</li><li>마지막 수집 단계의 신규 검색량 비율은 <span class="fact" title="[추정] · 수집 범위 판정">19.2%</span>로 기준치 <span class="fact" title="[가정] · 수집 범위 판정">20%</span> 아래이나, 잘린 수집 뒤라 판정을 보류했습니다.</li><li>검색량 조회에서 값이 없는 검색어 <span class="fact" title="[실제 데이터] · C11~C26">1,644개</span>는 검색량 합계에 들지 않았습니다.</li></ul><div class="ti-plain sowhat"><strong>전략적 함의</strong> 1단계 수집이 조회 한도에서 잘려, 세부 카테고리 비율은 A3 재판정 뒤에 확정하는 것이 맞습니다 (해석)</div></div></section></section><section class="d3-sheet" id="r4"><header class="d3-h"><span>04 · 전략적 시사점 및 실행 과제</span><strong>전략적 시사점 이 결과는 검색어 표기로 나눈 검색 관심의 구성이므로, 파일럿의 확대 여부는 자사 유입 · 노출 지표로 정하기를 권합니다.</strong></header><h3 class="d3-sub">전략적 시사점</h3><div class="ti-plain"><p class="impl"><b>전략적 시사점</b> 이 결과는 검색어 표기로 나눈 검색 관심의 구성이므로, 파일럿의 확대 여부는 자사 유입 · 노출 지표로 정하기를 권합니다. <small>미검토 영역: 판매 · 매출 · 광고 성과 · 브랜드와 제품 라인 추가 수집 범위 · 검색량 변화의 원인(출시 · 계절 · 이슈)</small></p></div><h3 class="d3-sub">실행 과제</h3><div class="tbl wide"><table class="recs"><thead><tr><th>과제 ID</th><th>실행 과제</th><th>근거 (Rationale)</th><th>담당(제안)</th><th>측정 지표 (KPI)</th><th>기준값</th><th>확대 · 중단 조건</th></tr></thead><tbody><tr id="task-A1"><td><span class="no">A1</span></td><td><b>«선스틱» 논브랜드 콘텐츠 파일럿</b><div class=kws><button type="button" class="kw" data-kw="선스틱">선스틱</button><button type="button" class="kw" data-kw="썬스틱">썬스틱</button><button type="button" class="kw" data-kw="선스틱 추천">선스틱 추천</button></div></td><td>논브랜드 검색량 <span class="fact" title="[추정] · C11~C26">1,079,318건</span>로 세부 유형 중 최대 · 결측 월 없는 검색어 기준 전년 동기 3개월 대비 <span class="fact" title="[추정] · C11~C26">-13.0%</span></td><td>1순위 · 콘텐츠 · 퍼포먼스 마케팅 담당</td><td>«선스틱» 논브랜드 검색어의 자사 유입 · 노출 순위</td><td><span class="ph">사내 지표 기준값 입력</span></td><td>확대: 자사 유입이 늘어날 경우 단계적 확대 · 중단: 유입 변화가 없을 경우 현행으로 원복</td></tr><tr id="task-A2"><td><span class="no">A2</span></td><td><b>브랜드 사전 점검 후 논브랜드 재집계</b></td><td>브랜드와 제품 라인 추가 수집 생략으로 논브랜드에 브랜드 혼입 가능</td><td>2순위 · 데이터 분석 담당</td><td>보강 전후 브랜드 수 · 논브랜드 비중</td><td><span class="ph">사내 지표 기준값 입력</span></td><td>확대: 브랜드 혼입이 없을 경우 논브랜드 비중 확정 후 단계적 확대 · 중단: 사전 보강 후에도 혼입이 남을 경우 현행으로 원복</td></tr><tr id="task-A3"><td><span class="no">A3</span></td><td><b>확장 수집 후 수집 범위 재판정</b></td><td>1단계 조회가 조회 한도에 걸려 수집 범위 판정 보류</td><td>3순위 · 데이터 분석 담당</td><td>마지막 수집 단계의 신규 검색량 비율</td><td><span class="ph">사내 지표 기준값 입력</span></td><td>확대: 비율이 판정 기준치 아래일 경우 세부 카테고리 비율 확정 후 단계적 확대 · 중단: 추가 수집 3회 뒤에도 기준치 위일 경우 현행으로 원복</td></tr></tbody></table></div></section><section class="d3-sheet" id="r5"><header class="d3-h"><span>05 · 리스크 및 후속 검증</span><strong>리스크 및 후속 검증</strong></header><div class="two"><div><div class="risks"><h3>리스크 및 미검토 영역</h3><ul><li>검색량은 판매가 아닙니다. 관심의 크기이며 구매로 이어진다는 보장이 없습니다.</li><li>세부 카테고리는 검색어 표기로 나눈 것이어서, 세부 유형을 적지 않은 검색은 «선크림 일반»에 남습니다.</li><li>1단계 수집이 조회 한도에 걸려 수집 범위 밖 검색어가 남아 있을 수 있습니다.</li><li>브랜드와 제품 라인 추가 수집을 생략해, 브랜드 검색어 일부가 논브랜드로 남았을 수 있습니다.</li><li>월 단위 데이터이며 기준월은 2026-10입니다. 주간 변화를 재는 데 쓸 수 없습니다.</li></ul></div></div><div><div class="next"><h3>후속 검증 과제</h3><div class="stc-wrap"><div class="stc-h">실행 순서</div><div class="stc-row"><div class="stc"><span class=stc-id>A1</span><div class="stc-t">«선스틱» 논브랜드 콘텐츠 파일럿</div></div><span class="stc-ar" aria-hidden="true">→</span><div class="stc"><span class=stc-id>A2</span><div class="stc-t">브랜드 사전 점검 후 논브랜드 재집계</div></div><span class="stc-ar" aria-hidden="true">→</span><div class="stc"><span class=stc-id>A3</span><div class="stc-t">확장 수집 후 수집 범위 재판정</div></div></div></div><div class="paa-list"><details class="paa"><summary><svg class="paa-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.6 14.6 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="paa-q">«선스틱» <b>논브랜드 감소</b>가 이어집니까?</span></summary><div class="paa-bd"><p><span class="paa-lb">검증 방법</span>다음 기준월 월별 검색량을 조회해 같은 전년 동기 3개월 비교를 다시 집계</p><div><span class="paa-lb">판단 기준</span><ul><li><b>감소가 이어질 경우</b> → A1 대상을 «선크림 일반»을 뺀 세부 카테고리 중 논브랜드 검색이 늘고 있는 가장 큰 곳으로 재설정</li><li><b>멈출 경우</b> → A1 유지</li></ul></div><p><span class="paa-lb">비용</span>다음 기준월 월별 검색량 조회 · 크레딧 소요(조회 검색어 수 기준 견적)</p><details class="sk-tg"><summary><span class="sk">연계 스킬 · 초기 트렌드 신호 잡기</span><a class="sk-link" href="https://lm-skill-catalog.vercel.app/skills/spot-trends/" target="_blank" rel="noopener">스킬 라이브러리에서 보기 ↗</a></summary><table class="sk-kv"><tr><th>연계 스킬</th><td>초기 트렌드 신호 잡기 <code>spot-trends</code></td></tr><tr><th>인계 항목</th><td>주목 세부 카테고리 <span class="note">선스틱</span> · 논브랜드 상위 검색어 <span class="note">선스틱 · 썬스틱 · 선스틱 추천</span> · 국가 <span class="note">kr</span></td></tr><tr><th>인계 파일</th><td><code>next/spot-trends.json</code> (리포트와 같은 폴더)</td></tr><tr><th>실행 방법</th><td>Claude에서 <code>/spot-trends</code> 스킬을 부르고 인계 파일을 함께 넘깁니다.</td></tr></table></details></div></details><details class="paa"><summary><svg class="paa-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.6 14.6 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="paa-q"><b>논브랜드에 남은 브랜드</b>는 없습니까?</span></summary><div class="paa-bd"><p><span class="paa-lb">검증 방법</span>논브랜드 상위 <span class="fact" title="[가정] · 분석 설정">50개</span> 검색어에서 브랜드 이름 후보 점검</p><div><span class="paa-lb">판단 기준</span><ul><li><b>브랜드가 있을 경우</b> → 사전 보강 후 재집계</li><li><b>없을 경우</b> → 논브랜드 비중 확정</li></ul></div><p><span class="paa-lb">비용</span>추가 조회 없이 저장된 결과로 확인</p><details class="sk-tg"><summary><span class="sk">연계 스킬 · 분야별 브랜드 검색 순위 보기</span><a class="sk-link" href="https://lm-skill-catalog.vercel.app/skills/rank-category-brands/" target="_blank" rel="noopener">스킬 라이브러리에서 보기 ↗</a></summary><table class="sk-kv"><tr><th>연계 스킬</th><td>분야별 브랜드 검색 순위 보기 <code>rank-category-brands</code></td></tr><tr><th>인계 항목</th><td>검색어 전체 목록 · 국가 <span class="note">kr</span></td></tr><tr><th>인계 파일</th><td><code>next/rank-category-brands.json</code> (리포트와 같은 폴더)</td></tr><tr><th>실행 방법</th><td>Claude에서 <code>/rank-category-brands</code> 스킬을 부르고 인계 파일을 함께 넘깁니다.</td></tr></table></details></div></details><details class="paa"><summary><svg class="paa-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.6 14.6 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="paa-q">«선스틱» 검색은 <b>어떤 니즈</b>입니까?</span></summary><div class="paa-bd"><p><span class="paa-lb">검증 방법</span>논브랜드 상위 검색어의 기능 · 속성 · 불편 분류</p><div><span class="paa-lb">판단 기준</span><ul><li><b>불편 · 요구가 뚜렷할 경우</b> → A1 콘텐츠 주제로 반영</li><li><b>흩어질 경우</b> → A1 범위 축소</li></ul></div><p><span class="paa-lb">비용</span>연계 스킬 견적 기준</p><details class="sk-tg"><summary><span class="sk">연계 스킬 · 고객 불편 · 니즈 찾기</span><a class="sk-link" href="https://lm-skill-catalog.vercel.app/skills/find-customer-needs/" target="_blank" rel="noopener">스킬 라이브러리에서 보기 ↗</a></summary><table class="sk-kv"><tr><th>연계 스킬</th><td>고객 불편 · 니즈 찾기 <code>find-customer-needs</code></td></tr><tr><th>인계 항목</th><td>시드 <span class="note">선크림</span> · 논브랜드 상위 검색어 <span class="note">선스틱 · 썬스틱 · 선스틱 추천</span></td></tr><tr><th>인계 파일</th><td><code>next/find-customer-needs.json</code> (리포트와 같은 폴더)</td></tr><tr><th>실행 방법</th><td>Claude에서 <code>/find-customer-needs</code> 스킬을 부르고 인계 파일을 함께 넘깁니다.</td></tr></table></details></div></details></div></div></div></div></section><section class="d3-sheet" id="r6"><header class="d3-h"><span>06 · 분석 범위 및 데이터</span><strong>분석 범위 및 데이터</strong></header><div class="tbl"><table class="kv"><tbody><tr><th scope="row">데이터 조회일</th><td>2026-12-10</td></tr><tr><th scope="row">데이터 기준월</th><td>2026-10</td></tr><tr><th scope="row">국가</th><td>한국</td></tr><tr><th scope="row">분석 대상 검색어</th><td>시드 «선크림»과 별칭 → 1단계 연관 검색어 → 세부 카테고리 이름별 2단계 연관 검색어 → 검색량 조회 · 분류</td></tr><tr><th scope="row">데이터 공백</th><td>검색량이 없는 검색어는 합계에서 빠짐 · 결측 월이 있는 검색어는 추세 계산에서 제외(0으로 합산하지 않음)</td></tr><tr><th scope="row">제외 대상</th><td>우산·양산(선크림 아님) · 헤어·두피용(선크림 아님) · 같은 검색의 중복 행</td></tr><tr><th scope="row">비교 기간</th><td>최근 12개월 2025-11~2026-10 · 최근 3개월 2026-08~2026-10 · 전년 같은 3개월 2025-08~2025-10</td></tr></tbody></table></div></section><section class="d3-sheet" id="r7"><header class="d3-h"><span>07 · 분석 방법론 및 검토 기록</span><strong>분석 방법론 및 검토 기록</strong></header><div class="tbl wide basis"><table><caption>분석 전제 (Assumptions) · 사내 기준 보강 시 결과가 달라질 수 있습니다</caption><thead><tr><th>항목</th><th>적용 상태</th><th>내용</th></tr></thead><tbody><tr><th>분류 사전</th><td>스킬 기본</td><td>스킬 기본 사전을 적용했습니다. 사내 분류 사전을 반영하면 분류와 순위가 달라질 수 있습니다.</td></tr><tr><th>비즈니스 맥락</th><td>예시</td><td>예시 설정을 적용했습니다 (세부 카테고리 축 · 브랜드 사전 · 제외 대상). 실행 과제의 담당과 기준값은 제안입니다.</td></tr><tr><th>판정 규칙</th><td>가정 5개</td><td>가정 기준 5개: 세부 카테고리 축(제형) · 수집 범위 판정 기준치 · 논브랜드 판정(브랜드 사전 기준) · 같은 검색의 중복 판정 · 브랜드와 제품 라인 추가 수집 생략. 사내 기준을 적용하면 판정이 달라질 수 있습니다.</td></tr><tr><th>보강 시 변동 가능 항목</th><td>목록</td><td>세부 카테고리 비율 · 논브랜드 비중 · 주목 세부 카테고리(«선크림 일반»을 뺀 세부 카테고리 중 논브랜드 검색량이 가장 큰 곳) · 실행 과제의 대상과 기준값</td></tr></tbody></table></div><h3 class="d3-sub">분석 기준 · 검토 기록 · 호출 기록</h3><div class="tbl wide"><table><caption>분석 기준</caption><thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">비고</th></tr></thead><tbody><tr><td>분석 시점</td><td>기준월 2026-10 · 조회일 2026-12-10 · 마지막 달 완결 점검 통과</td><td class="note"></td></tr><tr><td>세부 카테고리 (가정)</td><td>분류 사전의 제형 축 · 세부 유형이 적히지 않은 검색은 «선크림 일반»</td><td class="note"></td></tr><tr><td>논브랜드</td><td>분류 사전의 브랜드 · 제조사 이름이 걸리지 않은 검색어</td><td class="note"></td></tr><tr><td>검색량</td><td>최근 12개월 합 · 같은 검색의 중복 행은 한 번만 · 표기변형(선 · 썬)은 각각 합산(이번 분석은 같은 검색 묶음 기준과 같은 값)</td><td class="note"></td></tr><tr><td>수집 범위 판정 (가정)</td><td>마지막 수집 단계의 신규 검색량 비율이 판정 기준치 아래면 도달 · 조회 한도에 걸린 조회가 있으면 보류</td><td class="note">기준치 <span class="fact" title="[가정] · 수집 범위 판정">20%</span></td></tr><tr><td>생략한 단계</td><td>브랜드와 제품 라인 추가 수집(사용자 결정 · 예산 안)</td><td class="note"></td></tr><tr><td>주목 세부 카테고리</td><td>«선크림 일반»을 뺀 세부 카테고리 중 논브랜드 검색량이 가장 큰 곳</td><td class="note"></td></tr><tr><td>작성 분담</td><td>수치는 계산 코드로 산출 · 핵심 판단과 실행 과제는 작성 규칙 적용 · 문구는 별도 검토자 확인</td><td class="note"></td></tr></tbody></table></div><div class="tbl wide"><table><caption>독립 검토 기록</caption><thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead><tbody><tr><td>판정</td><td>PASS</td></tr><tr><td>검토자</td><td>문장을 쓰지 않은 독립 검토자</td></tr><tr><td>판정일</td><td>2026-12-14</td></tr><tr><td>검토 범위</td><td>렌더된 화면 글자 전부 · 사실 오류 · 오해 소지 · 사실과의 모순 · 금지 어휘 · 경영진 가독성</td></tr></tbody></table></div></section></main></div><div class="d3-doc" id="brief"><nav class="d3-nav" aria-label="전략 브리프 목차"><div class="k">전략 브리프 목차</div><div class="n">선크림 시장 검색어 지도</div><a href="#b1">01. 핵심 전략 인사이트</a><a href="#b2">02. 실행 과제 A1 플레이북</a><a href="#b3">03. 실행 과제 A2 플레이북</a><a href="#b4">04. 단계별 후속 검증 로드맵</a><a href="#b5">05. 핵심 데이터 및 유의사항</a><div class="ft">기준월<b>2026-10</b>한국</div></nav><main class="d3-sheets"><section class="d3-sheet first" id="b1"><div class="d3-kick"><span>STRATEGY BRIEF</span><b>핵심 인사이트 및 실행 전략 · 선크림 시장 검색어 지도</b></div><header class="d3-h"><span>01 · 핵심 전략 인사이트</span><strong>핵심 인사이트 및 실행 전략</strong></header><div class="d3-thesis"><div class="lb">전략적 핵심 판단 (Strategic Thesis)<span class=tg>검색 관심 지표 기반 가설 · 사내 지표 검증 · 수집 범위 판정 보류</span></div><div class="d3-ans">논브랜드 검색이 가장 큰 «선스틱»부터 콘텐츠 파일럿으로 검증합니다.</div><ul class=th-pts><li>«선스틱»의 논브랜드 검색량은 <span class="fact" title="[추정] · C11~C26">1,079,318건</span>으로 «선크림 일반»을 뺀 세부 카테고리 중 가장 큽니다 [추정].</li><li>«선스틱» 논브랜드 검색은 전년 동기 3개월 대비 <span class="fact" title="[추정] · C11~C26">-13.0%</span>입니다(결측 월 없는 검색어 <span class="fact" title="[실제 데이터] · C11~C26">919개</span> 기준).</li><li>1단계 수집이 조회 한도에 걸려 수집 범위 판정을 보류했습니다.</li></ul></div><p class="basis-line" role="note"><b>분석 전제</b> 분류 사전: 스킬 기본 · 비즈니스 맥락: 예시 · 판정 규칙: 가정 5개. 사내 기준 보강 시 변동 가능 항목: 세부 카테고리 비율 · 논브랜드 비중 · 주목 세부 카테고리(«선크림 일반»을 뺀 세부 카테고리 중 논브랜드 검색량이 가장 큰 곳) · 실행 과제의 대상과 기준값.</p><div style="height:14px"></div><article class="d3-card"><div class="hd"><span class="d3-no">INSIGHT 01</span><div><h4>검색량 대부분은 세부 유형이 적히지 않은 «선크림 일반» 검색입니다</h4><div class=der>근거 강도 중간 · 검색어별 합산 · 분류 사전 기준</div></div></div><ul><li>세부 유형이 적히지 않은 «선크림 일반» 검색이 전체 검색량의 <span class="fact" title="[추정] · C11~C26">79.2%</span>입니다 [추정].</li><li>«선스틱»이 전체 검색량의 <span class="fact" title="[추정] · C11~C26">10.1%</span>로 세부 유형 중 가장 크고, «선쿠션»이 <span class="fact" title="[추정] · C11~C26">4.1%</span>로 뒤를 잇습니다 [추정].</li><li>세부 카테고리는 «선크림 일반»과 제형 <span class="fact" title="[실제 데이터] · 분류 사전">7개</span>로 나눴습니다.</li></ul><div class="ti-plain sowhat"><strong>전략적 함의</strong> 세부 유형을 적은 검색 중 «선스틱»이 가장 커서 (해석), A1은 «선스틱» 검색에서 시작합니다 (가설)</div></article><article class="d3-card"><div class="hd"><span class="d3-no">INSIGHT 02</span><div><h4>브랜드 이름이 분류되지 않은 검색이 전체 검색량의 <span class="fact" title="[추정] · C11~C26">43.7%</span>입니다</h4><div class=der>근거 강도 중간 · 브랜드 분류는 수집 검색어 기준 · 브랜드와 제품 라인 추가 수집은 생략</div></div></div><ul><li>브랜드가 분류되지 않은 검색은 전체 최근 12개월 검색량의 <span class="fact" title="[추정] · C11~C26">43.7%</span>입니다 [추정].</li><li>«선스틱»의 논브랜드 검색량은 <span class="fact" title="[추정] · C11~C26">1,079,318건</span>으로 «선크림 일반»을 뺀 세부 카테고리 중 가장 큽니다 [추정].</li><li>«선스프레이·미스트»는 논브랜드 비중이 <span class="fact" title="[추정] · C11~C26">69.7%</span>로 «선스틱»(<span class="fact" title="[추정] · C11~C26">41.6%</span>)보다 높습니다 [추정].</li></ul><div class="ti-plain sowhat"><strong>전략적 함의</strong> 브랜드를 정하기 전 검색으로 볼 수 있는 비중이 커서 (해석), 진입 여지는 논브랜드 검색어 대응 콘텐츠 파일럿으로 검증합니다 (가설)</div></article><article class="d3-card"><div class="hd"><span class="d3-no">INSIGHT 03</span><div><h4>«선스틱» 논브랜드 검색은 전년 동기보다 줄고 있습니다</h4><div class=der>근거 강도 중간 · 결측 월이 있는 검색어 제외 · 3개월 한 창의 값</div></div></div><ul><li>결측 월 없는 «선스틱» 논브랜드 검색어 <span class="fact" title="[실제 데이터] · C11~C26">919개</span>의 최근 3개월 검색량은 전년 동기 3개월 대비 <span class="fact" title="[추정] · C11~C26">-13.0%</span>입니다.</li><li>논브랜드 검색이 늘고 있는 곳은 «선젤·에센스·세럼»(<span class="fact" title="[추정] · C11~C26">+21.4%</span>) · «선로션·플루이드·밀크»(<span class="fact" title="[추정] · C11~C26">+13.5%</span>)입니다.</li><li>«선크림 일반» 논브랜드 검색은 같은 기간 <span class="fact" title="[추정] · C11~C26">+1.8%</span>입니다.</li></ul><div class="ti-plain sowhat"><strong>전략적 함의</strong> «선스틱» 논브랜드 수요가 줄고 있어 (해석), 감소가 이어지는지 다시 집계해 A1 대상을 재설정할지 정합니다 (가설)</div></article><article class="d3-card"><div class="hd"><span class="d3-no">INSIGHT 04</span><div><h4>수집 범위가 아직 확정되지 않았습니다</h4><div class=der>근거 강도 높음 · 수집 단계별 신규 검색량 직접 계산</div></div></div><ul><li>1단계 연관 검색어 조회가 조회 한도(<span class="fact" title="[실제 데이터] · C1">10,000개</span>)만큼 검색어를 모아 목록이 잘렸습니다.</li><li>마지막 수집 단계의 신규 검색량 비율은 <span class="fact" title="[추정] · 수집 범위 판정">19.2%</span>로 기준치 <span class="fact" title="[가정] · 수집 범위 판정">20%</span> 아래이나, 잘린 수집 뒤라 판정을 보류했습니다.</li><li>검색량 조회에서 값이 없는 검색어 <span class="fact" title="[실제 데이터] · C11~C26">1,644개</span>는 검색량 합계에 들지 않았습니다.</li></ul><div class="ti-plain sowhat"><strong>전략적 함의</strong> 1단계 수집이 조회 한도에서 잘려, 세부 카테고리 비율은 A3 재판정 뒤에 확정하는 것이 맞습니다 (해석)</div></article></section><section class="d3-sheet" id="b2"><header class="d3-h"><span>02 · 실행 과제 A1 플레이북</span><strong>«선스틱» 논브랜드 콘텐츠 파일럿 (A1) 실행 설계</strong></header><table class="d3-kv d3-play"><thead><tr><th>항목</th><th>실행 기준 및 세부 설계</th></tr></thead><tbody><tr><th>과제 ID · 우선순위</th><td>A1 · 1순위 · 담당: 콘텐츠 · 퍼포먼스 마케팅 담당</td></tr><tr><th>적용 대상 (Scope)</th><td>검색어 묶음: «선스틱», «썬스틱», «선스틱 추천» · «선스틱» 브랜드 없는 검색어 상위</td></tr><tr><th>조정 방식</th><td>«선스틱» 논브랜드 콘텐츠 파일럿<div class="note">논브랜드 상위 검색어를 주제로 자사 콘텐츠 · 검색광고 문구를 만들어 반응 확인 · 대상은 A2 · A3 결과로 다시 확인</div></td></tr><tr><th>근거 (Rationale)</th><td>논브랜드 검색량 <span class="fact" title="[추정] · C11~C26">1,079,318건</span>로 세부 유형 중 최대 · 결측 월 없는 검색어 기준 전년 동기 3개월 대비 <span class="fact" title="[추정] · C11~C26">-13.0%</span></td></tr><tr><th>측정 지표 (KPI)</th><td>«선스틱» 논브랜드 검색어의 자사 유입 · 노출 순위<div class="note">기준값 <span class="ph">사내 지표 기준값 입력</span></div></td></tr><tr><th>확대 조건 (Scale)</th><td>자사 유입이 늘어날 경우 단계적 확대</td></tr><tr><th>중단 조건 (Stop)</th><td>유입 변화가 없을 경우 현행으로 원복</td></tr></tbody></table></section><section class="d3-sheet" id="b3"><header class="d3-h"><span>03 · 실행 과제 A2 플레이북</span><strong>브랜드 사전 점검 후 논브랜드 재집계 (A2) 실행 설계</strong></header><table class="d3-kv d3-play"><thead><tr><th>항목</th><th>실행 기준 및 세부 설계</th></tr></thead><tbody><tr><th>과제 ID · 우선순위</th><td>A2 · 2순위 · 담당: 데이터 분석 담당</td></tr><tr><th>적용 대상 (Scope)</th><td>논브랜드 상위 <span class="fact" title="[가정] · 분석 설정">50개</span> 검색어</td></tr><tr><th>조정 방식</th><td>브랜드 사전 점검 후 논브랜드 재집계<div class="note">논브랜드 상위 검색어에서 브랜드 이름 후보를 찾아 분류 사전에 넣고 다시 집계</div></td></tr><tr><th>근거 (Rationale)</th><td>브랜드와 제품 라인 추가 수집 생략으로 논브랜드에 브랜드 혼입 가능</td></tr><tr><th>측정 지표 (KPI)</th><td>보강 전후 브랜드 수 · 논브랜드 비중<div class="note">기준값 <span class="ph">사내 지표 기준값 입력</span></div></td></tr><tr><th>확대 조건 (Scale)</th><td>브랜드 혼입이 없을 경우 논브랜드 비중 확정 후 단계적 확대</td></tr><tr><th>중단 조건 (Stop)</th><td>사전 보강 후에도 혼입이 남을 경우 현행으로 원복</td></tr></tbody></table></section><section class="d3-sheet" id="b4"><header class="d3-h"><span>04 · 단계별 후속 검증 로드맵</span><strong>단계별 후속 검증 로드맵</strong></header><div class="paa-list"><details class="paa"><summary><svg class="paa-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.6 14.6 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="paa-q">«선스틱» <b>논브랜드 감소</b>가 이어집니까?</span><span class="paa-st">STEP 1</span></summary><div class="paa-bd"><p><span class="paa-lb">검증 방법</span>다음 기준월 월별 검색량을 조회해 같은 전년 동기 3개월 비교를 다시 집계</p><div><span class="paa-lb">판단 기준</span><ul><li><b>감소가 이어질 경우</b> → A1 대상을 «선크림 일반»을 뺀 세부 카테고리 중 논브랜드 검색이 늘고 있는 가장 큰 곳으로 재설정</li><li><b>멈출 경우</b> → A1 유지</li></ul></div><p><span class="paa-lb">비용</span>다음 기준월 월별 검색량 조회 · 크레딧 소요(조회 검색어 수 기준 견적)</p><details class="sk-tg"><summary><span class="sk">연계 스킬 · 초기 트렌드 신호 잡기</span><a class="sk-link" href="https://lm-skill-catalog.vercel.app/skills/spot-trends/" target="_blank" rel="noopener">스킬 라이브러리에서 보기 ↗</a></summary><table class="sk-kv"><tr><th>연계 스킬</th><td>초기 트렌드 신호 잡기 <code>spot-trends</code></td></tr><tr><th>인계 항목</th><td>주목 세부 카테고리 <span class="note">선스틱</span> · 논브랜드 상위 검색어 <span class="note">선스틱 · 썬스틱 · 선스틱 추천</span> · 국가 <span class="note">kr</span></td></tr><tr><th>인계 파일</th><td><code>next/spot-trends.json</code> (리포트와 같은 폴더)</td></tr><tr><th>실행 방법</th><td>Claude에서 <code>/spot-trends</code> 스킬을 부르고 인계 파일을 함께 넘깁니다.</td></tr></table></details></div></details><details class="paa"><summary><svg class="paa-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.6 14.6 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="paa-q"><b>논브랜드에 남은 브랜드</b>는 없습니까?</span><span class="paa-st">STEP 2</span></summary><div class="paa-bd"><p><span class="paa-lb">검증 방법</span>논브랜드 상위 <span class="fact" title="[가정] · 분석 설정">50개</span> 검색어에서 브랜드 이름 후보 점검</p><div><span class="paa-lb">판단 기준</span><ul><li><b>브랜드가 있을 경우</b> → 사전 보강 후 재집계</li><li><b>없을 경우</b> → 논브랜드 비중 확정</li></ul></div><p><span class="paa-lb">비용</span>추가 조회 없이 저장된 결과로 확인</p><details class="sk-tg"><summary><span class="sk">연계 스킬 · 분야별 브랜드 검색 순위 보기</span><a class="sk-link" href="https://lm-skill-catalog.vercel.app/skills/rank-category-brands/" target="_blank" rel="noopener">스킬 라이브러리에서 보기 ↗</a></summary><table class="sk-kv"><tr><th>연계 스킬</th><td>분야별 브랜드 검색 순위 보기 <code>rank-category-brands</code></td></tr><tr><th>인계 항목</th><td>검색어 전체 목록 · 국가 <span class="note">kr</span></td></tr><tr><th>인계 파일</th><td><code>next/rank-category-brands.json</code> (리포트와 같은 폴더)</td></tr><tr><th>실행 방법</th><td>Claude에서 <code>/rank-category-brands</code> 스킬을 부르고 인계 파일을 함께 넘깁니다.</td></tr></table></details></div></details><details class="paa"><summary><svg class="paa-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.6 14.6 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="paa-q">«선스틱» 검색은 <b>어떤 니즈</b>입니까?</span><span class="paa-st">STEP 3</span></summary><div class="paa-bd"><p><span class="paa-lb">검증 방법</span>논브랜드 상위 검색어의 기능 · 속성 · 불편 분류</p><div><span class="paa-lb">판단 기준</span><ul><li><b>불편 · 요구가 뚜렷할 경우</b> → A1 콘텐츠 주제로 반영</li><li><b>흩어질 경우</b> → A1 범위 축소</li></ul></div><p><span class="paa-lb">비용</span>연계 스킬 견적 기준</p><details class="sk-tg"><summary><span class="sk">연계 스킬 · 고객 불편 · 니즈 찾기</span><a class="sk-link" href="https://lm-skill-catalog.vercel.app/skills/find-customer-needs/" target="_blank" rel="noopener">스킬 라이브러리에서 보기 ↗</a></summary><table class="sk-kv"><tr><th>연계 스킬</th><td>고객 불편 · 니즈 찾기 <code>find-customer-needs</code></td></tr><tr><th>인계 항목</th><td>시드 <span class="note">선크림</span> · 논브랜드 상위 검색어 <span class="note">선스틱 · 썬스틱 · 선스틱 추천</span></td></tr><tr><th>인계 파일</th><td><code>next/find-customer-needs.json</code> (리포트와 같은 폴더)</td></tr><tr><th>실행 방법</th><td>Claude에서 <code>/find-customer-needs</code> 스킬을 부르고 인계 파일을 함께 넘깁니다.</td></tr></table></details></div></details></div></section><section class="d3-sheet" id="b5"><header class="d3-h"><span>05 · 핵심 데이터 및 유의사항</span><strong>세부 카테고리 구성</strong></header><div class="tbl wide"><dl class="meta"><div><dt>기간</dt><dd>2026-10까지 12개월</dd></div><div><dt>단위</dt><dd>개 · 건 · %</dd></div><div><dt>계산법</dt><dd>분류 사전의 제형 축 · 세부 유형이 적히지 않은 검색은 «선크림 일반» · 같은 검색의 중복 행 제외 · 표기변형(선 · 썬)은 각각 합산</dd></div><div><dt>출처</dt><dd>검색량 조회 응답 · 분류 사전(호출 기록 참고)</dd></div><div><dt>한계</dt><dd>분류는 검색어 표기 기준 [추정] · 합계 행은 세부 카테고리 값을 더한 값</dd></div></dl><table><caption>세부 카테고리 구성</caption><thead><tr><th scope="col">세부 카테고리</th><th scope="col" class=num>검색어(개)</th><th scope="col" class=num>검색량(건)</th><th scope="col">비율(%)</th><th scope="col" class=num>논브랜드 검색량(건)</th><th scope="col">논브랜드 비중(%)</th></tr></thead><tbody><tr><td>선크림 일반</td><td class=num>9,213</td><td class=num>20,443,017</td><td>79.2</td><td class=num>9,075,072</td><td>44.4</td></tr><tr><td>선스틱</td><td class=num>2,687</td><td class=num>2,596,065</td><td>10.1</td><td class=num>1,079,318</td><td>41.6</td></tr><tr><td>선쿠션</td><td class=num>811</td><td class=num>1,054,118</td><td>4.1</td><td class=num>432,653</td><td>41.0</td></tr><tr><td>선젤·에센스·세럼</td><td class=num>907</td><td class=num>980,249</td><td>3.8</td><td class=num>253,164</td><td>25.8</td></tr><tr><td>선스프레이·미스트</td><td class=num>664</td><td class=num>350,273</td><td>1.4</td><td class=num>244,186</td><td>69.7</td></tr><tr><td>선로션·플루이드·밀크</td><td class=num>616</td><td class=num>247,518</td><td>1.0</td><td class=num>113,833</td><td>46.0</td></tr><tr><td>선파우더</td><td class=num>126</td><td class=num>129,310</td><td>0.5</td><td class=num>63,873</td><td>49.4</td></tr><tr><td>먹는 자외선 차단제</td><td class=num>8</td><td class=num>9,170</td><td>0.0</td><td class=num>8,851</td><td>96.5</td></tr><tr><td>합계</td><td class=num>15,032</td><td class=num>25,809,720</td><td>100.0</td><td class=num>11,270,950</td><td>43.7</td></tr></tbody></table></div><div class="d3-note"><b>미검토 영역 및 전략 수립 시 유의사항</b><ul><li>판매 · 매출 · 광고 성과</li><li>브랜드와 제품 라인 추가 수집 범위</li><li>검색량 변화의 원인(출시 · 계절 · 이슈)</li><li>검색량은 판매가 아닙니다. 관심의 크기이며 구매로 이어진다는 보장이 없습니다.</li><li>세부 카테고리는 검색어 표기로 나눈 것이어서, 세부 유형을 적지 않은 검색은 «선크림 일반»에 남습니다.</li><li>1단계 수집이 조회 한도에 걸려 수집 범위 밖 검색어가 남아 있을 수 있습니다.</li><li>브랜드와 제품 라인 추가 수집을 생략해, 브랜드 검색어 일부가 논브랜드로 남았을 수 있습니다.</li><li>월 단위 데이터이며 기준월은 2026-10입니다. 주간 변화를 재는 데 쓸 수 없습니다.</li></ul></div><div class="tbl wide basis"><table><caption>분석 전제 (Assumptions) · 사내 기준 보강 시 결과가 달라질 수 있습니다</caption><thead><tr><th>항목</th><th>적용 상태</th><th>내용</th></tr></thead><tbody><tr><th>분류 사전</th><td>스킬 기본</td><td>스킬 기본 사전을 적용했습니다. 사내 분류 사전을 반영하면 분류와 순위가 달라질 수 있습니다.</td></tr><tr><th>비즈니스 맥락</th><td>예시</td><td>예시 설정을 적용했습니다 (세부 카테고리 축 · 브랜드 사전 · 제외 대상). 실행 과제의 담당과 기준값은 제안입니다.</td></tr><tr><th>판정 규칙</th><td>가정 5개</td><td>가정 기준 5개: 세부 카테고리 축(제형) · 수집 범위 판정 기준치 · 논브랜드 판정(브랜드 사전 기준) · 같은 검색의 중복 판정 · 브랜드와 제품 라인 추가 수집 생략. 사내 기준을 적용하면 판정이 달라질 수 있습니다.</td></tr><tr><th>보강 시 변동 가능 항목</th><td>목록</td><td>세부 카테고리 비율 · 논브랜드 비중 · 주목 세부 카테고리(«선크림 일반»을 뺀 세부 카테고리 중 논브랜드 검색량이 가장 큰 곳) · 실행 과제의 대상과 기준값</td></tr></tbody></table></div></section></main></div><div class="d3-doc" id="appx"><nav class="d3-nav" aria-label="부록 데이터 목차"><div class="k">부록 목차</div><div class="n">상세 원자료 · 산술식</div><a href="#a1">01. 세부 카테고리 구성</a><a href="#a2">02. 논브랜드 3개월 추세</a><a href="#a3">03. «선스틱» 논브랜드 상위</a><a href="#a4">04. 수집 단계별 검색량</a><a href="#a5">05. 연관 검색어 수집 범위</a><a href="#a6">06. 핵심 사실 목록 (Ledger)</a><a href="#a7">07. 지표 정의 및 산술식</a><a href="#a8">08. 호출 로그 및 비용 보고서</a><div class="ft">기준월<b>2026-10</b>한국</div></nav><main class="d3-sheets"><section class="d3-sheet first" id="a1"><div class="d3-kick"><span>APPENDIX DATA</span><b>선크림 시장 검색어 지도</b></div><header class="d3-h"><span>부록 01</span><strong>세부 카테고리 구성</strong></header><div class="tbl wide"><dl class="meta"><div><dt>기간</dt><dd>2026-10까지 12개월</dd></div><div><dt>단위</dt><dd>개 · 건 · %</dd></div><div><dt>계산법</dt><dd>분류 사전의 제형 축 · 세부 유형이 적히지 않은 검색은 «선크림 일반» · 같은 검색의 중복 행 제외 · 표기변형(선 · 썬)은 각각 합산</dd></div><div><dt>출처</dt><dd>검색량 조회 응답 · 분류 사전(호출 기록 참고)</dd></div><div><dt>한계</dt><dd>분류는 검색어 표기 기준 [추정] · 합계 행은 세부 카테고리 값을 더한 값</dd></div></dl><table><caption>세부 카테고리 구성</caption><thead><tr><th scope="col">세부 카테고리</th><th scope="col" class=num>검색어(개)</th><th scope="col" class=num>검색량(건)</th><th scope="col">비율(%)</th><th scope="col" class=num>논브랜드 검색량(건)</th><th scope="col">논브랜드 비중(%)</th></tr></thead><tbody><tr><td>선크림 일반</td><td class=num>9,213</td><td class=num>20,443,017</td><td>79.2</td><td class=num>9,075,072</td><td>44.4</td></tr><tr><td>선스틱</td><td class=num>2,687</td><td class=num>2,596,065</td><td>10.1</td><td class=num>1,079,318</td><td>41.6</td></tr><tr><td>선쿠션</td><td class=num>811</td><td class=num>1,054,118</td><td>4.1</td><td class=num>432,653</td><td>41.0</td></tr><tr><td>선젤·에센스·세럼</td><td class=num>907</td><td class=num>980,249</td><td>3.8</td><td class=num>253,164</td><td>25.8</td></tr><tr><td>선스프레이·미스트</td><td class=num>664</td><td class=num>350,273</td><td>1.4</td><td class=num>244,186</td><td>69.7</td></tr><tr><td>선로션·플루이드·밀크</td><td class=num>616</td><td class=num>247,518</td><td>1.0</td><td class=num>113,833</td><td>46.0</td></tr><tr><td>선파우더</td><td class=num>126</td><td class=num>129,310</td><td>0.5</td><td class=num>63,873</td><td>49.4</td></tr><tr><td>먹는 자외선 차단제</td><td class=num>8</td><td class=num>9,170</td><td>0.0</td><td class=num>8,851</td><td>96.5</td></tr><tr><td>합계</td><td class=num>15,032</td><td class=num>25,809,720</td><td>100.0</td><td class=num>11,270,950</td><td>43.7</td></tr></tbody></table></div></section><section class="d3-sheet" id="a2"><header class="d3-h"><span>부록 02</span><strong>논브랜드 3개월 추세</strong></header><div class="tbl wide"><dl class="meta"><div><dt>기간</dt><dd>2025-08~2025-10 대비 2026-08~2026-10</dd></div><div><dt>단위</dt><dd>개 · 건 · %</dd></div><div><dt>계산법</dt><dd>세부 카테고리별 논브랜드 검색어의 3개월 월 검색량 합 · 결측 월이 있는 검색어 제외</dd></div><div><dt>출처</dt><dd>검색량 조회 응답 → 월별 검색량(호출 기록 참고)</dd></div><div><dt>한계</dt><dd>검색량이 작은 세부 카테고리는 증감률이 크게 흔들림 · 원인 미판정</dd></div></dl><table><caption>논브랜드 3개월 추세</caption><thead><tr><th scope="col">세부 카테고리</th><th scope="col" class=num>계산 검색어(개)</th><th scope="col" class=num>전년 동기 2025-08~2025-10</th><th scope="col" class=num>최근 3개월 2026-08~2026-10</th><th scope="col" class=num>절대 증감</th><th scope="col" class=num>증감률(%)</th></tr></thead><tbody><tr><td>선크림 일반</td><td class=num>5,414</td><td class=num>1,846,344</td><td class=num>1,880,132</td><td class=num>+33,788</td><td class=num>+1.8%</td></tr><tr><td>선스틱</td><td class=num>919</td><td class=num>224,474</td><td class=num>195,356</td><td class=num>-29,118</td><td class=num>-13.0%</td></tr><tr><td>선쿠션</td><td class=num>299</td><td class=num>87,758</td><td class=num>72,485</td><td class=num>-15,273</td><td class=num>-17.4%</td></tr><tr><td>선젤·에센스·세럼</td><td class=num>212</td><td class=num>46,343</td><td class=num>56,282</td><td class=num>+9,939</td><td class=num>+21.4%</td></tr><tr><td>선스프레이·미스트</td><td class=num>225</td><td class=num>63,615</td><td class=num>44,222</td><td class=num>-19,393</td><td class=num>-30.5%</td></tr><tr><td>선로션·플루이드·밀크</td><td class=num>194</td><td class=num>20,994</td><td class=num>23,835</td><td class=num>+2,841</td><td class=num>+13.5%</td></tr><tr><td>선파우더</td><td class=num>42</td><td class=num>16,025</td><td class=num>7,362</td><td class=num>-8,663</td><td class=num>-54.1%</td></tr><tr><td>먹는 자외선 차단제</td><td class=num>7</td><td class=num>1,720</td><td class=num>1,380</td><td class=num>-340</td><td class=num>-19.8%</td></tr></tbody></table></div></section><section class="d3-sheet" id="a3"><header class="d3-h"><span>부록 03</span><strong>«선스틱» 논브랜드 상위</strong></header><div class="tbl wide"><dl class="meta"><div><dt>기간</dt><dd>2026-10까지 12개월 · 증감 2025-08~2025-10 대비 2026-08~2026-10</dd></div><div><dt>단위</dt><dd>건 · %</dd></div><div><dt>계산법</dt><dd>«선스틱» 가운데 브랜드가 분류되지 않은 검색어를 최근 12개월 검색량 순으로 10개</dd></div><div><dt>출처</dt><dd>검색량 조회 응답 · 분류 사전(호출 기록 참고)</dd></div><div><dt>한계</dt><dd>마지막 달 점검은 검색어별 표시이며 비교 창은 그대로 · 표기변형(선 · 썬)은 따로 셈</dd></div></dl><table><caption>«선스틱» 논브랜드 상위</caption><thead><tr><th scope="col">검색어</th><th scope="col" class=num>최근 12개월(건)</th><th scope="col">전년 동기 3개월 대비(%)</th><th scope="col">마지막 달 점검</th></tr></thead><tbody><tr><td>선스틱</td><td class=num>209,340</td><td>-20.3</td><td>이상 없음</td></tr><tr><td>썬스틱</td><td class=num>154,360</td><td>-22.6</td><td>이상 없음</td></tr><tr><td>선스틱 추천</td><td class=num>97,100</td><td>+97.9</td><td>이상 없음</td></tr><tr><td>다이소 선스틱</td><td class=num>49,360</td><td>+23.1</td><td>이상 없음</td></tr><tr><td>썬스틱 추천</td><td class=num>26,810</td><td>-26.1</td><td>이상 없음</td></tr><tr><td>무기자차 선스틱</td><td class=num>26,740</td><td>-20.8</td><td>이상 없음</td></tr><tr><td>스틱 선크림</td><td class=num>18,410</td><td>-39.3</td><td>이상 없음</td></tr><tr><td>px 선스틱</td><td class=num>17,110</td><td>-6.3</td><td>이상 없음</td></tr><tr><td>스틱 썬크림</td><td class=num>16,450</td><td>+41.5</td><td>이상 없음</td></tr><tr><td>올리브영 선스틱</td><td class=num>15,820</td><td>-24.3</td><td>이상 없음</td></tr></tbody></table></div></section><section class="d3-sheet" id="a4"><header class="d3-h"><span>부록 04</span><strong>수집 단계별 검색량</strong></header><div class="tbl wide"><dl class="meta"><div><dt>기간</dt><dd>조회일 기준</dd></div><div><dt>단위</dt><dd>건 · %</dd></div><div><dt>계산법</dt><dd>검색어가 처음 나온 단계별로 최근 12개월 검색량 합 · 같은 검색의 중복 행 제외</dd></div><div><dt>출처</dt><dd>연관 검색어 조회 · 검색량 조회 응답(호출 기록 참고)</dd></div><div><dt>한계</dt><dd>1단계 조회가 조회 한도에 걸려 1단계 목록이 완결이 아님 · 브랜드와 제품 라인 추가 수집은 생략</dd></div></dl><table><caption>수집 단계별 검색량</caption><thead><tr><th scope="col">수집 단계</th><th scope="col" class=num>새로 나온 검색량(건)</th><th scope="col">전체 검색량 대비(%)</th></tr></thead><tbody><tr><td>1단계 · 시드 연관 검색어</td><td class=num>20,841,980</td><td>80.8</td></tr><tr><td>2단계 · 세부 카테고리 연관 검색어</td><td class=num>4,967,740</td><td>19.2</td></tr></tbody></table></div></section><section class="d3-sheet" id="a5"><header class="d3-h"><span>부록 05</span><strong>연관 검색어 수집 범위</strong></header><div class="tbl wide"><dl class="meta"><div><dt>기간</dt><dd>조회일 기준</dd></div><div><dt>단위</dt><dd>개</dd></div><div><dt>계산법</dt><dd>기준 검색어 묶음마다 연관 검색어 조회 · 모은 검색어 수가 조회 한도와 같으면 목록이 잘린 것</dd></div><div><dt>출처</dt><dd>연관 검색어 조회 응답(호출 기록 참고)</dd></div><div><dt>한계</dt><dd>한도에 걸린 묶음의 목록은 완결이 아님</dd></div></dl><table><caption>연관 검색어 수집 범위</caption><thead><tr><th scope="col">기준 검색어</th><th scope="col">조회 한도</th><th scope="col">모은 검색어</th><th scope="col">상태</th></tr></thead><tbody><tr><td>선크림 · 썬크림 · sunscreen · 선블록 외 2개</td><td>10,000</td><td>10,000</td><td>한도에 걸림</td></tr><tr><td>선파우더 · sunscreen powder</td><td>10,000</td><td>112</td><td>한도 아래</td></tr><tr><td>먹는 자외선 차단제 · 먹는 선크림</td><td>10,000</td><td>12</td><td>한도 아래</td></tr><tr><td>선쿠션 · 썬쿠션 · 선팩트 · sun cushion</td><td>10,000</td><td>754</td><td>한도 아래</td></tr><tr><td>선젤 · 선에센스 · 선세럼 · sun essence 외 1개</td><td>10,000</td><td>853</td><td>한도 아래</td></tr><tr><td>선스프레이 · 썬스프레이 · 선미스트 · sunscreen spray</td><td>10,000</td><td>646</td><td>한도 아래</td></tr><tr><td>선로션 · 썬로션 · 선밀크 · sunscreen lotion 외 1개</td><td>10,000</td><td>555</td><td>한도 아래</td></tr><tr><td>선스틱 · 썬스틱 · sun stick · sunscreen stick</td><td>10,000</td><td>2,645</td><td>한도 아래</td></tr></tbody></table></div></section><section class="d3-sheet" id="a6"><header class="d3-h"><span>부록 06</span><strong>핵심 사실 목록 (Ledger)</strong><p>리포트에 쓴 모든 수치의 값 · 라벨 · 계산 근거입니다. 엑셀 «사실 목록» 시트에도 같은 값이 있습니다.</p></header><h3>핵심 사실 목록</h3><div class="tbl wide"><table><thead><tr><th scope="col">ID</th><th scope="col" class="num">값</th><th scope="col">지표</th><th scope="col">구분</th><th scope="col">라벨</th><th scope="col">계산 근거</th><th scope="col">출처</th></tr></thead><tbody><tr id="fact-ROWS"><th scope="row">ROWS</th><td class="num">15,208개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>수집 검색어 목록의 행 수(같은 검색의 중복 행 포함)</td><td><a href="#call-C1">C1</a>~<a href="#call-C9">C9</a></td></tr><tr id="fact-DUP"><th scope="row">DUP</th><td class="num">176개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>48개월 시계열이 다른 검색어와 완전히 같은 행(같은 검색의 중복)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-NOVOL"><th scope="row">NOVOL</th><td class="num">1,644개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>검색량 조회에서 값이 없는 검색어 행</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-VOL_HI"><th scope="row">VOL_HI</th><td class="num">25,809,720건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>전체 최근 12개월 검색량(표기변형을 각각 합산 · 표기변형을 하나로 묶어 세어도 같은 값)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-NB_LO"><th scope="row">NB_LO</th><td class="num">11,270,950건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>브랜드가 분류되지 않은 검색어의 최근 12개월 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-NB_SH_LO"><th scope="row">NB_SH_LO</th><td class="num">43.7%</td><td><a href="#metric-nb_share">논브랜드 비중</a></td><td>파생</td><td>[추정]</td><td>논브랜드 검색량 ÷ 전체 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-N_SUB"><th scope="row">N_SUB</th><td class="num">7개</td><td><a href="#metric-n_set">분석 설정 값</a></td><td>기준값</td><td>[실제 데이터]</td><td>«선크림 일반»을 뺀 세부 카테고리 수(분류 사전)</td><td>분류 사전</td></tr><tr id="fact-S1_N"><th scope="row">S1_N</th><td class="num">9,213개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선크림 일반» 검색어 수(같은 검색의 중복 제외)</td><td><a href="#call-C1">C1</a>~<a href="#call-C9">C9</a></td></tr><tr id="fact-S1_V"><th scope="row">S1_V</th><td class="num">20,443,017건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선크림 일반» 최근 12개월 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S1_SH"><th scope="row">S1_SH</th><td class="num">79.2%</td><td><a href="#metric-share">검색량 비율</a></td><td>파생</td><td>[추정]</td><td>«선크림 일반» 검색량 ÷ 전체 검색량(세부 카테고리 합)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S1_NBV"><th scope="row">S1_NBV</th><td class="num">9,075,072건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선크림 일반» 논브랜드 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S1_NBS"><th scope="row">S1_NBS</th><td class="num">44.4%</td><td><a href="#metric-nb_share">논브랜드 비중</a></td><td>파생</td><td>[추정]</td><td>«선크림 일반» 논브랜드 검색량 ÷ «선크림 일반» 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S2_N"><th scope="row">S2_N</th><td class="num">2,687개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선스틱» 검색어 수(같은 검색의 중복 제외)</td><td><a href="#call-C1">C1</a>~<a href="#call-C9">C9</a></td></tr><tr id="fact-S2_V"><th scope="row">S2_V</th><td class="num">2,596,065건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선스틱» 최근 12개월 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S2_SH"><th scope="row">S2_SH</th><td class="num">10.1%</td><td><a href="#metric-share">검색량 비율</a></td><td>파생</td><td>[추정]</td><td>«선스틱» 검색량 ÷ 전체 검색량(세부 카테고리 합)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S2_NBV"><th scope="row">S2_NBV</th><td class="num">1,079,318건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선스틱» 논브랜드 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S2_NBS"><th scope="row">S2_NBS</th><td class="num">41.6%</td><td><a href="#metric-nb_share">논브랜드 비중</a></td><td>파생</td><td>[추정]</td><td>«선스틱» 논브랜드 검색량 ÷ «선스틱» 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S3_N"><th scope="row">S3_N</th><td class="num">811개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선쿠션» 검색어 수(같은 검색의 중복 제외)</td><td><a href="#call-C1">C1</a>~<a href="#call-C9">C9</a></td></tr><tr id="fact-S3_V"><th scope="row">S3_V</th><td class="num">1,054,118건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선쿠션» 최근 12개월 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S3_SH"><th scope="row">S3_SH</th><td class="num">4.1%</td><td><a href="#metric-share">검색량 비율</a></td><td>파생</td><td>[추정]</td><td>«선쿠션» 검색량 ÷ 전체 검색량(세부 카테고리 합)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S3_NBV"><th scope="row">S3_NBV</th><td class="num">432,653건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선쿠션» 논브랜드 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S3_NBS"><th scope="row">S3_NBS</th><td class="num">41.0%</td><td><a href="#metric-nb_share">논브랜드 비중</a></td><td>파생</td><td>[추정]</td><td>«선쿠션» 논브랜드 검색량 ÷ «선쿠션» 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S4_N"><th scope="row">S4_N</th><td class="num">907개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선젤·에센스·세럼» 검색어 수(같은 검색의 중복 제외)</td><td><a href="#call-C1">C1</a>~<a href="#call-C9">C9</a></td></tr><tr id="fact-S4_V"><th scope="row">S4_V</th><td class="num">980,249건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선젤·에센스·세럼» 최근 12개월 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S4_SH"><th scope="row">S4_SH</th><td class="num">3.8%</td><td><a href="#metric-share">검색량 비율</a></td><td>파생</td><td>[추정]</td><td>«선젤·에센스·세럼» 검색량 ÷ 전체 검색량(세부 카테고리 합)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S4_NBV"><th scope="row">S4_NBV</th><td class="num">253,164건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선젤·에센스·세럼» 논브랜드 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S4_NBS"><th scope="row">S4_NBS</th><td class="num">25.8%</td><td><a href="#metric-nb_share">논브랜드 비중</a></td><td>파생</td><td>[추정]</td><td>«선젤·에센스·세럼» 논브랜드 검색량 ÷ «선젤·에센스·세럼» 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S5_N"><th scope="row">S5_N</th><td class="num">664개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선스프레이·미스트» 검색어 수(같은 검색의 중복 제외)</td><td><a href="#call-C1">C1</a>~<a href="#call-C9">C9</a></td></tr><tr id="fact-S5_V"><th scope="row">S5_V</th><td class="num">350,273건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선스프레이·미스트» 최근 12개월 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S5_SH"><th scope="row">S5_SH</th><td class="num">1.4%</td><td><a href="#metric-share">검색량 비율</a></td><td>파생</td><td>[추정]</td><td>«선스프레이·미스트» 검색량 ÷ 전체 검색량(세부 카테고리 합)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S5_NBV"><th scope="row">S5_NBV</th><td class="num">244,186건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선스프레이·미스트» 논브랜드 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S5_NBS"><th scope="row">S5_NBS</th><td class="num">69.7%</td><td><a href="#metric-nb_share">논브랜드 비중</a></td><td>파생</td><td>[추정]</td><td>«선스프레이·미스트» 논브랜드 검색량 ÷ «선스프레이·미스트» 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S6_N"><th scope="row">S6_N</th><td class="num">616개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선로션·플루이드·밀크» 검색어 수(같은 검색의 중복 제외)</td><td><a href="#call-C1">C1</a>~<a href="#call-C9">C9</a></td></tr><tr id="fact-S6_V"><th scope="row">S6_V</th><td class="num">247,518건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선로션·플루이드·밀크» 최근 12개월 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S6_SH"><th scope="row">S6_SH</th><td class="num">1.0%</td><td><a href="#metric-share">검색량 비율</a></td><td>파생</td><td>[추정]</td><td>«선로션·플루이드·밀크» 검색량 ÷ 전체 검색량(세부 카테고리 합)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S6_NBV"><th scope="row">S6_NBV</th><td class="num">113,833건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선로션·플루이드·밀크» 논브랜드 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S6_NBS"><th scope="row">S6_NBS</th><td class="num">46.0%</td><td><a href="#metric-nb_share">논브랜드 비중</a></td><td>파생</td><td>[추정]</td><td>«선로션·플루이드·밀크» 논브랜드 검색량 ÷ «선로션·플루이드·밀크» 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S7_N"><th scope="row">S7_N</th><td class="num">126개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선파우더» 검색어 수(같은 검색의 중복 제외)</td><td><a href="#call-C1">C1</a>~<a href="#call-C9">C9</a></td></tr><tr id="fact-S7_V"><th scope="row">S7_V</th><td class="num">129,310건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선파우더» 최근 12개월 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S7_SH"><th scope="row">S7_SH</th><td class="num">0.5%</td><td><a href="#metric-share">검색량 비율</a></td><td>파생</td><td>[추정]</td><td>«선파우더» 검색량 ÷ 전체 검색량(세부 카테고리 합)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S7_NBV"><th scope="row">S7_NBV</th><td class="num">63,873건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«선파우더» 논브랜드 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S7_NBS"><th scope="row">S7_NBS</th><td class="num">49.4%</td><td><a href="#metric-nb_share">논브랜드 비중</a></td><td>파생</td><td>[추정]</td><td>«선파우더» 논브랜드 검색량 ÷ «선파우더» 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S8_N"><th scope="row">S8_N</th><td class="num">8개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«먹는 자외선 차단제» 검색어 수(같은 검색의 중복 제외)</td><td><a href="#call-C1">C1</a>~<a href="#call-C9">C9</a></td></tr><tr id="fact-S8_V"><th scope="row">S8_V</th><td class="num">9,170건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«먹는 자외선 차단제» 최근 12개월 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S8_SH"><th scope="row">S8_SH</th><td class="num">0.0%</td><td><a href="#metric-share">검색량 비율</a></td><td>파생</td><td>[추정]</td><td>«먹는 자외선 차단제» 검색량 ÷ 전체 검색량(세부 카테고리 합)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S8_NBV"><th scope="row">S8_NBV</th><td class="num">8,851건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>«먹는 자외선 차단제» 논브랜드 검색량(검색어별 합산)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S8_NBS"><th scope="row">S8_NBS</th><td class="num">96.5%</td><td><a href="#metric-nb_share">논브랜드 비중</a></td><td>파생</td><td>[추정]</td><td>«먹는 자외선 차단제» 논브랜드 검색량 ÷ «먹는 자외선 차단제» 검색량</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-SUB_TOT"><th scope="row">SUB_TOT</th><td class="num">25,809,720건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>세부 카테고리 검색량 합(전체 검색량)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S1_TC"><th scope="row">S1_TC</th><td class="num">1,880,132건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선크림 일반» 논브랜드 검색어 2026-08~2026-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S1_TP"><th scope="row">S1_TP</th><td class="num">1,846,344건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선크림 일반» 논브랜드 검색어 2025-08~2025-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S1_TY"><th scope="row">S1_TY</th><td class="num">+1.8%</td><td><a href="#metric-yoy3">전년 동기 3개월 증감률</a></td><td>파생</td><td>[추정]</td><td>«선크림 일반» 2026-08~2026-10 합 ÷ 2025-08~2025-10 합 − 1(결측 월 있는 검색어 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S1_TK"><th scope="row">S1_TK</th><td class="num">5,414개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선크림 일반» 추세 계산에 든 논브랜드 검색어 수</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S2_TC"><th scope="row">S2_TC</th><td class="num">195,356건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선스틱» 논브랜드 검색어 2026-08~2026-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S2_TP"><th scope="row">S2_TP</th><td class="num">224,474건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선스틱» 논브랜드 검색어 2025-08~2025-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S2_TY"><th scope="row">S2_TY</th><td class="num">-13.0%</td><td><a href="#metric-yoy3">전년 동기 3개월 증감률</a></td><td>파생</td><td>[추정]</td><td>«선스틱» 2026-08~2026-10 합 ÷ 2025-08~2025-10 합 − 1(결측 월 있는 검색어 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S2_TK"><th scope="row">S2_TK</th><td class="num">919개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선스틱» 추세 계산에 든 논브랜드 검색어 수</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S3_TC"><th scope="row">S3_TC</th><td class="num">72,485건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선쿠션» 논브랜드 검색어 2026-08~2026-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S3_TP"><th scope="row">S3_TP</th><td class="num">87,758건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선쿠션» 논브랜드 검색어 2025-08~2025-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S3_TY"><th scope="row">S3_TY</th><td class="num">-17.4%</td><td><a href="#metric-yoy3">전년 동기 3개월 증감률</a></td><td>파생</td><td>[추정]</td><td>«선쿠션» 2026-08~2026-10 합 ÷ 2025-08~2025-10 합 − 1(결측 월 있는 검색어 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S3_TK"><th scope="row">S3_TK</th><td class="num">299개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선쿠션» 추세 계산에 든 논브랜드 검색어 수</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S4_TC"><th scope="row">S4_TC</th><td class="num">56,282건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선젤·에센스·세럼» 논브랜드 검색어 2026-08~2026-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S4_TP"><th scope="row">S4_TP</th><td class="num">46,343건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선젤·에센스·세럼» 논브랜드 검색어 2025-08~2025-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S4_TY"><th scope="row">S4_TY</th><td class="num">+21.4%</td><td><a href="#metric-yoy3">전년 동기 3개월 증감률</a></td><td>파생</td><td>[추정]</td><td>«선젤·에센스·세럼» 2026-08~2026-10 합 ÷ 2025-08~2025-10 합 − 1(결측 월 있는 검색어 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S4_TK"><th scope="row">S4_TK</th><td class="num">212개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선젤·에센스·세럼» 추세 계산에 든 논브랜드 검색어 수</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S5_TC"><th scope="row">S5_TC</th><td class="num">44,222건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선스프레이·미스트» 논브랜드 검색어 2026-08~2026-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S5_TP"><th scope="row">S5_TP</th><td class="num">63,615건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선스프레이·미스트» 논브랜드 검색어 2025-08~2025-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S5_TY"><th scope="row">S5_TY</th><td class="num">-30.5%</td><td><a href="#metric-yoy3">전년 동기 3개월 증감률</a></td><td>파생</td><td>[추정]</td><td>«선스프레이·미스트» 2026-08~2026-10 합 ÷ 2025-08~2025-10 합 − 1(결측 월 있는 검색어 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S5_TK"><th scope="row">S5_TK</th><td class="num">225개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선스프레이·미스트» 추세 계산에 든 논브랜드 검색어 수</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S6_TC"><th scope="row">S6_TC</th><td class="num">23,835건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선로션·플루이드·밀크» 논브랜드 검색어 2026-08~2026-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S6_TP"><th scope="row">S6_TP</th><td class="num">20,994건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선로션·플루이드·밀크» 논브랜드 검색어 2025-08~2025-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S6_TY"><th scope="row">S6_TY</th><td class="num">+13.5%</td><td><a href="#metric-yoy3">전년 동기 3개월 증감률</a></td><td>파생</td><td>[추정]</td><td>«선로션·플루이드·밀크» 2026-08~2026-10 합 ÷ 2025-08~2025-10 합 − 1(결측 월 있는 검색어 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S6_TK"><th scope="row">S6_TK</th><td class="num">194개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선로션·플루이드·밀크» 추세 계산에 든 논브랜드 검색어 수</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S7_TC"><th scope="row">S7_TC</th><td class="num">7,362건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선파우더» 논브랜드 검색어 2026-08~2026-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S7_TP"><th scope="row">S7_TP</th><td class="num">16,025건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«선파우더» 논브랜드 검색어 2025-08~2025-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S7_TY"><th scope="row">S7_TY</th><td class="num">-54.1%</td><td><a href="#metric-yoy3">전년 동기 3개월 증감률</a></td><td>파생</td><td>[추정]</td><td>«선파우더» 2026-08~2026-10 합 ÷ 2025-08~2025-10 합 − 1(결측 월 있는 검색어 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S7_TK"><th scope="row">S7_TK</th><td class="num">42개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«선파우더» 추세 계산에 든 논브랜드 검색어 수</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S8_TC"><th scope="row">S8_TC</th><td class="num">1,380건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«먹는 자외선 차단제» 논브랜드 검색어 2026-08~2026-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S8_TP"><th scope="row">S8_TP</th><td class="num">1,720건</td><td><a href="#metric-win3">3개월 검색량</a></td><td>집계</td><td>[실제 데이터]</td><td>«먹는 자외선 차단제» 논브랜드 검색어 2025-08~2025-10 검색량 합</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S8_TY"><th scope="row">S8_TY</th><td class="num">-19.8%</td><td><a href="#metric-yoy3">전년 동기 3개월 증감률</a></td><td>파생</td><td>[추정]</td><td>«먹는 자외선 차단제» 2026-08~2026-10 합 ÷ 2025-08~2025-10 합 − 1(결측 월 있는 검색어 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-S8_TK"><th scope="row">S8_TK</th><td class="num">7개</td><td><a href="#metric-n_kw">검색어 수</a></td><td>집계</td><td>[실제 데이터]</td><td>«먹는 자외선 차단제» 추세 계산에 든 논브랜드 검색어 수</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-COV_SH"><th scope="row">COV_SH</th><td class="num">19.2%</td><td><a href="#metric-contrib">마지막 수집 단계의 신규 검색량 비율</a></td><td>판정</td><td>[추정]</td><td>마지막 수집 단계(2단계) 신규 검색량 ÷ 누적 검색량</td><td>수집 범위 판정</td></tr><tr id="fact-COV_TH"><th scope="row">COV_TH</th><td class="num">20%</td><td><a href="#metric-n_set">분석 설정 값</a></td><td>기준값</td><td>[가정]</td><td>수집 범위 판정 기준치(마지막 수집 단계의 신규 검색량 비율이 이 값 아래면 도달)</td><td>수집 범위 판정</td></tr><tr id="fact-ST1_LIM"><th scope="row">ST1_LIM</th><td class="num">10,000개</td><td><a href="#metric-n_set">분석 설정 값</a></td><td>기준값</td><td>[실제 데이터]</td><td>1단계 연관 검색어 조회의 조회 한도</td><td><a href="#call-C1">C1</a></td></tr><tr id="fact-ST1_GOT"><th scope="row">ST1_GOT</th><td class="num">10,000개</td><td><a href="#metric-n_set">분석 설정 값</a></td><td>기준값</td><td>[실제 데이터]</td><td>1단계 연관 검색어 조회에서 모은 검색어 수</td><td><a href="#call-C1">C1</a></td></tr><tr id="fact-ST1_VOL"><th scope="row">ST1_VOL</th><td class="num">20,841,980건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>1단계에서 처음 나온 검색어의 최근 12개월 검색량(중복 행 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-ST2_VOL"><th scope="row">ST2_VOL</th><td class="num">4,967,740건</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>집계</td><td>[추정]</td><td>2단계에서 처음 나온 검색어의 최근 12개월 검색량(중복 행 제외)</td><td><a href="#call-C11">C11</a>~<a href="#call-C26">C26</a></td></tr><tr id="fact-TOP_CHK"><th scope="row">TOP_CHK</th><td class="num">50개</td><td><a href="#metric-n_set">분석 설정 값</a></td><td>기준값</td><td>[가정]</td><td>브랜드 혼입을 점검할 논브랜드 상위 검색어 수(분석 설정)</td><td>분석 설정</td></tr><tr id="fact-N_R2"><th scope="row">N_R2</th><td class="num">7건</td><td><a href="#metric-n_set">분석 설정 값</a></td><td>기준값</td><td>[실제 데이터]</td><td>세부 카테고리 수집 호출 수</td><td><a href="#call-C3">C3</a>~<a href="#call-C9">C9</a></td></tr></tbody></table></div></section><section class="d3-sheet" id="a7"><header class="d3-h"><span>부록 07</span><strong>지표 정의 및 산술식</strong></header><h3>지표와 계산식 명세</h3><ul class="prose prose-pts"><li>원자료 값은 조회 결과를 그대로 옮겼습니다.</li><li>집계 · 파생 · 판정 값은 아래 계산식으로 산출했습니다.</li></ul><div class="tbl wide"><table><thead><tr><th scope="col">지표명</th><th scope="col">구분</th><th scope="col">출처 · 입력</th><th scope="col">산술식</th><th scope="col">단위</th></tr></thead><tbody><tr id="metric-n_kw"><th scope="row">검색어 수</th><td>집계</td><td>연관 검색어 조회 → 수집 검색어</td><td>수집 · 분류를 거친 검색어 행 수(같은 검색의 중복 행 포함 여부는 라벨에 표기)</td><td>개</td></tr><tr id="metric-vol12"><th scope="row">최근 12개월 검색량</th><td>집계</td><td>검색량 조회 → 12개월 검색량</td><td>검색어 12개월 검색량의 합 · 같은 검색의 중복 행은 한 번만 · 표기변형은 각각 합산</td><td>건</td></tr><tr id="metric-share"><th scope="row">검색량 비율</th><td>파생</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>세부 카테고리 검색량 ÷ 전체 검색량 × 100</td><td>%</td></tr><tr id="metric-nb_share"><th scope="row">논브랜드 비중</th><td>파생</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>브랜드가 분류되지 않은 검색어의 검색량 ÷ 같은 범위의 검색량 × 100</td><td>%</td></tr><tr id="metric-win3"><th scope="row">3개월 검색량</th><td>집계</td><td>검색량 조회 → 월별 검색량</td><td>비교 창 3개월의 월 검색량 합 · 결측 월이 있는 검색어는 제외</td><td>건</td></tr><tr id="metric-yoy3"><th scope="row">전년 동기 3개월 증감률</th><td>파생</td><td><a href="#metric-win3">3개월 검색량</a></td><td>(최근 3개월 합 − 전년 같은 3개월 합) ÷ 전년 같은 3개월 합 × 100</td><td>%</td></tr><tr id="metric-contrib"><th scope="row">마지막 수집 단계의 신규 검색량 비율</th><td>판정</td><td><a href="#metric-vol12">최근 12개월 검색량</a></td><td>마지막 수집 단계에서 새로 나온 검색어의 검색량 ÷ 누적 검색량 × 100</td><td>%</td></tr><tr id="metric-n_set"><th scope="row">분석 설정 값</th><td>기준값</td><td></td><td>조회 한도 · 판정 기준치 · 조회 수 등 설정과 집계 개수</td><td>개</td></tr></tbody></table></div></section><section class="d3-sheet" id="a8"><header class="d3-h"><span>부록 08</span><strong>호출 로그 및 비용 보고서</strong><p>데이터 조회 이력 (C1~C26) 및 크레딧 정산</p></header><h3 id="calls-seq">호출 순서</h3><ol class="calls"><li id="call-C1"><b>C1</b> · 1단계 수집 · 연관 검색어 조회 · 시드 «선크림»과 별칭의 연관 검색어<span class="note"> → 반환 10,000 · 20,180 크레딧</span></li><li id="call-C2"><b>C2</b> · 1단계 수집(같은 응답 재사용) · 연관 검색어 조회 · 시드 «선크림»과 별칭의 연관 검색어<span class="note"> → 반환 없음 · 0 크레딧 · 재사용: 저장된 1단계 응답</span></li><li id="call-C3"><b>C3</b> · 세부 카테고리 수집 · 연관 검색어 조회 · 세부 카테고리 이름의 연관 검색어<span class="note"> → 반환 112 · 284 크레딧</span></li><li id="call-C4"><b>C4</b> · 세부 카테고리 수집 · 연관 검색어 조회 · 세부 카테고리 이름의 연관 검색어<span class="note"> → 반환 12 · 84 크레딧</span></li><li id="call-C5"><b>C5</b> · 세부 카테고리 수집 · 연관 검색어 조회 · 세부 카테고리 이름의 연관 검색어<span class="note"> → 반환 754 · 1,628 크레딧</span></li><li id="call-C6"><b>C6</b> · 세부 카테고리 수집 · 연관 검색어 조회 · 세부 카테고리 이름의 연관 검색어<span class="note"> → 반환 853 · 1,856 크레딧</span></li><li id="call-C7"><b>C7</b> · 세부 카테고리 수집 · 연관 검색어 조회 · 세부 카테고리 이름의 연관 검색어<span class="note"> → 반환 646 · 1,412 크레딧</span></li><li id="call-C8"><b>C8</b> · 세부 카테고리 수집 · 연관 검색어 조회 · 세부 카테고리 이름의 연관 검색어<span class="note"> → 반환 555 · 1,260 크레딧</span></li><li id="call-C9"><b>C9</b> · 세부 카테고리 수집 · 연관 검색어 조회 · 세부 카테고리 이름의 연관 검색어<span class="note"> → 반환 2,645 · 5,410 크레딧</span></li><li id="call-C10"><b>C10</b> · 기준월 확인 · 기준월 확인 · 데이터 기준월 확인<span class="note"> → 반환 4 · 0 크레딧</span></li><li id="call-C11"><b>C11</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,031 · 1,000 크레딧</span></li><li id="call-C12"><b>C12</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C13"><b>C13</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C14"><b>C14</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C15"><b>C15</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C16"><b>C16</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C17"><b>C17</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C18"><b>C18</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C19"><b>C19</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C20"><b>C20</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C21"><b>C21</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 1,000 · 1,000 크레딧</span></li><li id="call-C22"><b>C22</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 856 · 1,000 크레딧</span></li><li id="call-C23"><b>C23</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 524 · 1,000 크레딧</span></li><li id="call-C24"><b>C24</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 636 · 1,000 크레딧</span></li><li id="call-C25"><b>C25</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 635 · 1,000 크레딧</span></li><li id="call-C26"><b>C26</b> · 검색량 조회 · 검색량 조회 · 수집한 검색어의 12개월 · 월별 검색량<span class="note"> → 반환 39 · 208 크레딧</span></li></ol><h3 id="calls-log">호출 로그</h3><div class="tbl wide"><table><thead><tr><th scope="col">ID</th><th scope="col">단계</th><th scope="col">시각</th><th scope="col">도구</th><th scope="col">호출 조건</th><th scope="col" class=num>반환 수</th><th scope="col" class=num>비용</th><th scope="col">데이터 마지막 달</th><th scope="col">상태</th></tr></thead><tbody><tr><td>C1</td><td>1단계 수집</td><td>2026-12-10 21:06</td><td>연관 검색어 조회</td><td>연관 검색어 조회 · 기준 검색어 «선크림 · 썬크림 · sunscreen · 선블록» 외 2개 · 조회 한도 10000 · 국가 한국</td><td class=num>10,000</td><td class=num>20,180</td><td>없음</td><td>정상</td></tr><tr><td>C2</td><td>1단계 수집(같은 응답 재사용)</td><td>2026-12-10 21:07</td><td>연관 검색어 조회</td><td>같은 기준 검색어의 저장된 1단계 응답 재사용</td><td class=num>없음</td><td class=num>0</td><td>없음</td><td>정상</td></tr><tr><td>C3</td><td>세부 카테고리 수집</td><td>2026-12-10 21:08</td><td>연관 검색어 조회</td><td>연관 검색어 조회 · 기준 검색어 «선파우더 · sunscreen powder» · 조회 한도 10000 · 국가 한국</td><td class=num>112</td><td class=num>284</td><td>없음</td><td>정상</td></tr><tr><td>C4</td><td>세부 카테고리 수집</td><td>2026-12-10 21:08</td><td>연관 검색어 조회</td><td>연관 검색어 조회 · 기준 검색어 «먹는 자외선 차단제 · 먹는 선크림» · 조회 한도 10000 · 국가 한국</td><td class=num>12</td><td class=num>84</td><td>없음</td><td>정상</td></tr><tr><td>C5</td><td>세부 카테고리 수집</td><td>2026-12-10 21:08</td><td>연관 검색어 조회</td><td>연관 검색어 조회 · 기준 검색어 «선쿠션 · 썬쿠션 · 선팩트 · sun cushion» · 조회 한도 10000 · 국가 한국</td><td class=num>754</td><td class=num>1,628</td><td>없음</td><td>정상</td></tr><tr><td>C6</td><td>세부 카테고리 수집</td><td>2026-12-10 21:08</td><td>연관 검색어 조회</td><td>연관 검색어 조회 · 기준 검색어 «선젤 · 선에센스 · 선세럼 · sun essence» 외 1개 · 조회 한도 10000 · 국가 한국</td><td class=num>853</td><td class=num>1,856</td><td>없음</td><td>정상</td></tr><tr><td>C7</td><td>세부 카테고리 수집</td><td>2026-12-10 21:08</td><td>연관 검색어 조회</td><td>연관 검색어 조회 · 기준 검색어 «선스프레이 · 썬스프레이 · 선미스트 · sunscreen spray» · 조회 한도 10000 · 국가 한국</td><td class=num>646</td><td class=num>1,412</td><td>없음</td><td>정상</td></tr><tr><td>C8</td><td>세부 카테고리 수집</td><td>2026-12-10 21:08</td><td>연관 검색어 조회</td><td>연관 검색어 조회 · 기준 검색어 «선로션 · 썬로션 · 선밀크 · sunscreen lotion» 외 1개 · 조회 한도 10000 · 국가 한국</td><td class=num>555</td><td class=num>1,260</td><td>없음</td><td>정상</td></tr><tr><td>C9</td><td>세부 카테고리 수집</td><td>2026-12-10 21:08</td><td>연관 검색어 조회</td><td>연관 검색어 조회 · 기준 검색어 «선스틱 · 썬스틱 · sun stick · sunscreen stick» · 조회 한도 10000 · 국가 한국</td><td class=num>2,645</td><td class=num>5,410</td><td>없음</td><td>정상</td></tr><tr><td>C10</td><td>기준월 확인</td><td>2026-12-10 23:16</td><td>기준월 확인</td><td>기준월 확인(무료)</td><td class=num>4</td><td class=num>0</td><td>없음</td><td>무료</td></tr><tr><td>C11</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,031</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C12</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C13</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C14</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C15</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C16</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C17</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C18</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C19</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C20</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C21</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>1,000</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C22</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>856</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C23</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>524</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C24</td><td>검색량 조회</td><td>2026-12-10 23:16</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>636</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C25</td><td>검색량 조회</td><td>2026-12-10 23:17</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 1000개</td><td class=num>635</td><td class=num>1,000</td><td>2026-10</td><td>정상</td></tr><tr><td>C26</td><td>검색량 조회</td><td>2026-12-10 23:17</td><td>검색량 조회</td><td>검색량 조회 · 국가 한국 · 검색어 208개</td><td class=num>39</td><td class=num>208</td><td>2026-10</td><td>정상</td></tr></tbody></table></div><h3 id="cost">비용 보고서</h3><div class="tbl"><table class="kv"><tbody><tr><th scope="row">이번 산출물 소진</th><td>47,322 크레딧 · 호출 26건의 비용 합(응답에 적힌 호출별 비용)</td></tr><tr><th scope="row">재사용 호출</th><td>1건 (비용 0)</td></tr><tr><th scope="row">견적 대비</th><td>견적 176,168 크레딧 · 차이 -128,846 크레딧</td></tr><tr><th scope="row">월간 누적</th><td>미반영</td></tr></tbody></table></div><div class="tbl"><table><caption>도구별</caption><thead><tr><th scope="col"></th><th scope="col" class="num">호출</th><th scope="col" class="num">비용(크레딧)</th><th scope="col" class="num">비중</th></tr></thead><tbody><tr><th scope="row">연관 검색어 조회</th><td class="num">9</td><td class="num">32,114</td><td class="num">67.9%</td></tr><tr><th scope="row">기준월 확인</th><td class="num">1</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><th scope="row">검색량 조회</th><td class="num">16</td><td class="num">15,208</td><td class="num">32.1%</td></tr></tbody></table></div><div class="tbl"><table><caption>단계별</caption><thead><tr><th scope="col"></th><th scope="col" class="num">호출</th><th scope="col" class="num">비용(크레딧)</th><th scope="col" class="num">비중</th></tr></thead><tbody><tr><th scope="row">1단계 수집</th><td class="num">1</td><td class="num">20,180</td><td class="num">42.6%</td></tr><tr><th scope="row">1단계 수집(같은 응답 재사용)</th><td class="num">1</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><th scope="row">세부 카테고리 수집</th><td class="num">7</td><td class="num">11,934</td><td class="num">25.2%</td></tr><tr><th scope="row">기준월 확인</th><td class="num">1</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><th scope="row">검색량 조회</th><td class="num">16</td><td class="num">15,208</td><td class="num">32.1%</td></tr></tbody></table></div></section></main></div><p class="ti-foot">map-your-market 2.3.0 · 렌더링 계약 v1.6</p>
+<script>
+(function(){var R=document.documentElement;R.classList.add('js');var docs=[].slice.call(document.querySelectorAll('.d3-doc'));if(!docs.length)return;
+var tabs=[].slice.call(document.querySelectorAll('.d3-bar a.tab'));
+function show(k){docs.forEach(function(d){d.classList.toggle('on',d.id===k)});tabs.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-doc')===k)})}
+function docOf(id){var el=id&&document.getElementById(id);var d=el&&el.closest('.d3-doc');return d?d.id:null}
+tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var k=a.getAttribute('data-doc');show(k);history.replaceState(null,'','#'+k);scrollTo(0,0)})});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('tab'))return;var k=docOf(decodeURIComponent(a.getAttribute('href').slice(1)));if(k)show(k)},true);
+addEventListener('hashchange',function(){var k=docOf(decodeURIComponent(location.hash.slice(1)));if(k)show(k)});
+var h=decodeURIComponent(location.hash.slice(1));show(docs.some(function(d){return d.id===h})?h:(docOf(h)||'report'));
+[].forEach.call(document.querySelectorAll('.xv-tabs button'),function(b){b.addEventListener('click',function(){var w=b.closest('.d3-sheet');
+ [].forEach.call(w.querySelectorAll('.xv-tabs button'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(w.querySelectorAll('.xv-pane'),function(x){x.hidden=x.id!==b.getAttribute('data-pane')})})});
+var pb=document.querySelector('.d3-bar button.pr');if(pb)pb.addEventListener('click',function(){print()});
+if('IntersectionObserver' in window){var links=[].slice.call(document.querySelectorAll('.d3-nav a'));
+var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-15% 0px -75% 0px'});
+[].forEach.call(document.querySelectorAll('.d3-sheet'),function(s){ob.observe(s)})}})();
+</script><script>
+(function(){var r=document.documentElement,b=document.querySelector('button.theme');
+function lab(){b.textContent=(r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'밝게':'어둡게'}
+if(b){b.addEventListener('click',function(){var d=(r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';r.setAttribute('data-theme',d?'light':'dark');lab()});lab();}
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.dataset.o=d.open;d.open=true})});
+addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=d.dataset.o==='true'})});
+function reveal(id){var el=id&&document.getElementById(id);for(var p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;return el}
+addEventListener('hashchange',function(){var el=reveal(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView()});
+if(location.hash)reveal(decodeURIComponent(location.hash.slice(1)));
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a)reveal(decodeURIComponent(a.getAttribute('href').slice(1)))});
+function hasTarget(){return document.querySelector('[data-kw-target]')}
+if(!hasTarget())setTimeout(function(){if(!hasTarget())document.querySelectorAll('button.kw').forEach(function(b){b.classList.add('off');b.title='이 페이지에는 검색어를 보여 줄 맵이 없습니다'})},0);
+document.addEventListener('click',function(e){var b=e.target.closest('button.kw');if(!b||b.classList.contains('off'))return;var t=hasTarget();if(!t)return;
+  reveal(t.id);t.scrollIntoView({block:'start'});});})();
+</script></body></html>

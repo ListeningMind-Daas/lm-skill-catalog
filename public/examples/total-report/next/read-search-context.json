@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "read-search-context",
+ "from_skill": "total-report",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "미표기(조회 시점의 최근 3개월 월평균)",
+ "questions": [
+  {
+   "question": "보조금 검색 뒤 **모델 검색 복귀**가 있습니까?",
+   "branches": [
+    {
+     "if": "모델 검색으로 돌아가는 경로가 있으면",
+     "then": "A1 안내에 그 경로의 모델 이름을 우선 배치"
+    },
+    {
+     "if": "돌아가는 경로가 없으면",
+     "then": "A1 구성 유지 · 차종별 실구매가 연결을 첫 화면에 배치"
+    }
+   ],
+   "pass": [
+    {
+     "label": "기준 검색어",
+     "value": "전기차 보조금"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

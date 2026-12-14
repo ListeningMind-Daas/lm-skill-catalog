@@ -1,0 +1,29 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "discover-sub-markets",
+ "from_skill": "discover-sub-markets",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-11",
+ "questions": [
+  {
+   "question": "확장 조회 뒤에도 «선쿠션»은 **숨은 하위 시장**입니까?",
+   "branches": [
+    {
+     "if": "판정이 유지되면",
+     "then": "«선쿠션»을 A1 다음 파일럿 후보에 추가 · 하위 시장 표에 확장 반영 값 기재"
+    },
+    {
+     "if": "하위 시장으로 바뀌면",
+     "then": "«선쿠션»을 숨은 하위 시장 목록에서 제외 · A1 유지"
+    }
+   ],
+   "pass": [
+    {
+     "label": "확장 권고 유형",
+     "value": "선쿠션"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "find-customer-needs",
+ "from_skill": "validate-product-ideas",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-11",
+ "questions": [
+  {
+   "question": "선세럼을 찾는 소비자의 **핵심 불편**은 무엇입니까?",
+   "branches": [
+    {
+     "if": "불편 유형이 속성 목록과 겹치면",
+     "then": "속성 목록을 유지하고 해당 속성을 검증 대상으로 둡니다"
+    },
+    {
+     "if": "겹치지 않으면",
+     "then": "속성 사전과 시드를 고칩니다"
+    }
+   ],
+   "pass": [
+    {
+     "label": "브랜드 없는 상위 검색어",
+     "value": "선세럼 선크림 차이 · 선세럼 추천 · 마데카소사이드 선세럼 · 선크림 선세럼 차이 · 수분 선세럼"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

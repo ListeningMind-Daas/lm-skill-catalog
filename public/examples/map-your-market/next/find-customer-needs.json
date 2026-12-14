@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "find-customer-needs",
+ "from_skill": "map-your-market",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "«선스틱» 검색은 **어떤 니즈**입니까?",
+   "branches": [
+    {
+     "if": "불편 · 요구가 뚜렷할 경우",
+     "then": "A1 콘텐츠 주제로 반영"
+    },
+    {
+     "if": "흩어질 경우",
+     "then": "A1 범위 축소"
+    }
+   ],
+   "pass": [
+    {
+     "label": "시드",
+     "value": "선크림"
+    },
+    {
+     "label": "논브랜드 상위 검색어",
+     "value": "선스틱 · 썬스틱 · 선스틱 추천"
+    }
+   ]
+  }
+ ]
+}

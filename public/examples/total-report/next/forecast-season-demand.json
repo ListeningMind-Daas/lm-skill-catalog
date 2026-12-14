@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "forecast-season-demand",
+ "from_skill": "total-report",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "미표기(조회 시점의 최근 3개월 월평균)",
+ "questions": [
+  {
+   "question": "보조금 검색에 **계절 변동**이 있습니까?",
+   "branches": [
+    {
+     "if": "정점 월이 뚜렷하면",
+     "then": "A1 안내는 정점 월 이전 갱신을 우선"
+    },
+    {
+     "if": "계절 변동이 작으면",
+     "then": "A1 상시 운영 유지"
+    }
+   ],
+   "pass": [
+    {
+     "label": "시드",
+     "value": "전기차 보조금"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

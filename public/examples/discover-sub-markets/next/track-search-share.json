@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "track-search-share",
+ "from_skill": "discover-sub-markets",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-11",
+ "questions": [
+  {
+   "question": "«선세럼» 안 **브랜드 검색 점유**는 어떻습니까?",
+   "branches": [
+    {
+     "if": "선두 브랜드 점유가 과반이면",
+     "then": "A1 중단 조건 재설정"
+    },
+    {
+     "if": "분산되어 있으면",
+     "then": "A1 단계적 확대 근거로 활용"
+    }
+   ],
+   "pass": [
+    {
+     "label": "유형 이름",
+     "value": "선세럼"
+    },
+    {
+     "label": "대표 검색어",
+     "value": "선세럼"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "rank-category-brands",
+ "from_skill": "map-your-market",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "**논브랜드에 남은 브랜드**는 없습니까?",
+   "branches": [
+    {
+     "if": "브랜드가 있을 경우",
+     "then": "사전 보강 후 재집계"
+    },
+    {
+     "if": "없을 경우",
+     "then": "논브랜드 비중 확정"
+    }
+   ],
+   "pass": [
+    {
+     "label": "검색어 전체 목록",
+     "file": "keyword_universe.csv"
+    },
+    {
+     "label": "국가",
+     "value": "kr"
+    }
+   ]
+  }
+ ]
+}

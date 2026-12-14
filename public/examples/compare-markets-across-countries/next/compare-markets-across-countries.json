@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "compare-markets-across-countries",
+ "from_skill": "compare-markets-across-countries",
+ "from_report": "index.html",
+ "gl": "kr · us · jp",
+ "latest_month": "2026-09",
+ "questions": [
+  {
+   "question": "**기준 검색어를 바꿔도** 국가 순위가 유지됩니까?",
+   "branches": [
+    {
+     "if": "유지되면",
+     "then": "국가 순위를 핵심 판단 근거로 씁니다"
+    },
+    {
+     "if": "바뀌면",
+     "then": "국가 순위를 기준 검색어 선택에 따른 민감도로 적고 단정하지 않습니다"
+    }
+   ],
+   "pass": [
+    {
+     "label": "국가",
+     "value": "kr · us · jp"
+    },
+    {
+     "label": "동의어 표",
+     "file": "concepts.json"
+    }
+   ]
+  }
+ ]
+}

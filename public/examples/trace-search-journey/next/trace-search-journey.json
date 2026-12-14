@@ -1,0 +1,49 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "trace-search-journey",
+ "from_skill": "trace-search-journey",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "최신 월 스냅샷",
+ "questions": [
+  {
+   "question": "표본을 늘려도 **다음 검색 상위 구성**이 유지됩니까?",
+   "branches": [
+    {
+     "if": "상위 구성이 유지되는 경우",
+     "then": "A1 실행 순서 유지"
+    },
+    {
+     "if": "1위가 바뀌는 경우",
+     "then": "A1 적용 대상을 새 1위 지점으로 재설정"
+    }
+   ],
+   "pass": [
+    {
+     "label": "분석 키워드",
+     "values": [
+      "선크림"
+     ]
+    },
+    {
+     "label": "국가",
+     "values": [
+      "kr"
+     ]
+    },
+    {
+     "label": "현재 조회 한도",
+     "values": [
+      "30"
+     ]
+    },
+    {
+     "label": "조정 항목",
+     "values": [
+      "조회 한도 확대"
+     ]
+    }
+   ]
+  }
+ ]
+}

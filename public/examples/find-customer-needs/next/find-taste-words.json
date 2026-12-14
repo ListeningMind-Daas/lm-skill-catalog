@@ -1,0 +1,33 @@
+{
+ "schema": "lm-skill-next/v1",
+ "to_skill": "find-taste-words",
+ "from_skill": "find-customer-needs",
+ "from_report": "index.html",
+ "gl": "kr",
+ "latest_month": "2026-10",
+ "questions": [
+  {
+   "question": "원하는 속성을 **어떤 표현**으로 찾습니까?",
+   "branches": [
+    {
+     "if": "표현이 모이면",
+     "then": "A1 콘텐츠 문구에 반영"
+    },
+    {
+     "if": "흩어지면",
+     "then": "A1 중단"
+    }
+   ],
+   "pass": [
+    {
+     "label": "속성 상위 항목",
+     "value": "사용 대상(아기·남성·임산부)"
+    },
+    {
+     "label": "대표 검색어",
+     "value": "남자 썬크림"
+    }
+   ]
+  }
+ ]
+}
