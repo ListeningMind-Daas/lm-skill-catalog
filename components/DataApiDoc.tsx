@@ -2,14 +2,6 @@ import { rebaseHtml } from "@/lib/site";
 import Link from "next/link";
 import dataApi from "@/data/data-api.json";
 
-const TOC = [
-  { id: "api-start", label: "시작하기" },
-  { id: "api-endpoints", label: "엔드포인트" },
-  { id: "api-common", label: "공통 규격" },
-  { id: "api-cost", label: "비용" },
-  { id: "api-errors", label: "오류" },
-];
-
 /** 데이터 API 문서 — 본문은 공개 OpenAPI 를 정리한 편집 데이터(data/data-api.json). 머리의 명세 판·확인일이 본문 기준이다 */
 export default function DataApiDoc() {
   return (
@@ -32,10 +24,6 @@ export default function DataApiDoc() {
           <Link className="btn" href="/">스킬 라이브러리로 돌아가기</Link>
         </div>
       </main>
-      <aside className="docs-toc">
-        <b>이 페이지에서</b>
-        {TOC.map((t) => <a key={t.id} href={`#${t.id}`}>{t.label}</a>)}
-      </aside>
     </>
   );
 }

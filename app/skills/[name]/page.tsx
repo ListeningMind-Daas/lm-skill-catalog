@@ -192,11 +192,6 @@ export default function SkillPage({ params }: { params: { name: string } }) {
           <Link className="btn" href="/">스킬 라이브러리로 돌아가기</Link>
         </div>
       </main>
-      <aside className="docs-toc">
-        <b>이 페이지에서</b>
-        {toc.map((t) => <a key={t.id} href={`#${t.id}`}>{t.label}</a>)}
-        <div className="toc-note">기술 사양과 비용은 공식 DaaS 문서에서 확인하세요.</div>
-      </aside>
     </>
   );
 }
