@@ -138,16 +138,28 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
     return () => { document.removeEventListener("click", on); clearTimeout(t); };
   }, [path]);
 
-  // 다른 페이지에서 #위치가 붙은 주소로 들어왔을 때 그 위치로 바로 옮긴다.
-  // 문서가 길어(데이터 API) 부드러운 스크롤이 화면 초기화 도중 끊겨 맨 위에 머무는 일이 있어, 초기화 뒤에 한 번 더 맞춘다.
+  // #위치가 붙은 주소로 들어왔을 때 그 위치로 바로 옮긴다.
+  // 문서가 길면(데이터 API) 부드러운 스크롤이 화면 초기화 도중 끊기거나, 글꼴이 늦게 들어와 줄 높이가 바뀌면서 위치가 어긋난다.
+  // 그래서 초기화 뒤 · 글꼴이 들어온 뒤 · 조금 뒤에 다시 맞추고, 사용자가 직접 움직이면 그만둔다.
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id || id.includes("=")) return; // 필터 상태(#j=…)는 위치가 아니다
-    const t = setTimeout(() => {
-      const el = document.getElementById(id);
-      if (el && Math.abs(el.getBoundingClientRect().top) > window.innerHeight / 2) el.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
-    }, 300);
-    return () => clearTimeout(t);
+    const raw = decodeURIComponent(window.location.hash.slice(1));
+    if (!raw || raw.includes("=")) return; // 필터 상태(#j=…)는 위치가 아니다
+    // 예전 주소(#api-path_finder)로 들어오면 지금 이름(#api-path-finder)으로 바꿔 준다
+    const id = raw.startsWith("api-") ? raw.replace(/_/g, "-") : raw;
+    if (id !== raw) window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#${id}`);
+    let stop = false;
+    const quit = () => { stop = true; };
+    const fix = () => {
+      const el = stop ? null : document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < 0 || top > 200) el.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
+    };
+    const timers = [300, 1200, 2500].map((ms) => setTimeout(fix, ms));
+    document.fonts?.ready.then(fix);
+    const evs = ["wheel", "touchstart", "keydown", "mousedown"] as const;
+    evs.forEach((n) => window.addEventListener(n, quit, { passive: true }));
+    return () => { stop = true; timers.forEach(clearTimeout); evs.forEach((n) => window.removeEventListener(n, quit)); };
   }, [path]);
 
   useEffect(() => {
