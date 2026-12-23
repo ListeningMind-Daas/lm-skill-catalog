@@ -5,6 +5,7 @@ import { exampleOf } from "@/components/ExampleFrame";
 import { catalog, descriptionParagraphs, groupOf, kitVersionOf, skillByName, testRunOf } from "@/lib/catalog";
 import { entryOf, specOf, specVersionGap } from "@/lib/library";
 import { renderSkillMarkdown } from "@/lib/markdown";
+import { skillDocsUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return catalog.skills.map((s) => ({ name: s.folder }));
@@ -35,6 +36,7 @@ export default function SkillPage({ params }: { params: { name: string } }) {
   const group = groupOf(s);
   const src = group?.source;
   const repoUrl = src?.url ? `${src.url}/tree/${src.tag ?? "main"}${src.layout === "root" ? "" : `/${src.path ?? "skills"}/${s.folder}`}` : null;
+  const docsUrl = skillDocsUrl(s.folder);
   const version = s.version ?? kitVersionOf(s);
   const ex = exampleOf(s.folder);
   const m = ex?.meta;
@@ -99,6 +101,7 @@ export default function SkillPage({ params }: { params: { name: string } }) {
             <h3>스킬 설치 자산</h3>
             <p>SKILL.md와 필요한 스크립트·참고 파일을 함께 설치합니다. 폴더 구성은 파일 {s.fileCount}개입니다.</p>
             {repoUrl && <a className="btn" href={repoUrl} target="_blank" rel="noopener">저장소에서 보기</a>}{" "}
+            {docsUrl && <a className="btn" href={docsUrl} target="_blank" rel="noopener">스킬 문서 보기</a>}{" "}
             <CopyButton className="btn" src={`/raw/${s.folder}/SKILL.md`} label="SKILL.md 복사" title="frontmatter 포함 · 변경 이력 제외" />
           </div>
         </section>
