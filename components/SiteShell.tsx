@@ -36,7 +36,7 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-function Sidebar({ nav, path, hash }: { nav: NavData; path: string; hash: string }) {
+function Sidebar({ nav, path }: { nav: NavData; path: string }) {
   const onHome = path === "/";
   const onApi = path.startsWith("/data-api");
   const current = path.match(/^\/skills\/([^/]+)/)?.[1] ?? null;
@@ -63,9 +63,9 @@ function Sidebar({ nav, path, hash }: { nav: NavData; path: string; hash: string
       </Disclosure>
       <Disclosure className="side-section api-menu" open={onApi} resetKey={path} summary={<>데이터 API<span className="side-count">{nav.api.length}</span></>}>
         <div className="side-section-body">
-          <Link {...cur(onApi)} href="/data-api/">API 개요</Link>
+          <Link {...cur(path === "/data-api/" || path === "/data-api")} href="/data-api/">API 개요</Link>
           {nav.api.map((a) => {
-            const active = onApi && hash !== "" && a.href.endsWith(hash);
+            const active = path === a.href || `${path}/` === a.href;
             return (
               <Link key={a.href} className={`side-link api-side-link${active ? " is-active" : ""}`} aria-current={active ? "location" : undefined} href={a.href} title={a.path}>
                 {a.label}
@@ -106,24 +106,14 @@ function Disclosure({ className, open: initial, resetKey, summary, children }: {
 
 export default function SiteShell({ nav, footer, children }: { nav: NavData; footer: React.ReactNode; children: React.ReactNode }) {
   const path = usePathname() || "/";
-  const [hash, setHash] = useState("");
   const [menu, setMenu] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
+  // 주소에 #을 쓰지 않는다.
+  // 페이지 안 이동 링크(href="#…")를 눌러도 화면만 옮기고 주소는 그대로 둔다.
   useEffect(() => {
-    const read = () => setHash(window.location.hash);
-    read();
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, [path]);
-
-  // 스킬 상세 페이지: 페이지 안 이동 링크(#정의 · #예시 …)를 눌러도 주소에 #을 붙이지 않고 화면만 옮긴다.
-  // #이 붙은 주소로 들어온 경우에는 그 위치로 옮긴 뒤 주소에서 #을 지운다.
-  useEffect(() => {
-    if (!path.startsWith("/skills/")) return;
-    const clean = () => window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
     const on = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
@@ -134,32 +124,39 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
       el.scrollIntoView({ block: "start" });
     };
     document.addEventListener("click", on);
-    const t = window.location.hash ? setTimeout(clean, 600) : undefined;
-    return () => { document.removeEventListener("click", on); clearTimeout(t); };
-  }, [path]);
+    return () => document.removeEventListener("click", on);
+  }, []);
 
-  // #위치가 붙은 주소로 들어왔을 때 그 위치로 바로 옮긴다.
-  // 문서가 길면(데이터 API) 부드러운 스크롤이 화면 초기화 도중 끊기거나, 글꼴이 늦게 들어와 줄 높이가 바뀌면서 위치가 어긋난다.
-  // 그래서 초기화 뒤 · 글꼴이 들어온 뒤 · 조금 뒤에 다시 맞추고, 사용자가 직접 움직이면 그만둔다.
+  // 열자마자 옮길 위치 — 엔드포인트 주소(/data-api/path-finder/)면 그 엔드포인트, 예전 #주소로 들어왔으면 그 위치.
+  // 예전 #주소는 옮긴 뒤 주소를 지금 형식으로 바꾼다(#api-path_finder → /data-api/path-finder/, 그 밖의 #은 지움).
+  // 문서가 길면(데이터 API) 글꼴이 늦게 들어와 줄 높이가 바뀌면서 위치가 어긋나므로, 몇 번 다시 맞추고 사용자가 직접 움직이면 그만둔다.
   useEffect(() => {
     const raw = decodeURIComponent(window.location.hash.slice(1));
-    if (!raw || raw.includes("=")) return; // 필터 상태(#j=…)는 위치가 아니다
-    // 예전 주소(#api-path_finder)로 들어오면 지금 이름(#api-path-finder)으로 바꿔 준다
-    const id = raw.startsWith("api-") ? raw.replace(/_/g, "-") : raw;
-    if (id !== raw) window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#${id}`);
+    if (raw.includes("=")) return; // 예전 필터 주소(#j=…)는 라이브러리가 처리한다
+    const section = path.match(/^\/data-api\/([^/]+)\/?$/)?.[1];
+    const old = raw.startsWith("api-") ? raw.replace(/_/g, "-") : raw;
+    const id = old || (section ? `api-${section}` : "");
+    if (!id) return;
+    if (raw) {
+      const here = window.location.pathname.replace(/\/$/, "");
+      const isEndpoint = nav.api.some((a) => a.href.endsWith(`/data-api/${old.slice(4)}/`));
+      const next = path.startsWith("/data-api") && isEndpoint ? `${here.replace(/\/data-api.*$/, "")}/data-api/${old.slice(4)}/` : `${here}/`;
+      window.history.replaceState(window.history.state, "", next + window.location.search);
+    }
     let stop = false;
     const quit = () => { stop = true; };
     const fix = () => {
-      const el = stop ? null : document.getElementById(id);
+      const el = stop ? null : document.getElementById(id) ?? document.querySelector(`[id^="${CSS.escape(id)}-"]`);
       if (!el) return;
       const top = el.getBoundingClientRect().top;
       if (top < 0 || top > 200) el.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
     };
-    const timers = [300, 1200, 2500].map((ms) => setTimeout(fix, ms));
+    const timers = [0, 300, 1200, 2500].map((ms) => setTimeout(fix, ms));
     document.fonts?.ready.then(fix);
     const evs = ["wheel", "touchstart", "keydown", "mousedown"] as const;
     evs.forEach((n) => window.addEventListener(n, quit, { passive: true }));
     return () => { stop = true; timers.forEach(clearTimeout); evs.forEach((n) => window.removeEventListener(n, quit)); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
 
   useEffect(() => {
@@ -191,7 +188,7 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
     if (!open && restore) toggleRef.current?.focus();
   }, []);
 
-  useEffect(() => setMobile(false, false), [path, hash, setMobile]);
+  useEffect(() => setMobile(false, false), [path, setMobile]);
   useEffect(() => {
     const mq = matchMedia("(max-width:760px)");
     const on = () => setMobile(false, false);
@@ -227,7 +224,7 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
       </button>
       <button className="mobile-menu-backdrop" aria-label="메뉴 닫기" tabIndex={-1} hidden={!menu} onClick={() => setMobile(false)} />
       <div className={`docs-shell${path === "/" ? " library-shell" : ""}`}>
-        <Sidebar nav={nav} path={path} hash={hash} />
+        <Sidebar nav={nav} path={path} />
         {children}
       </div>
       <footer>

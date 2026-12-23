@@ -8,7 +8,7 @@ import specRaw from "@/data/spec.json";
 import { catalog, groupOf, kitVersionOf, summaryOf, type Skill } from "./catalog";
 import { escapeAttr, renderSkillMarkdown } from "./markdown";
 import type { LibCard, NavData } from "./nav";
-import { hyphenAnchor } from "@/lib/site";
+import { apiLinks } from "@/lib/site";
 
 /**
  * 스킬 라이브러리 화면의 데이터 — 발행본(catalog.json)에 사람이 쓴 편집 데이터를 얹는다.
@@ -56,7 +56,7 @@ export function hasExample(folder: string) {
   return fs.existsSync(path.join(process.cwd(), "public", "examples", folder, "index.html"));
 }
 
-const apiAnchor = (ep: string) => `/data-api/#api-${ep.replace(/^\//, "").replace(/[\/_]/g, "-")}`;
+const apiAnchor = (ep: string) => `/data-api/${ep.replace(/^\//, "").replace(/[\/_]/g, "-")}/`;
 export { apiAnchor };
 
 /** 카드의 엔드포인트 줄 — 시안 규칙: 최초 호출 순서 · 조건부는 «선택» · 순서 미검증 · 연동 지원 API 는 갈래마다 하나 */
@@ -112,7 +112,7 @@ export function navData(apiNav: NavData["api"]): NavData {
   const filters = Array.from(new Set(facetOrder))
     .map((f) => ({ name: f, count: cards.filter((c) => c.facets.includes(f)).length }))
     .filter((f) => f.count);
-  return { total: cards.length, groups, filters, api: apiNav.map((a) => ({ ...a, href: hyphenAnchor(a.href) })) };
+  return { total: cards.length, groups, filters, api: apiNav.map((a) => ({ ...a, href: apiLinks(a.href) })) };
 }
 
 // ── 스킬 명세서 ────────────────────────────────────────────────────────────────

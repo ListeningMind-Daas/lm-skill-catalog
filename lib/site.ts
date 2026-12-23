@@ -20,7 +20,10 @@ export const skillDocsUrl = (folder: string) => (SKILLS_WITHOUT_DOCS.has(folder)
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "/daas-skills").replace(/\/$/, "");
 export const withBase = (path: string) => (path.startsWith("/") && !path.startsWith("//") ? `${BASE_PATH}${path}` : path);
 /** 미리 만들어 둔 HTML 조각 안의 사이트 내부 주소(href="/…", src="/…")에 사이트 자리를 붙인다. */
-/** 데이터 API 문서의 위치 이름(#api-…)은 주소에 쓰이므로 밑줄 대신 하이픈으로 적는다(#api-path-finder).
- *  원본 데이터(data/*.json)는 엔드포인트 경로 그대로 밑줄을 쓰므로, 화면에 내보낼 때 여기서 바꾼다. 화면에 보이는 엔드포인트 이름(/path_finder)은 바꾸지 않는다. */
-export const hyphenAnchor = (s: string) => s.replace(/(["#])api-[a-z0-9_-]+/g, (m) => m.replace(/_/g, "-"));
-export const rebaseHtml = (html: string) => hyphenAnchor(BASE_PATH ? html.replace(/\b(href|src)="\/(?!\/)/g, `$1="${BASE_PATH}/`) : html);
+/** 데이터 API 문서의 주소 규칙 — 주소에 #을 쓰지 않는다.
+ *  · 엔드포인트 위치는 경로로 연다: /data-api/path-finder/ (밑줄 대신 하이픈)
+ *  · 본문 안의 id 는 api-path-finder 처럼 하이픈으로 적는다.
+ *  원본 데이터(data/*.json)는 /data-api/#api-path_finder 형식이라, 화면에 내보낼 때 여기서 바꾼다. 화면에 보이는 엔드포인트 이름(/path_finder)은 바꾸지 않는다. */
+export const apiLinks = (s: string) =>
+  s.replace(/(["#])api-[a-z0-9_-]+/g, (m) => m.replace(/_/g, "-")).replace(/\/data-api\/#api-([a-z0-9-]+)/g, "/data-api/$1/");
+export const rebaseHtml = (html: string) => apiLinks(BASE_PATH ? html.replace(/\b(href|src)="\/(?!\/)/g, `$1="${BASE_PATH}/`) : html);

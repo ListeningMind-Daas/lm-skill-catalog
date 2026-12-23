@@ -6,7 +6,7 @@ import { withBase } from "@/lib/site";
 
 const ALL = "전체";
 
-/** 주소(#j=…)에 쓰는 분류 이름 — 영문 소문자. 화면 표시는 한글 이름 그대로다. 분류를 새로 만들면 여기에 추가한다(없으면 주소에 남기지 않는다). */
+/** 주소(?j=…)에 쓰는 분류 이름 — 영문 소문자. 화면 표시는 한글 이름 그대로다. 분류를 새로 만들면 여기에 추가한다(없으면 주소에 남기지 않는다). */
 const JOB_SLUG: Record<string, string> = {
   "시작하기": "start",
   "시장·수요": "market-demand",
@@ -21,8 +21,7 @@ const JOB_SLUG: Record<string, string> = {
 const JOB_BY_SLUG = Object.fromEntries(Object.entries(JOB_SLUG).map(([name, slug]) => [slug, name]));
 
 /**
- * 스킬 라이브러리 — 업무 필터 · 검색 · 정렬. 상태는 URL 해시(#j=…&q=…&s=name)에 남겨 링크로 공유한다.
- * 필터 키가 없는 해시(#skills 같은 섹션 앵커)는 건드리지 않는다.
+ * 스킬 라이브러리 — 업무 필터 · 검색 · 정렬. 상태는 주소의 물음표 뒤(?j=…&q=…&s=name)에 남겨 링크로 공유한다. 주소에 #을 쓰지 않는다.
  */
 export default function Library({ cards, filters }: { cards: LibCard[]; filters: NavData["filters"] }) {
   const [job, setJob] = useState(ALL);
@@ -32,18 +31,17 @@ export default function Library({ cards, filters }: { cards: LibCard[]; filters:
 
   const hydrated = useRef(false);
   useEffect(() => {
-    const read = () => {
-      const h = new URLSearchParams(window.location.hash.slice(1));
-      if (!keys.some((k) => h.has(k))) return;
-      const raw = h.get("j");
-      const j = raw ? JOB_BY_SLUG[raw] ?? raw : null; // 예전 한글 주소도 읽는다
-      setJob(j && filters.some((f) => f.name === j) ? j : ALL);
-      setQ(h.get("q") ?? "");
-      setSort(h.get("s") === "name" ? "name" : "recommended");
-    };
-    read();
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
+    // 상태는 주소의 물음표 뒤(?j=…&q=…&s=name)에 둔다. 예전 #주소(#j=…)로 들어오면 읽어서 지금 형식으로 바꾼다.
+    const fromHash = new URLSearchParams(window.location.hash.slice(1));
+    const legacy = keys.some((k) => fromHash.has(k));
+    const h = legacy ? fromHash : new URLSearchParams(window.location.search);
+    if (!keys.some((k) => h.has(k))) return;
+    const raw = h.get("j");
+    const j = raw ? JOB_BY_SLUG[raw] ?? raw : null; // 예전 한글 주소도 읽는다
+    setJob(j && filters.some((f) => f.name === j) ? j : ALL);
+    setQ(h.get("q") ?? "");
+    setSort(h.get("s") === "name" ? "name" : "recommended");
+    if (legacy) hydrated.current = true; // 다음 효과에서 주소를 지금 형식으로 다시 쓴다
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
@@ -51,16 +49,14 @@ export default function Library({ cards, filters }: { cards: LibCard[]; filters:
       hydrated.current = true;
       return;
     }
-    const cur = window.location.hash.slice(1);
-    const ours = keys.some((k) => new URLSearchParams(cur).has(k));
     const h = new URLSearchParams();
     if (job !== ALL && JOB_SLUG[job]) h.set("j", JOB_SLUG[job]);
     if (q) h.set("q", q);
     if (sort === "name") h.set("s", "name");
     const next = h.toString();
-    if (!next && !ours) return;
-    if (next === cur) return;
-    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + (next ? `#${next}` : ""));
+    const hashOurs = keys.some((k) => new URLSearchParams(window.location.hash.slice(1)).has(k));
+    if (next === window.location.search.slice(1) && !hashOurs) return;
+    window.history.replaceState(window.history.state, "", window.location.pathname + (next ? `?${next}` : ""));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [job, q, sort]);
 
