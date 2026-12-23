@@ -1,18 +1,69 @@
 {
   "rewrites": [
-    { "source": "/ko/daas/:path*", "destination": "/:path*" }
+    {
+      "source": "/ko/daas/examples/:path*/index.html",
+      "destination": "/examples/:path*"
+    },
+    {
+      "source": "/ko/daas/:path*",
+      "destination": "/:path*"
+    }
   ],
   "redirects": [
-    { "source": "/", "destination": "/ko/daas/skills", "permanent": false },
-    { "source": "/ko/daas", "destination": "/ko/daas/skills", "permanent": false },
-    { "source": "/skills", "destination": "/ko/daas/skills", "permanent": false },
-    { "source": "/skills/:path*", "destination": "/ko/daas/skills/:path*", "permanent": false },
-    { "source": "/api", "destination": "/ko/daas/api", "permanent": false },
-    { "source": "/api/:path*", "destination": "/ko/daas/api/:path*", "permanent": false },
-    { "source": "/data-api", "destination": "/ko/daas/api", "permanent": false },
-    { "source": "/examples/:name", "destination": "/ko/daas/examples/:name/index.html", "permanent": false },
-    { "source": "/about", "destination": "/ko/daas/skills", "permanent": false },
-    { "source": "/collections/:path*", "destination": "/ko/daas/skills", "permanent": false },
-    { "source": "/sitemap.xml", "destination": "/ko/daas/sitemap.xml", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/ko/daas/skills",
+      "permanent": false
+    },
+    {
+      "source": "/ko/daas",
+      "destination": "/ko/daas/skills",
+      "permanent": false
+    },
+    {
+      "source": "/skills",
+      "destination": "/ko/daas/skills",
+      "permanent": false
+    },
+    {
+      "source": "/skills/:path*",
+      "destination": "/ko/daas/skills/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/api",
+      "destination": "/ko/daas/api",
+      "permanent": false
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/ko/daas/api/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/data-api",
+      "destination": "/ko/daas/api",
+      "permanent": false
+    },
+    {
+      "source": "/examples/:name",
+      "destination": "/ko/daas/examples/:name/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/ko/daas/skills",
+      "permanent": false
+    },
+    {
+      "source": "/collections/:path*",
+      "destination": "/ko/daas/skills",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/ko/daas/sitemap.xml",
+      "permanent": false
+    }
   ]
 }
