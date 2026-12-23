@@ -17,7 +17,7 @@ export const SKILLS_WITHOUT_DOCS = new Set([
 export const skillDocsUrl = (folder: string) => (SKILLS_WITHOUT_DOCS.has(folder) ? null : `${SKILL_DOCS_BASE}/${folder}/`);
 
 /** 사이트가 올라가는 자리(next.config 의 basePath 와 같은 값). <Link> 는 자동으로 붙지만, 직접 쓰는 주소(<a>, <img>, iframe, fetch, 넣어 둔 HTML)는 withBase 로 붙인다. */
-export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "/daas-skills").replace(/\/$/, "");
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "/ko/daas-skills").replace(/\/$/, "");
 export const withBase = (path: string) => (path.startsWith("/") && !path.startsWith("//") ? `${BASE_PATH}${path}` : path);
 /** 데이터 API 문서의 주소 규칙 — 주소에 #을 쓰지 않는다.
  *  · 엔드포인트 위치는 경로로 연다: /data-api/path-finder/ (밑줄 대신 하이픈)
