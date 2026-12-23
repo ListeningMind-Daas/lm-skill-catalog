@@ -8,7 +8,7 @@
     "dev": "next dev -p ${PORT:-3100}",
     "prebuild": "npm run catalog",
     "build": "next build",
-    "start": "python3 -m http.server ${PORT:-3100} -d out",
+    "start": "python3 scripts/serve.py out ${PORT:-3100}",
     "typecheck": "tsc --noEmit",
     "check": "npm run catalog && npm run typecheck && next build"
   },

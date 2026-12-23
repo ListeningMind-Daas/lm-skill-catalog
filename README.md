@@ -15,4 +15,4 @@ ListeningMind 검색 데이터 분석 스킬 카탈로그 — 리포트형 스�
 
 - 판 v0.4.29 · 도장 `v0.4.29` (`build-stamp.json`)
 - 카탈로그 데이터(`data/catalog.json` · `public/raw/`)는 발행 때 만들어 담았다 — `data/PREBUILT` 가 있으면 빌드가 그대로 쓴다
-- 빌드: `npm ci && npm run build` → `out/` (정적 사이트 · 도메인 루트 배포)
+- 빌드: `npm ci && npm run build` → `out/` (정적 사이트 · out/ 의 내용을 /ko/daas/ 자리에 배포 — next.config 의 basePath. 주소 끝에 / 없음: /ko/daas/skills 는 skills.html. 로컬 확인은 `npm start`)

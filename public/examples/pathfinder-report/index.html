@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>검색 여정 분석 · 전기차</title>
@@ -1223,6 +1224,26 @@ body.view-mode-a4   .view-dash { display: none; }
   .persona-fields { grid-template-columns: repeat(3, 1fr) !important; }
   .cmp-table   { min-width: auto !important; font-size: var(--font-size-b3) !important; }
 }
+</style>
+<style id="catalog-format">
+/* 스킬 라이브러리 예시 화면 공통 양식(리포트 양식의 값)에 맞춤 · 화면 틀만 바꾸고 차트와 데이터 색은 그대로 둔다 */
+:root{--radius-sm:2px;--radius-md:2px;--radius-lg:2px;--radius-xl:2px}
+.view-dash{background:#f4f3f6}
+.dash-card{border-color:#e3e1e7;box-shadow:none}
+.dash-cover-gradient,.dash-cover-gradient--path{background:#fff;padding:28px 32px 0;border-radius:0}
+.dash-cover-gradient::before,.dash-cover-gradient::after{display:none}
+.dash-cover-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;color:#C81414}
+.dash-cover-title{font-size:21px;line-height:1.4;color:#2b2830;margin-bottom:2px}
+.dash-cover-category{font-size:13.5px;font-weight:600;color:#4a4653}
+.dash-cover-meta{font-size:13px;color:#6e6a78;margin-top:6px;padding-bottom:10px;border-bottom:2px solid #2b2830}
+.mr-summary-box--dash{background:#fff;border:0;padding:16px 32px 24px}
+.dash-tabs{background:#f4f3f6;border-bottom:0;box-shadow:none}
+.dash-tabs__inner{gap:8px;padding:8px 0}
+.dash-tab{font-size:13px;padding:6px 12px;border:1px solid #e3e1e7;border-radius:2px;background:#fff;color:#4a4653;margin-bottom:0}
+.dash-tab:hover{border-color:#a19dab;color:#2b2830}
+.dash-tab.active{border-color:#2b2830;color:#2b2830;font-weight:600;box-shadow:inset 0 -2px 0 #ff5b60}
+.mini-toolbar{border-radius:2px;box-shadow:none;border-color:#e3e1e7}
+.mini-toolbar__view button.active{background:#2b2830}
 </style>
 </head>
 <body class="view-mode-dash">
