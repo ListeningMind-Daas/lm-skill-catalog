@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/ko/daas/_next/:path*",
+      "destination": "/_next/:path*"
+    },
+    {
       "source": "/ko/daas/examples/:path*/index.html",
       "destination": "/examples/:path*"
     },
