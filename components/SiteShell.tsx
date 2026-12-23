@@ -119,6 +119,18 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
     return () => window.removeEventListener("hashchange", read);
   }, [path]);
 
+  // 다른 페이지에서 #위치가 붙은 주소로 들어왔을 때 그 위치로 바로 옮긴다.
+  // 문서가 길어(데이터 API) 부드러운 스크롤이 화면 초기화 도중 끊겨 맨 위에 머무는 일이 있어, 초기화 뒤에 한 번 더 맞춘다.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id || id.includes("=")) return; // 필터 상태(#j=…)는 위치가 아니다
+    const t = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el && Math.abs(el.getBoundingClientRect().top) > window.innerHeight / 2) el.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
+    }, 300);
+    return () => clearTimeout(t);
+  }, [path]);
+
   useEffect(() => {
     const on = (e: Event) => {
       setMsg((e as CustomEvent<string>).detail);
