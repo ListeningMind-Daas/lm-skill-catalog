@@ -9,6 +9,15 @@ const DAAS = "https://www.listeningmind.com/ko/daas";
 const DAAS_SKILLS = "https://www.listeningmind.com/ko/daas-skills";
 
 /** 알림 한 줄 — 복사 결과 등. 어느 컴포넌트에서나 window 이벤트로 띄운다 */
+// 잘못된 퍼센트 인코딩(#%E0%A4%A 등)은 decodeURIComponent 가 예외를 던져 화면 전체가 오류로 바뀐다 — 실패하면 원문을 쓴다
+function safeDecode(v: string) {
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
+}
+
 export function toast(message: string) {
   window.dispatchEvent(new CustomEvent("catalog-toast", { detail: message }));
 }
@@ -111,7 +120,7 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
     const on = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
-      const id = link ? decodeURIComponent(link.getAttribute("href")!.slice(1)) : "";
+      const id = link ? safeDecode(link.getAttribute("href")!.slice(1)) : "";
       const el = id ? document.getElementById(id) : null;
       if (!el) return;
       e.preventDefault();
@@ -125,7 +134,7 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
   // 예전 #주소는 옮긴 뒤 주소를 지금 형식으로 바꾼다(#api-path_finder → /data-api/path-finder/, 그 밖의 #은 지움).
   // 문서가 길면(데이터 API) 글꼴이 늦게 들어와 줄 높이가 바뀌면서 위치가 어긋나므로, 몇 번 다시 맞추고 사용자가 직접 움직이면 그만둔다.
   useEffect(() => {
-    const raw = decodeURIComponent(window.location.hash.slice(1));
+    const raw = safeDecode(window.location.hash.slice(1));
     if (raw.includes("=")) return; // 예전 필터 주소(#j=…)는 라이브러리가 처리한다
     const section = path.match(/^\/data-api\/([^/]+)\/?$/)?.[1];
     const old = raw.startsWith("api-") ? raw.replace(/_/g, "-") : raw;
