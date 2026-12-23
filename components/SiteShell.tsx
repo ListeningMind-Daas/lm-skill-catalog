@@ -119,6 +119,25 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
     return () => window.removeEventListener("hashchange", read);
   }, [path]);
 
+  // 스킬 상세 페이지: 페이지 안 이동 링크(#정의 · #예시 …)를 눌러도 주소에 #을 붙이지 않고 화면만 옮긴다.
+  // #이 붙은 주소로 들어온 경우에는 그 위치로 옮긴 뒤 주소에서 #을 지운다.
+  useEffect(() => {
+    if (!path.startsWith("/skills/")) return;
+    const clean = () => window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    const on = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      const id = link ? decodeURIComponent(link.getAttribute("href")!.slice(1)) : "";
+      const el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ block: "start" });
+    };
+    document.addEventListener("click", on);
+    const t = window.location.hash ? setTimeout(clean, 600) : undefined;
+    return () => { document.removeEventListener("click", on); clearTimeout(t); };
+  }, [path]);
+
   // 다른 페이지에서 #위치가 붙은 주소로 들어왔을 때 그 위치로 바로 옮긴다.
   // 문서가 길어(데이터 API) 부드러운 스크롤이 화면 초기화 도중 끊겨 맨 위에 머무는 일이 있어, 초기화 뒤에 한 번 더 맞춘다.
   useEffect(() => {
