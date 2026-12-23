@@ -14,4 +14,5 @@ a{color:#C8333A}a:hover{color:#9E1F25}
 .card.sel{border-color:#FF5B60;box-shadow:0 0 0 2px #FF5B60}
 [data-card]{cursor:pointer}
 [data-card][hidden]{display:none!important}
-
+/* 좁은 화면: 8칸 일정표는 4칸 두 줄로 접어 가로로 넘치지 않게 한다 */
+@media(max-width:600px){.dsk-week{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
