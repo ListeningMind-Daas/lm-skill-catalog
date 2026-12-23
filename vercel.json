@@ -1,0 +1,26 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build && rm -rf dist && mkdir -p dist/ko && cp -R out dist/ko/daas && cp out/404.html dist/404.html",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/ko/daas/skills", "destination": "/ko/daas/skills.html" },
+    { "source": "/ko/daas/api", "destination": "/ko/daas/api.html" },
+    { "source": "/ko/daas/skills/category/:slug", "destination": "/ko/daas/skills/category/:slug.html" },
+    { "source": "/ko/daas/skills/:name", "destination": "/ko/daas/skills/:name.html" },
+    { "source": "/ko/daas/api/:name", "destination": "/ko/daas/api/:name.html" }
+  ],
+  "redirects": [
+    { "source": "/", "destination": "/ko/daas/skills", "permanent": false },
+    { "source": "/ko/daas", "destination": "/ko/daas/skills", "permanent": false },
+    { "source": "/skills", "destination": "/ko/daas/skills", "permanent": false },
+    { "source": "/skills/:path*", "destination": "/ko/daas/skills/:path*", "permanent": false },
+    { "source": "/api", "destination": "/ko/daas/api", "permanent": false },
+    { "source": "/api/:path*", "destination": "/ko/daas/api/:path*", "permanent": false },
+    { "source": "/data-api", "destination": "/ko/daas/api", "permanent": false },
+    { "source": "/examples/:name", "destination": "/ko/daas/examples/:name/index.html", "permanent": false },
+    { "source": "/about", "destination": "/ko/daas/skills", "permanent": false },
+    { "source": "/collections/:path*", "destination": "/ko/daas/skills", "permanent": false },
+    { "source": "/sitemap.xml", "destination": "/ko/daas/sitemap.xml", "permanent": false }
+  ]
+}
