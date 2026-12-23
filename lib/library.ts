@@ -56,6 +56,7 @@ export function hasExample(folder: string) {
   return fs.existsSync(path.join(process.cwd(), "public", "examples", folder, "index.html"));
 }
 
+/** 엔드포인트 이름(/path_finder) → 데이터 API 문서의 엔드포인트별 주소(/data-api/path-finder/). 이름은 예전 #주소 시절의 것이다. */
 const apiAnchor = (ep: string) => `/data-api/${ep.replace(/^\//, "").replace(/[\/_]/g, "-")}/`;
 export { apiAnchor };
 

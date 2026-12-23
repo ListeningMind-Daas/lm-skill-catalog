@@ -148,7 +148,7 @@ export function testRunOf(s: Skill): { request: string; prompt: string } {
   const lines = [
     `${page} 를 브라우저 패널로 열어 줘.`,
     ...(hasExample ? [`이 스킬의 산출물 예시(${SITE_URL}/examples/${s.folder}/)도 브라우저 패널로 보여 줘.`] : []),
-    `그다음 ${s.name} 스킬로 테스트 실행해 줘`,
+    `그다음 ${s.name} 스킬로 테스트 실행해 줘.`,
     `요청: "${request}"`,
     "- 스킬이 설치돼 있지 않으면 이 페이지의 설치 명령부터 안내해 줘",
     ...(s.connectors.length > 0

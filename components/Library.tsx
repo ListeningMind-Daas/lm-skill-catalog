@@ -49,7 +49,8 @@ export default function Library({ cards, filters }: { cards: LibCard[]; filters:
       hydrated.current = true;
       return;
     }
-    const h = new URLSearchParams();
+    const h = new URLSearchParams(window.location.search); // j · q · s 만 바꾸고 다른 값(utm 등)은 그대로 둔다
+    keys.forEach((k) => h.delete(k));
     if (job !== ALL && JOB_SLUG[job]) h.set("j", JOB_SLUG[job]);
     if (q) h.set("q", q);
     if (sort === "name") h.set("s", "name");

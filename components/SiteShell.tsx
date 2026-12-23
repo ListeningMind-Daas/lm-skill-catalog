@@ -3,10 +3,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { NavData } from "@/lib/nav";
+import { withBase } from "@/lib/site";
 
-// 엔터프라이즈 DaaS 랜딩과 DaaS 스킬 페이지 — 좌측 패널 맨 위에서 두 페이지로 잇는다
+// 엔터프라이즈 DaaS 랜딩과 DaaS 스킬 소개 페이지(정적 페이지 /about/) — 좌측 패널 맨 위에서 두 페이지로 잇는다.
+// 스킬 라이브러리 첫 화면은 바로 아래 "라이브러리 보기"가 맡는다.
 const DAAS = "https://www.listeningmind.com/ko/daas";
-const DAAS_SKILLS = "https://www.listeningmind.com/ko/daas-skills";
+const DAAS_SKILLS_INTRO = withBase("/about/");
 
 /** 알림 한 줄 — 복사 결과 등. 어느 컴포넌트에서나 window 이벤트로 띄운다 */
 // 잘못된 퍼센트 인코딩(#%E0%A4%A 등)은 decodeURIComponent 가 예외를 던져 화면 전체가 오류로 바뀐다 — 실패하면 원문을 쓴다
@@ -55,7 +57,7 @@ function Sidebar({ nav, path }: { nav: NavData; path: string }) {
     <aside id="site-navigation" className="docs-sidebar" aria-label="문서 탐색">
       <span className="docs-product">ListeningMind DaaS</span>
       <a className="side-link side-intro-link" href={DAAS}>엔터프라이즈 DaaS</a>
-      <a className="side-link side-intro-link" href={DAAS_SKILLS}>DaaS 스킬</a>
+      <a className="side-link side-intro-link" href={DAAS_SKILLS_INTRO}>DaaS 스킬 소개</a>
       <Disclosure className="side-section" open={!onApi} resetKey={path} summary={<>전체 스킬<span className="side-count">{nav.total}</span></>}>
         <div className="side-section-body">
           {onHome && <Link {...cur(true)} href="/">라이브러리 보기</Link>}
@@ -125,6 +127,9 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
       if (!el) return;
       e.preventDefault();
       el.scrollIntoView({ block: "start" });
+      // 키보드 · 화면낭독기의 다음 위치도 옮긴다(주소를 바꾸지 않으므로 직접 옮겨야 한다)
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+      el.focus({ preventScroll: true });
     };
     document.addEventListener("click", on);
     return () => document.removeEventListener("click", on);

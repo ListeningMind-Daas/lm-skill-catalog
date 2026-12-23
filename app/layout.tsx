@@ -3,8 +3,10 @@ import "./extra.css";
 import SiteShell from "@/components/SiteShell";
 import { navData } from "@/lib/library";
 import dataApi from "@/data/data-api.json";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata = {
+  metadataBase: new URL(`${SITE_URL}/`), // 대표 주소(canonical)와 공유 미리보기 주소의 기준
   title: "스킬 라이브러리 · ListeningMind DaaS",
   description: "ListeningMind DaaS 검색 행동 데이터로 일하는 스킬 — 업무별 결과 예시 · 설치 방법 · 명세",
 };
