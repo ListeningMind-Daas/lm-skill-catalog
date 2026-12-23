@@ -4,7 +4,9 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { NavData } from "@/lib/nav";
 
+// 엔터프라이즈 DaaS 랜딩과 DaaS 스킬 페이지 — 좌측 패널 맨 위에서 두 페이지로 잇는다
 const DAAS = "https://www.listeningmind.com/ko/daas";
+const DAAS_SKILLS = "https://www.listeningmind.com/ko/daas-skills";
 
 /** 알림 한 줄 — 복사 결과 등. 어느 컴포넌트에서나 window 이벤트로 띄운다 */
 export function toast(message: string) {
@@ -42,7 +44,9 @@ function Sidebar({ nav, path, hash }: { nav: NavData; path: string; hash: string
   // 상세에서는 그 스킬이 든 묶음만 펼치고, 홈에서는 모두 펼친다 (시안과 같다). 접고 펼친 상태는 페이지를 옮기면 다시 정한다.
   return (
     <aside id="site-navigation" className="docs-sidebar" aria-label="문서 탐색">
-      <a className="docs-product" href={DAAS}>ListeningMind DaaS</a>
+      <span className="docs-product">ListeningMind DaaS</span>
+      <a className="side-link side-intro-link" href={DAAS}>엔터프라이즈 DaaS</a>
+      <a className="side-link side-intro-link" href={DAAS_SKILLS}>DaaS 스킬</a>
       <Disclosure className="side-section" open={!onApi} resetKey={path} summary={<>전체 스킬<span className="side-count">{nav.total}</span></>}>
         <div className="side-section-body">
           {onHome && <Link {...cur(true)} href="/">라이브러리 보기</Link>}
@@ -106,7 +110,6 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
   const [menu, setMenu] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
@@ -140,8 +143,6 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
   }, []);
 
   const setMobile = useCallback((open: boolean, restore = true) => {
-    const bottom = headerRef.current?.getBoundingClientRect().bottom;
-    if (bottom !== undefined) document.documentElement.style.setProperty("--mobile-header-bottom", `${bottom}px`);
     document.body.classList.toggle("mobile-nav-open", open);
     setMenu(open);
     if (!open && restore) toggleRef.current?.focus();
@@ -177,24 +178,10 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
 
   return (
     <>
-      <header ref={headerRef}>
-        <div className="wrap">
-          <Link className="logo" href="/">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-listeningmind-ai.svg" alt="ListeningMind.AI" />
-            <span className="logo-docs">DaaS <i>/</i> 스킬 라이브러리</span>
-          </Link>
-          <button ref={toggleRef} className="mobile-menu-toggle" aria-controls="site-navigation" aria-expanded={menu} onClick={() => setMobile(!menu, false)}>
-            메뉴
-          </button>
-          <nav aria-label="주요 메뉴">
-            <Link href="/#skills">스킬 라이브러리</Link>
-            <Link href="/data-api/">데이터 API</Link>
-            <a href="https://kr.listeningmind.com/docs/" target="_blank" rel="noopener">API 문서</a>
-          </nav>
-          <a className="btn" href={DAAS} target="_blank" rel="noopener">DaaS 도입 안내</a>
-        </div>
-      </header>
+      {/* 상단 머리말(GNB)은 두지 않는다 — 좁은 화면에서 좌측 패널을 여는 «메뉴» 버튼만 화면 오른쪽 아래에 둔다 */}
+      <button ref={toggleRef} className="mobile-menu-toggle" aria-controls="site-navigation" aria-expanded={menu} onClick={() => setMobile(!menu, false)}>
+        메뉴
+      </button>
       <button className="mobile-menu-backdrop" aria-label="메뉴 닫기" tabIndex={-1} hidden={!menu} onClick={() => setMobile(false)} />
       <div className={`docs-shell${path === "/" ? " library-shell" : ""}`}>
         <Sidebar nav={nav} path={path} hash={hash} />

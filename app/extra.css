@@ -14,3 +14,14 @@
 .intro-banner:hover{border-color:var(--teal)}
 .intro-banner .tag{background:var(--mint);color:var(--teal);font-weight:700;flex-shrink:0}
 .intro-banner-go{margin-left:auto;color:var(--teal);font-weight:700}
+/* 상단 머리말(GNB) 없음 — 좌측 패널을 화면 맨 위에 붙이고, 좁은 화면의 «메뉴» 버튼은 오른쪽 아래에 띄운다 */
+html{scroll-padding-top:24px}
+.docs-sidebar{top:0;height:100vh}
+.docs-sidebar a.side-intro-link{display:block;margin:0 0 4px;font-weight:600}
+.docs-sidebar a.side-intro-link+details{margin-top:10px}
+@media(max-width:760px){
+.docs-sidebar{top:0;height:100dvh}
+.mobile-menu-backdrop:not([hidden]){inset:0;top:0}
+.mobile-menu-toggle{position:fixed;right:16px;bottom:16px;z-index:41;min-height:44px;padding:0 16px;box-shadow:0 4px 14px rgba(162,162,186,.4)}
+}
+.docs-toc{top:30px}
