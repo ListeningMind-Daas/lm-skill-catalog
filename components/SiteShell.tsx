@@ -74,12 +74,6 @@ function Sidebar({ nav, path }: { nav: NavData; path: string }) {
           })}
         </div>
       </Disclosure>
-      <div className="side-resources">
-        <div className="side-label">리소스</div>
-        <a className="side-link" href="https://kr.listeningmind.com/data-api/api-reference/">공식 API 레퍼런스</a>
-        <a className="side-link" href="https://kr.listeningmind.com/data-api/skills/">설치 가이드</a>
-        <a className="side-link" href={DAAS}>DaaS 제품 소개</a>
-      </div>
     </aside>
   );
 }
