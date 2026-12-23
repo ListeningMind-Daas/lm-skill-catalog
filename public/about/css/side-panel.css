@@ -76,3 +76,12 @@
 .docs-sidebar .side-group-items .side-link{min-height:40px}
 .side-section>summary{min-height:44px}
 }
+/* 푸터 — 엔터프라이즈 DaaS 랜딩 · 스킬 라이브러리(app/extra.css)와 같은 값 */
+.dsk-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:12px 20px;border-top:1px solid #DAD7E0;background:#FBFAFB;color:#7F7A8D;font-family:'Noto Sans KR',system-ui,sans-serif;font-size:12px;font-weight:400;line-height:1.3;letter-spacing:-.01em;box-sizing:border-box}
+.dsk-footer .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.dsk-footer a{color:inherit;text-decoration:none}
+.dsk-footer a:hover{text-decoration:underline}
+.dsk-footer a.strong{font-weight:700}
+.dsk-footer i{align-self:stretch;height:16px;border-right:1px solid #DAD7E0}
+.dsk-footer .foot-copy{white-space:nowrap}
+@media(max-width:760px){.dsk-footer{padding-bottom:72px}}
