@@ -139,6 +139,8 @@ export default function SkillPage({ params }: { params: { name: string } }) {
               <span id="test-run-prompt">{test.prompt}</span>
               <CopyButton text={test.prompt} label="실행 지시문 복사" fallbackTarget="test-run-prompt" />
             </div>
+            {/* 이 칸만 보면 Claude 앱 전용으로 읽히므로 다른 실행 환경의 길을 적는다 — 환경 이름은 소개 페이지(public/about)의 사용 방법과 같다 */}
+            <p className="install-note">Claude Code · Codex · 자체 에이전트에서는 위 설치 방법대로 설치한 뒤 “첫 요청 예시”로 실행합니다.</p>
           </details>
         </section>
 
