@@ -2,14 +2,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { JOB_BY_SLUG, JOB_SLUG, type LibCard, type NavData } from "@/lib/nav";
+import { JOB_BY_SLUG, JOB_SLUG, categoryLabel, type LibCard, type NavData } from "@/lib/nav";
 import { withBase } from "@/lib/site";
 
 const ALL = "전체";
 
 /**
  * 스킬 라이브러리 — 업무 필터 · 검색 · 정렬.
- * 분류는 주소의 경로로 연다: /skills/ (전체) · /skills/category/reports/ (분류별, 페이지가 따로 만들어져 검색에 잡힌다).
+ * 분류는 주소의 경로로 연다: /skills (전체) · /skills/category/reports (분류별, 페이지가 따로 만들어져 검색에 잡힌다).
  * 검색어와 정렬은 물음표 뒤(?q=…&s=name)에 남긴다. 주소에 #을 쓰지 않는다.
  * 예전 주소(?j=reports · #j=리포트)로 들어오면 지금 주소로 옮긴다.
  */
@@ -17,7 +17,8 @@ export default function Library({ cards, filters, job = ALL }: { cards: LibCard[
   const router = useRouter();
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<"recommended" | "name">("recommended");
-  const pathOf = (name: string) => (name !== ALL && JOB_SLUG[name] ? `/skills/category/${JOB_SLUG[name]}/` : "/skills/");
+  const [base, setBase] = useState(""); // 주소의 다른 값(utm 등) — 분류를 옮길 때도 들고 간다
+  const pathOf = (name: string) => (name !== ALL && JOB_SLUG[name] ? `/skills/category/${JOB_SLUG[name]}` : "/skills");
   const queryOf = (query: string, order: string, base = "") => {
     const h = new URLSearchParams(base); // q · s 만 바꾸고 다른 값(utm 등)은 그대로 둔다
     ["j", "q", "s"].forEach((k) => h.delete(k));
@@ -36,14 +37,15 @@ export default function Library({ cards, filters, job = ALL }: { cards: LibCard[
     const order = h.get("s") === "name" ? "name" : "recommended";
     setQ(query);
     setSort(order);
+    setBase(window.location.search);
     const raw = h.get("j");
     const name = raw ? (JOB_BY_SLUG[raw] ? JOB_BY_SLUG[raw] : raw) : null; // 예전 한글 주소도 읽는다
     if (name && name !== job && filters.some((f) => f.name === name) && JOB_SLUG[name]) {
-      router.replace(pathOf(name) + queryOf(query, order, legacyHash ? "" : window.location.search));
+      router.replace(pathOf(name) + queryOf(query, order, window.location.search));
       return;
     }
     if (legacyHash || raw) {
-      window.history.replaceState(window.history.state, "", window.location.pathname + queryOf(query, order, legacyHash ? "" : window.location.search));
+      window.history.replaceState(window.history.state, "", window.location.pathname + queryOf(query, order, window.location.search));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -69,15 +71,15 @@ export default function Library({ cards, filters, job = ALL }: { cards: LibCard[
         <div className="wrap">
           <div className="section-head">
             <div>
-              <div className="doc-path">DaaS / {job === ALL ? "스킬 라이브러리" : <><Link href="/skills/">스킬 라이브러리</Link> / {job}</>}</div>
-              <h1>{job === ALL ? "스킬 라이브러리" : `${job} 스킬`}</h1>
+              <div className="doc-path">DaaS / {job === ALL ? "스킬 라이브러리" : <><Link href="/skills">스킬 라이브러리</Link> / {job}</>}</div>
+              <h1>{job === ALL ? "스킬 라이브러리" : categoryLabel(job)}</h1>
               <p>업무별 스킬을 검색하고 결과·설치 방법·명세를 확인하세요.</p>
             </div>
             <input className="search" id="search" type="search" aria-label="스킬 검색" placeholder="업무 질문 또는 스킬 검색" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
           <nav className="jobs" aria-label="업무·유형 필터">
-            {[{ name: ALL, count: cards.length }, ...filters].map((f) => (
-              <Link key={f.name} className={`chip${job === f.name ? " active" : ""}`} aria-current={job === f.name ? "page" : undefined} href={pathOf(f.name) + queryOf(q, sort)} scroll={false}>
+            {[{ name: ALL, count: cards.length }, ...filters.filter((f) => JOB_SLUG[f.name])].map((f) => (
+              <Link key={f.name} className={`chip${job === f.name ? " active" : ""}`} aria-current={job === f.name ? "page" : undefined} href={pathOf(f.name) + queryOf(q, sort, base)} scroll={false}>
                 {f.name} <span className="filter-count">{f.count}</span>
               </Link>
             ))}
@@ -97,7 +99,7 @@ export default function Library({ cards, filters, job = ALL }: { cards: LibCard[
             {shown.map((c) => (
               <article key={c.folder} className={`card${c.sample ? " has-sample" : ""}`}>
                 {c.sample && (
-                  <Link href={`/skills/${c.folder}/`} className="card-sample" tabIndex={-1} aria-hidden="true">
+                  <Link href={`/skills/${c.folder}`} className="card-sample" tabIndex={-1} aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={withBase(c.sample.img)} alt="" loading="lazy" width={1280} height={800} />
                     <span className="card-sample-caption">{c.sample.caption}</span>
@@ -105,7 +107,7 @@ export default function Library({ cards, filters, job = ALL }: { cards: LibCard[
                 )}
                 <div className="eyebrow">{c.primary}</div>
                 <h3>
-                  <Link href={`/skills/${c.folder}/`}>{c.title}</Link>
+                  <Link href={`/skills/${c.folder}`}>{c.title}</Link>
                 </h3>
                 <p>{c.summary}</p>
                 <div className="outputs">

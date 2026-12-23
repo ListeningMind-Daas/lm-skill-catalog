@@ -5,7 +5,8 @@ import { SITE_URL } from "@/lib/site";
 export const metadata = {
   title: "데이터 API · ListeningMind DaaS",
   description: dataApi.lead,
-  alternates: { canonical: `${SITE_URL}/api/` },
+  alternates: { canonical: `${SITE_URL}/api` },
+  openGraph: { title: "데이터 API · ListeningMind DaaS", description: dataApi.lead, url: `${SITE_URL}/api` },
 };
 
 export default function DataApiPage() {

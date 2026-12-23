@@ -7,12 +7,12 @@ type Meta = { seed: string; gl: string; date: string; server: string; credits: n
 
 /**
  * public/examples/<스킬>/index.html 이 있으면 그 스킬의 산출물 예시를 보인다 (빌드 시점 확인).
- * 주소는 /examples/<스킬>/ — 일부 정적 호스팅(Vercel 의 Next.js 프리셋 등)은 public 의 .html 을 확장자 없는 주소로만 내주고,
- * 로컬 정적 서버는 폴더 주소에서 index.html 을 내준다. 두 곳에서 같은 주소가 되게 폴더형으로 둔다(2026-09-29 첫 배포에서 확인).
+ * 주소는 /examples/<스킬>/index.html 로 파일 이름까지 적는다 — 폴더 주소(/examples/x/)는 호스팅마다 끝 / 처리가 달라
+ * (운영 사이트는 /x/ 를 /x 로 넘기고, 정적 서버는 /x 를 /x/ 로 넘긴다) 넘김이 생기거나 예시 안의 상대 경로가 깨진다. 색인 제외 화면이라 주소 모양은 상관없다.
  */
 export function exampleOf(folder: string): { src: string; meta: Meta | null } | null {
   const file = path.join(process.cwd(), "public", "examples", folder, "index.html");
   if (!fs.existsSync(file)) return null;
   const meta = (examples as Record<string, unknown>)[folder] as Meta | undefined;
-  return { src: withBase(`/examples/${folder}/`), meta: meta ?? null };
+  return { src: withBase(`/examples/${folder}/index.html`), meta: meta ?? null };
 }

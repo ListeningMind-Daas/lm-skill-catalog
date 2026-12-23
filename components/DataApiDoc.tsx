@@ -8,7 +8,7 @@ export default function DataApiDoc() {
     <>
       <main className="wrap compact-detail api-document">
         <div className="breadcrumb">
-          <Link href="/skills/">스킬 라이브러리</Link> / 데이터 API
+          <Link href="/skills">스킬 라이브러리</Link> / 데이터 API
         </div>
         <div className="compact-heading">
           <div>
@@ -21,7 +21,7 @@ export default function DataApiDoc() {
         </div>
         <div dangerouslySetInnerHTML={{ __html: rebaseHtml(dataApi.html) }} />
         <div className="back-library">
-          <Link className="btn" href="/skills/">스킬 라이브러리로 돌아가기</Link>
+          <Link className="btn" href="/skills">스킬 라이브러리로 돌아가기</Link>
         </div>
       </main>
     </>

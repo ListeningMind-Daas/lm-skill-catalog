@@ -5,9 +5,12 @@ import { exampleOf } from "@/components/ExampleFrame";
 import { catalog, descriptionParagraphs, groupOf, kitVersionOf, skillByName, testRunOf } from "@/lib/catalog";
 import { entryOf, specOf, specVersionGap } from "@/lib/library";
 import { renderSkillMarkdown } from "@/lib/markdown";
+import cardSamples from "@/data/card-samples.json";
 import { SITE_URL, rebaseHtml, skillDocsUrl, withBase } from "@/lib/site";
 
 export function generateStaticParams() {
+  // "category" 는 분류별 목록의 경로(/skills/category/<분류>)라 스킬 이름으로 쓸 수 없다
+  if (catalog.skills.some((x) => x.folder === "category")) throw new Error('스킬 이름 "category" 는 쓸 수 없습니다 — 분류별 목록 경로와 겹칩니다.');
   return catalog.skills.map((s) => ({ name: s.folder }));
 }
 
@@ -15,8 +18,19 @@ export function generateMetadata({ params }: { params: { name: string } }) {
   const s = skillByName(params.name);
   if (!s) return {};
   const e = entryOf(s);
-  return { title: `${e.title} · ListeningMind DaaS 스킬`, description: e.summary, alternates: { canonical: `${SITE_URL}/skills/${s.folder}/` } };
+  const title = `${e.title} · ListeningMind DaaS 스킬`;
+  const url = `${SITE_URL}/skills/${s.folder}`;
+  const img = (cardSamples as Record<string, { img: string }>)[s.folder]?.img;
+  return {
+    title,
+    description: e.summary,
+    alternates: { canonical: url },
+    openGraph: { title, description: e.summary, url, ...(img ? { images: [`${SITE_URL}${img}`] } : {}) },
+  };
 }
+
+/** SKILL.md 본문의 제목을 한 단계씩 내린다(h1 → h2 …) — 페이지 제목이 이미 h1 이라 한 페이지에 h1 이 둘이 되지 않게 한다. */
+const demoteHeadings = (html: string) => html.replace(/<(\/?)h([1-5])\b/g, (_, slash, n) => `<${slash}h${Number(n) + 1}`);
 
 /** 설명문(SKILL.md description) — 에이전트가 이 스킬을 켜는 조건 */
 function Description({ text }: { text: string }) {
@@ -54,7 +68,7 @@ export default function SkillPage({ params }: { params: { name: string } }) {
     <>
       <main className="wrap compact-detail">
         <div className="breadcrumb">
-          <Link href="/skills/">스킬 라이브러리</Link> / {e.title}
+          <Link href="/skills">스킬 라이브러리</Link> / {e.title}
         </div>
         <div className="compact-heading">
           <div>
@@ -139,7 +153,7 @@ export default function SkillPage({ params }: { params: { name: string } }) {
               <span id="test-run-prompt">{test.prompt}</span>
               <CopyButton text={test.prompt} label="실행 지시문 복사" fallbackTarget="test-run-prompt" />
             </div>
-            {/* 이 칸만 보면 Claude 앱 전용으로 읽히므로 다른 실행 환경의 길을 적는다 — 환경 이름은 소개 페이지(public/about)의 사용 방법과 같다 */}
+            {/* 이 칸만 보면 Claude 앱 전용으로 읽히므로 다른 실행 환경의 길을 적는다 — 환경 이름은 랜딩 "사용 방법" 섹션과 같다 */}
             <p className="install-note">Claude Code는 위 설치 명령으로, Codex · 자체 에이전트는 공식 설치 가이드의 환경별 위치에 설치한 뒤 “첫 요청 예시”로 실행합니다.</p>
           </details>
         </section>
@@ -186,12 +200,12 @@ export default function SkillPage({ params }: { params: { name: string } }) {
             </div>
             <div className="spec-technical-part">
               <h4>본문 · 변경 이력 제외</h4>
-              <div className="catalog-md" dangerouslySetInnerHTML={{ __html: rebaseHtml(renderSkillMarkdown(s.body)) }} />
+              <div className="catalog-md" dangerouslySetInnerHTML={{ __html: rebaseHtml(demoteHeadings(renderSkillMarkdown(s.body))) }} />
             </div>
           </details>
         </section>
         <div className="back-library">
-          <Link className="btn" href="/skills/">스킬 라이브러리로 돌아가기</Link>
+          <Link className="btn" href="/skills">스킬 라이브러리로 돌아가기</Link>
         </div>
       </main>
     </>

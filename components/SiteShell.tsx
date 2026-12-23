@@ -3,9 +3,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { NavData } from "@/lib/nav";
+import { SITE_URL } from "@/lib/site";
 
-// 엔터프라이즈 DaaS 랜딩 — 좌측 패널 맨 위에서 잇는다. 스킬 라이브러리 첫 화면(/skills/)은 바로 아래 "DaaS 스킬"이 맡는다.
-const DAAS = "https://www.listeningmind.com/ko/daas";
+// 엔터프라이즈 DaaS 랜딩(SITE_URL = 사이트가 올라간 자리와 같은 주소) — 좌측 패널 맨 위에서 잇는다. 스킬 라이브러리 첫 화면(/skills)은 바로 아래 "DaaS 스킬"이 맡는다.
+const DAAS = SITE_URL;
 
 /** 알림 한 줄 — 복사 결과 등. 어느 컴포넌트에서나 window 이벤트로 띄운다 */
 // 잘못된 퍼센트 인코딩(#%E0%A4%A 등)은 decodeURIComponent 가 예외를 던져 화면 전체가 오류로 바뀐다 — 실패하면 원문을 쓴다
@@ -44,7 +45,7 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** 스킬 라이브러리 목록 화면인가 — /skills/ 와 분류별 목록 /skills/category/<분류>/ */
+/** 스킬 라이브러리 목록 화면인가 — /skills 와 분류별 목록 /skills/category/<분류> */
 const isLibrary = (path: string) => /^\/skills\/?$/.test(path) || path.startsWith("/skills/category/");
 
 function Sidebar({ nav, path }: { nav: NavData; path: string }) {
@@ -57,14 +58,14 @@ function Sidebar({ nav, path }: { nav: NavData; path: string }) {
     <aside id="site-navigation" className="docs-sidebar" aria-label="문서 탐색">
       <span className="docs-product">ListeningMind DaaS</span>
       <a className="side-link side-intro-link" href={DAAS}>엔터프라이즈 DaaS</a>
-      <Link className={`side-link side-intro-link${onHome ? " current" : ""}`} aria-current={onHome ? "page" : undefined} href="/skills/">DaaS 스킬</Link>
+      <Link className={`side-link side-intro-link${onHome ? " current" : ""}`} aria-current={/^\/skills\/?$/.test(path) ? "page" : undefined} href="/skills">DaaS 스킬</Link>
       <Disclosure className="side-section" open={!onApi} resetKey={path} summary={<>전체 스킬<span className="side-count">{nav.total}</span></>}>
         <div className="side-section-body">
           {nav.groups.map((g) => (
             <Disclosure key={g.name} className="side-group" open={onHome || g.skills.some((s) => s.folder === current)} resetKey={path} summary={<>{g.name}<span className="side-count">{g.skills.length}</span></>}>
               <div className="side-group-items">
                 {g.skills.map((s) => (
-                  <Link key={s.folder} {...cur(s.folder === current)} href={`/skills/${s.folder}/`}>{s.title}</Link>
+                  <Link key={s.folder} {...cur(s.folder === current)} href={`/skills/${s.folder}`}>{s.title}</Link>
                 ))}
               </div>
             </Disclosure>
@@ -73,9 +74,11 @@ function Sidebar({ nav, path }: { nav: NavData; path: string }) {
       </Disclosure>
       <Disclosure className="side-section api-menu" open={onApi} resetKey={path} summary={<>데이터 API<span className="side-count">{nav.api.length}</span></>}>
         <div className="side-section-body">
-          <Link {...cur(path === "/api/" || path === "/api")} href="/api/">API 개요</Link>
+          <Link {...cur(path === "/api/" || path === "/api")} href="/api">API 개요</Link>
           {nav.api.map((a) => {
-            const active = path === a.href || `${path}/` === a.href;
+            // 별칭 주소(/api/intent-finder)는 같은 이름으로 시작하는 엔드포인트(/api/intent-finder-keyword-list)를 현재 항목으로 표시한다
+            const here = path.replace(/\/$/, "");
+            const active = here === a.href || (!nav.api.some((x) => x.href === here) && a.href.startsWith(`${here}-`));
             return (
               <Link key={a.href} className={`side-link api-side-link${active ? " is-active" : ""}`} aria-current={active ? "location" : undefined} href={a.href} title={a.path}>
                 {a.label}
@@ -134,8 +137,8 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
     return () => document.removeEventListener("click", on);
   }, []);
 
-  // 열자마자 옮길 위치 — 엔드포인트 주소(/api/path-finder/)면 그 엔드포인트, 예전 #주소로 들어왔으면 그 위치.
-  // 예전 #주소는 옮긴 뒤 주소를 지금 형식으로 바꾼다(#api-path_finder → /api/path-finder/, 그 밖의 #은 지움).
+  // 열자마자 옮길 위치 — 엔드포인트 주소(/api/path-finder)면 그 엔드포인트, 예전 #주소로 들어왔으면 그 위치.
+  // 예전 #주소는 옮긴 뒤 주소를 지금 형식으로 바꾼다(#api-path_finder → /api/path-finder, 그 밖의 #은 지움).
   // 문서가 길면(데이터 API) 글꼴이 늦게 들어와 줄 높이가 바뀌면서 위치가 어긋나므로, 몇 번 다시 맞추고 사용자가 직접 움직이면 그만둔다.
   useEffect(() => {
     const raw = safeDecode(window.location.hash.slice(1));
@@ -146,8 +149,8 @@ export default function SiteShell({ nav, footer, children }: { nav: NavData; foo
     if (!id) return;
     if (raw) {
       const here = window.location.pathname.replace(/\/$/, "");
-      const isEndpoint = nav.api.some((a) => a.href.endsWith(`/api/${old.slice(4)}/`));
-      const next = path.startsWith("/api") && isEndpoint ? `${here.replace(/\/api.*$/, "")}/api/${old.slice(4)}/` : `${here}/`;
+      const isEndpoint = nav.api.some((a) => a.href.endsWith(`/api/${old.slice(4)}`));
+      const next = path.startsWith("/api") && isEndpoint ? `${here.replace(/\/api.*$/, "")}/api/${old.slice(4)}` : here;
       window.history.replaceState(window.history.state, "", next + window.location.search);
     }
     let stop = false;

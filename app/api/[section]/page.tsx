@@ -2,7 +2,7 @@ import DataApiDoc from "@/components/DataApiDoc";
 import dataApi from "@/data/data-api.json";
 import { SITE_URL, apiLinks } from "@/lib/site";
 
-/** 엔드포인트별 주소(/api/path-finder/) — 본문은 데이터 API 문서 한 장과 같고, 열면 해당 엔드포인트 위치로 옮긴다(SiteShell).
+/** 엔드포인트별 주소(/api/path-finder) — 본문은 데이터 API 문서 한 장과 같고, 열면 해당 엔드포인트 위치로 옮긴다(SiteShell).
  *  주소에 #을 쓰지 않으려고 둔 경로다. */
 const sections = dataApi.nav.map((n) => ({ ...n, section: apiLinks(n.href).split("/").filter(Boolean).pop()! }));
 
@@ -18,7 +18,7 @@ export function generateMetadata({ params }: { params: { section: string } }) {
     title: `${s ? `${s.label} ${s.path} · ` : params.section === "intent-finder" ? "연관 검색어 /intent_finder · " : ""}데이터 API · ListeningMind DaaS`,
     description: dataApi.lead,
     // 본문이 데이터 API 문서 한 장과 같으므로 검색엔진에는 대표 주소를 알린다
-    alternates: { canonical: `${SITE_URL}/api/` },
+    alternates: { canonical: `${SITE_URL}/api` },
   };
 }
 
