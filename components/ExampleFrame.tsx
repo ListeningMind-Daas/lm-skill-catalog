@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { withBase } from "@/lib/site";
 import path from "node:path";
 import examples from "@/data/examples.json";
 
@@ -13,5 +14,5 @@ export function exampleOf(folder: string): { src: string; meta: Meta | null } | 
   const file = path.join(process.cwd(), "public", "examples", folder, "index.html");
   if (!fs.existsSync(file)) return null;
   const meta = (examples as Record<string, unknown>)[folder] as Meta | undefined;
-  return { src: `/examples/${folder}/`, meta: meta ?? null };
+  return { src: withBase(`/examples/${folder}/`), meta: meta ?? null };
 }

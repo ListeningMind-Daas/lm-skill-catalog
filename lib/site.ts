@@ -15,3 +15,9 @@ export const SKILLS_WITHOUT_DOCS = new Set([
 ]);
 
 export const skillDocsUrl = (folder: string) => (SKILLS_WITHOUT_DOCS.has(folder) ? null : `${SKILL_DOCS_BASE}/${folder}/`);
+
+/** 사이트가 올라가는 자리(next.config 의 basePath 와 같은 값). <Link> 는 자동으로 붙지만, 직접 쓰는 주소(<a>, <img>, iframe, fetch, 넣어 둔 HTML)는 withBase 로 붙인다. */
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "/daas-skills").replace(/\/$/, "");
+export const withBase = (path: string) => (path.startsWith("/") && !path.startsWith("//") ? `${BASE_PATH}${path}` : path);
+/** 미리 만들어 둔 HTML 조각 안의 사이트 내부 주소(href="/…", src="/…")에 사이트 자리를 붙인다. */
+export const rebaseHtml = (html: string) => (BASE_PATH ? html.replace(/\b(href|src)="\/(?!\/)/g, `$1="${BASE_PATH}/`) : html);

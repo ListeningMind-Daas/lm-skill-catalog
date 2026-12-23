@@ -5,7 +5,7 @@ import { exampleOf } from "@/components/ExampleFrame";
 import { catalog, descriptionParagraphs, groupOf, kitVersionOf, skillByName, testRunOf } from "@/lib/catalog";
 import { entryOf, specOf, specVersionGap } from "@/lib/library";
 import { renderSkillMarkdown } from "@/lib/markdown";
-import { skillDocsUrl } from "@/lib/site";
+import { rebaseHtml, skillDocsUrl, withBase } from "@/lib/site";
 
 export function generateStaticParams() {
   return catalog.skills.map((s) => ({ name: s.folder }));
@@ -102,7 +102,7 @@ export default function SkillPage({ params }: { params: { name: string } }) {
             <p>SKILL.md와 필요한 스크립트·참고 파일을 함께 설치합니다. 폴더 구성은 파일 {s.fileCount}개입니다.</p>
             {repoUrl && <a className="btn" href={repoUrl} target="_blank" rel="noopener">저장소에서 보기</a>}{" "}
             {docsUrl && <a className="btn" href={docsUrl} target="_blank" rel="noopener">스킬 문서 보기</a>}{" "}
-            <CopyButton className="btn" src={`/raw/${s.folder}/SKILL.md`} label="SKILL.md 복사" title="frontmatter 포함 · 변경 이력 제외" />
+            <CopyButton className="btn" src={withBase(`/raw/${s.folder}/SKILL.md`)} label="SKILL.md 복사" title="frontmatter 포함 · 변경 이력 제외" />
           </div>
         </section>
 
@@ -157,14 +157,14 @@ export default function SkillPage({ params }: { params: { name: string } }) {
               {spec.blocks.map((b) => (
                 <section key={b.id} className="spec-block" id={b.id}>
                   <h3>{b.title}</h3>
-                  <div dangerouslySetInnerHTML={{ __html: b.html }} />
+                  <div dangerouslySetInnerHTML={{ __html: rebaseHtml(b.html) }} />
                   {b.parts.length > 0 && (
                     <details className="spec-technical">
                       <summary>세부 조건·기술 사양</summary>
                       {b.parts.map((p, i) => (
                         <div key={i} className="spec-technical-part">
-                          <h4 dangerouslySetInnerHTML={{ __html: p.titleHtml }} />
-                          <div className="catalog-md" dangerouslySetInnerHTML={{ __html: p.html }} />
+                          <h4 dangerouslySetInnerHTML={{ __html: rebaseHtml(p.titleHtml) }} />
+                          <div className="catalog-md" dangerouslySetInnerHTML={{ __html: rebaseHtml(p.html) }} />
                           {p.frozen && <p className="spec-footnote">이 항목은 {gap ? `v${gap.checked} 명세를` : "명세를"} 정리한 글입니다. 최신 절차는 아래 SKILL.md 전문에서 확인하세요.</p>}
                         </div>
                       ))}
@@ -184,7 +184,7 @@ export default function SkillPage({ params }: { params: { name: string } }) {
             </div>
             <div className="spec-technical-part">
               <h4>본문 · 변경 이력 제외</h4>
-              <div className="catalog-md" dangerouslySetInnerHTML={{ __html: renderSkillMarkdown(s.body) }} />
+              <div className="catalog-md" dangerouslySetInnerHTML={{ __html: rebaseHtml(renderSkillMarkdown(s.body)) }} />
             </div>
           </details>
         </section>

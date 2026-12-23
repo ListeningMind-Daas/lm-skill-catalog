@@ -1,3 +1,4 @@
+import { rebaseHtml } from "@/lib/site";
 import Link from "next/link";
 import dataApi from "@/data/data-api.json";
 
@@ -31,7 +32,7 @@ export default function DataApiPage() {
             <a className="text-link api-reference-index" href="https://kr.listeningmind.com/data-api/api-reference/" target="_blank" rel="noopener">공식 API 레퍼런스 문서</a>
           </div>
         </div>
-        <div dangerouslySetInnerHTML={{ __html: dataApi.html }} />
+        <div dangerouslySetInnerHTML={{ __html: rebaseHtml(dataApi.html) }} />
         <div className="back-library">
           <Link className="btn" href="/">스킬 라이브러리로 돌아가기</Link>
         </div>

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { LibCard, NavData } from "@/lib/nav";
+import { withBase } from "@/lib/site";
 
 const ALL = "전체";
 
@@ -77,7 +78,7 @@ export default function Library({ cards, filters }: { cards: LibCard[]; filters:
               <div className="doc-path">DaaS / 스킬 라이브러리</div>
               <h1>스킬 라이브러리</h1>
               <p>업무별 스킬을 검색하고 결과·설치 방법·명세를 확인하세요.</p>
-              <a className="intro-banner" href="/daas-skills/intro.html">
+              <a className="intro-banner" href={withBase("/intro/")}>
                 <span className="tag">처음이라면</span>
                 <span>DaaS 스킬 소개에서 실행 흐름과 시작 방법을 먼저 확인하세요.</span>
                 <span className="intro-banner-go" aria-hidden="true">→</span>
@@ -109,7 +110,7 @@ export default function Library({ cards, filters }: { cards: LibCard[]; filters:
                 {c.sample && (
                   <Link href={`/skills/${c.folder}/`} className="card-sample" tabIndex={-1} aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.sample.img} alt="" loading="lazy" width={1280} height={800} />
+                    <img src={withBase(c.sample.img)} alt="" loading="lazy" width={1280} height={800} />
                     <span className="card-sample-caption">{c.sample.caption}</span>
                   </Link>
                 )}
