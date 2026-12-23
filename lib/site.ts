@@ -1,5 +1,5 @@
 /** 공개 사이트 주소 — 테스트 실행 프롬프트에 절대 주소로 넣는다(브라우저 패널이 열 주소). 배포별로 NEXT_PUBLIC_SITE_URL 로 바꿀 수 있다. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://lm-skill-catalog.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.listeningmind.com/ko/daas-skills").replace(/\/$/, "");
 
 /** 공식 문서(kr.listeningmind.com)의 스킬별 문서 — 주소 끝이 스킬 폴더 이름과 같다. */
 export const SKILL_DOCS_BASE = "https://kr.listeningmind.com/data-api/skills";
