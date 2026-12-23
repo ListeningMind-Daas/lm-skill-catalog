@@ -1,47 +1,50 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { LibCard, NavData } from "@/lib/nav";
+import { JOB_BY_SLUG, JOB_SLUG, type LibCard, type NavData } from "@/lib/nav";
 import { withBase } from "@/lib/site";
 
 const ALL = "전체";
 
-/** 주소(?j=…)에 쓰는 분류 이름 — 영문 소문자. 화면 표시는 한글 이름 그대로다. 분류를 새로 만들면 여기에 추가한다(없으면 주소에 남기지 않는다). */
-const JOB_SLUG: Record<string, string> = {
-  "시작하기": "start",
-  "시장·수요": "market-demand",
-  "경쟁·브랜드": "competitors-brand",
-  "고객 니즈": "customer-needs",
-  "검색 여정": "search-journey",
-  "콘텐츠": "content",
-  "연동·개발": "integration",
-  "리포트": "reports",
-  "차트": "charts",
-};
-const JOB_BY_SLUG = Object.fromEntries(Object.entries(JOB_SLUG).map(([name, slug]) => [slug, name]));
-
 /**
- * 스킬 라이브러리 — 업무 필터 · 검색 · 정렬. 상태는 주소의 물음표 뒤(?j=…&q=…&s=name)에 남겨 링크로 공유한다. 주소에 #을 쓰지 않는다.
+ * 스킬 라이브러리 — 업무 필터 · 검색 · 정렬.
+ * 분류는 주소의 경로로 연다: /skills/ (전체) · /skills/category/reports/ (분류별, 페이지가 따로 만들어져 검색에 잡힌다).
+ * 검색어와 정렬은 물음표 뒤(?q=…&s=name)에 남긴다. 주소에 #을 쓰지 않는다.
+ * 예전 주소(?j=reports · #j=리포트)로 들어오면 지금 주소로 옮긴다.
  */
-export default function Library({ cards, filters }: { cards: LibCard[]; filters: NavData["filters"] }) {
-  const [job, setJob] = useState(ALL);
+export default function Library({ cards, filters, job = ALL }: { cards: LibCard[]; filters: NavData["filters"]; job?: string }) {
+  const router = useRouter();
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<"recommended" | "name">("recommended");
-  const keys = ["j", "q", "s"];
+  const pathOf = (name: string) => (name !== ALL && JOB_SLUG[name] ? `/skills/category/${JOB_SLUG[name]}/` : "/skills/");
+  const queryOf = (query: string, order: string, base = "") => {
+    const h = new URLSearchParams(base); // q · s 만 바꾸고 다른 값(utm 등)은 그대로 둔다
+    ["j", "q", "s"].forEach((k) => h.delete(k));
+    if (query) h.set("q", query);
+    if (order === "name") h.set("s", "name");
+    const next = h.toString();
+    return next ? `?${next}` : "";
+  };
 
   const hydrated = useRef(false);
   useEffect(() => {
-    // 상태는 주소의 물음표 뒤(?j=…&q=…&s=name)에 둔다. 예전 #주소(#j=…)로 들어오면 읽어서 지금 형식으로 바꾼다.
     const fromHash = new URLSearchParams(window.location.hash.slice(1));
-    const legacy = keys.some((k) => fromHash.has(k));
-    const h = legacy ? fromHash : new URLSearchParams(window.location.search);
-    if (!keys.some((k) => h.has(k))) return;
+    const legacyHash = ["j", "q", "s"].some((k) => fromHash.has(k));
+    const h = legacyHash ? fromHash : new URLSearchParams(window.location.search);
+    const query = h.get("q") ?? "";
+    const order = h.get("s") === "name" ? "name" : "recommended";
+    setQ(query);
+    setSort(order);
     const raw = h.get("j");
-    const j = raw ? JOB_BY_SLUG[raw] ?? raw : null; // 예전 한글 주소도 읽는다
-    setJob(j && filters.some((f) => f.name === j) ? j : ALL);
-    setQ(h.get("q") ?? "");
-    setSort(h.get("s") === "name" ? "name" : "recommended");
-    if (legacy) hydrated.current = true; // 다음 효과에서 주소를 지금 형식으로 다시 쓴다
+    const name = raw ? (JOB_BY_SLUG[raw] ? JOB_BY_SLUG[raw] : raw) : null; // 예전 한글 주소도 읽는다
+    if (name && name !== job && filters.some((f) => f.name === name) && JOB_SLUG[name]) {
+      router.replace(pathOf(name) + queryOf(query, order, legacyHash ? "" : window.location.search));
+      return;
+    }
+    if (legacyHash || raw) {
+      window.history.replaceState(window.history.state, "", window.location.pathname + queryOf(query, order, legacyHash ? "" : window.location.search));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
@@ -49,17 +52,11 @@ export default function Library({ cards, filters }: { cards: LibCard[]; filters:
       hydrated.current = true;
       return;
     }
-    const h = new URLSearchParams(window.location.search); // j · q · s 만 바꾸고 다른 값(utm 등)은 그대로 둔다
-    keys.forEach((k) => h.delete(k));
-    if (job !== ALL && JOB_SLUG[job]) h.set("j", JOB_SLUG[job]);
-    if (q) h.set("q", q);
-    if (sort === "name") h.set("s", "name");
-    const next = h.toString();
-    const hashOurs = keys.some((k) => new URLSearchParams(window.location.hash.slice(1)).has(k));
-    if (next === window.location.search.slice(1) && !hashOurs) return;
-    window.history.replaceState(window.history.state, "", window.location.pathname + (next ? `?${next}` : ""));
+    const next = queryOf(q, sort, window.location.search);
+    if (next === window.location.search) return;
+    window.history.replaceState(window.history.state, "", window.location.pathname + next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [job, q, sort]);
+  }, [q, sort]);
 
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = cards
@@ -72,24 +69,19 @@ export default function Library({ cards, filters }: { cards: LibCard[]; filters:
         <div className="wrap">
           <div className="section-head">
             <div>
-              <div className="doc-path">DaaS / 스킬 라이브러리</div>
-              <h1>스킬 라이브러리</h1>
+              <div className="doc-path">DaaS / {job === ALL ? "스킬 라이브러리" : <><Link href="/skills/">스킬 라이브러리</Link> / {job}</>}</div>
+              <h1>{job === ALL ? "스킬 라이브러리" : `${job} 스킬`}</h1>
               <p>업무별 스킬을 검색하고 결과·설치 방법·명세를 확인하세요.</p>
-              <a className="intro-banner" href={withBase("/about/")}>
-                <span className="tag">처음이라면</span>
-                <span>DaaS 스킬 소개에서 실행 흐름과 시작 방법을 먼저 확인하세요.</span>
-                <span className="intro-banner-go" aria-hidden="true">→</span>
-              </a>
             </div>
             <input className="search" id="search" type="search" aria-label="스킬 검색" placeholder="업무 질문 또는 스킬 검색" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
-          <div className="jobs" role="group" aria-label="업무·유형 필터">
+          <nav className="jobs" aria-label="업무·유형 필터">
             {[{ name: ALL, count: cards.length }, ...filters].map((f) => (
-              <button key={f.name} className={`chip${job === f.name ? " active" : ""}`} aria-pressed={job === f.name} onClick={() => setJob(f.name)}>
+              <Link key={f.name} className={`chip${job === f.name ? " active" : ""}`} aria-current={job === f.name ? "page" : undefined} href={pathOf(f.name) + queryOf(q, sort)} scroll={false}>
                 {f.name} <span className="filter-count">{f.count}</span>
-              </button>
+              </Link>
             ))}
-          </div>
+          </nav>
           <div className="catalog-toolbar">
             <span id="resultCount" role="status" aria-live="polite">{shown.length}개 스킬</span>
             <label>

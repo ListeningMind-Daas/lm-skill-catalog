@@ -5,7 +5,7 @@ import { exampleOf } from "@/components/ExampleFrame";
 import { catalog, descriptionParagraphs, groupOf, kitVersionOf, skillByName, testRunOf } from "@/lib/catalog";
 import { entryOf, specOf, specVersionGap } from "@/lib/library";
 import { renderSkillMarkdown } from "@/lib/markdown";
-import { rebaseHtml, skillDocsUrl, withBase } from "@/lib/site";
+import { SITE_URL, rebaseHtml, skillDocsUrl, withBase } from "@/lib/site";
 
 export function generateStaticParams() {
   return catalog.skills.map((s) => ({ name: s.folder }));
@@ -15,7 +15,7 @@ export function generateMetadata({ params }: { params: { name: string } }) {
   const s = skillByName(params.name);
   if (!s) return {};
   const e = entryOf(s);
-  return { title: `${e.title} · ListeningMind DaaS 스킬`, description: e.summary };
+  return { title: `${e.title} · ListeningMind DaaS 스킬`, description: e.summary, alternates: { canonical: `${SITE_URL}/skills/${s.folder}/` } };
 }
 
 /** 설명문(SKILL.md description) — 에이전트가 이 스킬을 켜는 조건 */
@@ -54,7 +54,7 @@ export default function SkillPage({ params }: { params: { name: string } }) {
     <>
       <main className="wrap compact-detail">
         <div className="breadcrumb">
-          <Link href="/">스킬 라이브러리</Link> / {e.title}
+          <Link href="/skills/">스킬 라이브러리</Link> / {e.title}
         </div>
         <div className="compact-heading">
           <div>
@@ -191,7 +191,7 @@ export default function SkillPage({ params }: { params: { name: string } }) {
           </details>
         </section>
         <div className="back-library">
-          <Link className="btn" href="/">스킬 라이브러리로 돌아가기</Link>
+          <Link className="btn" href="/skills/">스킬 라이브러리로 돌아가기</Link>
         </div>
       </main>
     </>

@@ -56,8 +56,8 @@ export function hasExample(folder: string) {
   return fs.existsSync(path.join(process.cwd(), "public", "examples", folder, "index.html"));
 }
 
-/** 엔드포인트 이름(/path_finder) → 데이터 API 문서의 엔드포인트별 주소(/data-api/path-finder/). 이름은 예전 #주소 시절의 것이다. */
-const apiAnchor = (ep: string) => `/data-api/${ep.replace(/^\//, "").replace(/[\/_]/g, "-")}/`;
+/** 엔드포인트 이름(/path_finder) → 데이터 API 문서의 엔드포인트별 주소(/api/path-finder/). 이름은 예전 #주소 시절의 것이다. */
+const apiAnchor = (ep: string) => `/api/${ep.replace(/^\//, "").replace(/[\/_]/g, "-")}/`;
 export { apiAnchor };
 
 /** 카드의 엔드포인트 줄 — 시안 규칙: 최초 호출 순서 · 조건부는 «선택» · 순서 미검증 · 연동 지원 API 는 갈래마다 하나 */
