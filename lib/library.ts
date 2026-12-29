@@ -9,6 +9,7 @@ import { catalog, groupOf, kitVersionOf, summaryOf, type Skill } from "./catalog
 import { escapeAttr, renderSkillMarkdown } from "./markdown";
 import type { LibCard, NavData } from "./nav";
 import { apiLinks } from "@/lib/site";
+import { GUIDE_NAV_GROUP, GUIDE_SLUG, GUIDE_TITLE } from "@/lib/usage-guide";
 
 /**
  * 스킬 라이브러리 화면의 데이터 — 발행본(catalog.json)에 사람이 쓴 편집 데이터를 얹는다.
@@ -108,7 +109,12 @@ export function navData(apiNav: NavData["api"]): NavData {
       name: g,
       skills: cards.filter((c) => c.primary === g).map((c) => ({ folder: c.folder, title: LIB.skills[c.folder]?.navTitle ?? c.title })),
     }))
-    .filter((g) => g.skills.length);
+    .filter((g) => g.skills.length) as NavData["groups"];
+  // 직무별 활용 안내 — 스킬이 아닌 안내 페이지를 «시작하기» 묶음 맨 앞에 둔다(없으면 묶음을 만든다)
+  const guide = { folder: GUIDE_SLUG, title: GUIDE_TITLE, page: true };
+  const start = groups.find((g) => g.name === GUIDE_NAV_GROUP);
+  if (start) start.skills.unshift(guide);
+  else groups.unshift({ name: GUIDE_NAV_GROUP, skills: [guide] });
   const facetOrder = [...LIB.filters, ...cards.flatMap((c) => c.facets).filter((f) => !LIB.filters.includes(f))];
   const filters = Array.from(new Set(facetOrder))
     .map((f) => ({ name: f, count: cards.filter((c) => c.facets.includes(f)).length }))

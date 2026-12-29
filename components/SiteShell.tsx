@@ -62,7 +62,7 @@ function Sidebar({ nav, path }: { nav: NavData; path: string }) {
       <Disclosure className="side-section" open={!onApi} resetKey={path} summary={<>전체 스킬<span className="side-count">{nav.total}</span></>}>
         <div className="side-section-body">
           {nav.groups.map((g) => (
-            <Disclosure key={g.name} className="side-group" open={onHome || g.skills.some((s) => s.folder === current)} resetKey={path} summary={<>{g.name}<span className="side-count">{g.skills.length}</span></>}>
+            <Disclosure key={g.name} className="side-group" open={onHome || g.skills.some((s) => s.folder === current)} resetKey={path} summary={<>{g.name}<span className="side-count">{g.skills.filter((s) => !s.page).length}</span></>}>
               <div className="side-group-items">
                 {g.skills.map((s) => (
                   <Link key={s.folder} {...cur(s.folder === current)} href={`/skills/${s.folder}`}>{s.title}</Link>

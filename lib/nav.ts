@@ -18,7 +18,8 @@ export type LibCard = {
 
 export type NavData = {
   total: number;
-  groups: { name: string; skills: { folder: string; title: string }[] }[];
+  /** page: 스킬이 아닌 안내 페이지 — 메뉴에는 나오고 스킬 수에는 세지 않는다 */
+  groups: { name: string; skills: { folder: string; title: string; page?: boolean }[] }[];
   filters: { name: string; count: number }[];
   api: { href: string; path: string; label: string }[];
 };

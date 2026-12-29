@@ -33,3 +33,32 @@ footer .wrap{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;j
 /* 우측 "이 페이지에서" 목차를 없앴으므로 본문 옆 빈 열(170px)도 두지 않는다 · 첫 화면과 같은 2열 */
 @media(min-width:1151px){.docs-shell{grid-template-columns:235px minmax(0,1fr);max-width:1400px}}
 @media(max-width:760px){.library-page,.compact-detail{padding-bottom:88px}} /* 화면 아래에 떠 있는 메뉴 버튼이 본문 마지막 줄을 가리지 않게 */
+
+/* 직무별 활용 안내(/skills/usage-guide) — 고르는 카드 · 결과 블록. 색과 간격은 시안의 카드 · 명세서 값을 그대로 쓴다 */
+.usage-guide .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.usage-guide .guide-pick{text-align:left;font:inherit;color:inherit;cursor:pointer;padding:16px 18px;border-radius:6px;min-height:0}
+.usage-guide .guide-pick h3{font-size:15px;margin:0 0 4px}
+.usage-guide .guide-pick p{margin:0;font-size:12px!important}
+.usage-guide .guide-pick.selected{border-color:#a44c67;background:#fbecee;box-shadow:inset 3px 0 #a44c67}
+.usage-guide .guide-pick:focus-visible{outline:2px solid #a44c67;outline-offset:2px}
+.usage-guide .guide-product{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;color:var(--muted)}
+.usage-guide .guide-product span{flex-shrink:0}
+.usage-guide .guide-product .search{flex:1;max-width:360px;padding:10px 14px;border:1px solid #e6e3e6;border-radius:6px;background:#fcfbfc;font:inherit;font-size:13px}
+.usage-guide .guide-copy{border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.usage-guide .guide-result-head h3{font-size:19px;margin:10px 0 4px}
+.usage-guide .guide-result-head p{font-size:13px}
+.usage-guide .guide-list{margin:0;padding-left:20px;font-size:14px;line-height:1.9}
+.usage-guide .guide-skills code{font-size:11px;color:#8a8088;margin-left:6px}
+.usage-guide .guide-endpoints{margin-top:12px}
+.usage-guide .outputs{display:flex;flex-wrap:wrap;gap:3px}
+.usage-guide .guide-output{font-size:14px;color:inherit}
+.usage-guide .guide-limit{margin:22px 0 16px}
+@media(max-width:1150px){.usage-guide .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.usage-guide .guide-grid{grid-template-columns:1fr}.usage-guide .guide-product{flex-direction:column;align-items:stretch}.usage-guide .guide-product .search{max-width:none}}
+.usage-guide .guide-group{margin-top:18px;padding-left:12px;border-left:2px solid transparent}
+.usage-guide .guide-group.selected{border-left-color:#a44c67}
+.usage-guide .guide-group-title{font-size:13px;font-weight:600;color:#5c555c;margin:0 0 8px}
+.usage-guide .guide-group.selected .guide-group-title{color:#8c354b}
+.usage-guide .guide-apps a{font-size:14px;font-weight:600;margin-right:6px}
+.usage-guide .guide-endpoints .endpoint-tag{font-family:inherit;font-size:11px}
+.usage-guide .guide-endpoints .endpoint-tag small{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;margin-left:4px}

@@ -1,7 +1,7 @@
 {
   "package": "lm-skill-catalog",
-  "version": "0.4.29",
-  "dev_commit": "v0.4.29",
+  "version": "0.4.30",
+  "dev_commit": "v0.4.30",
   "suites": [
     "reports(4)",
     "charts(1)",
@@ -28,8 +28,8 @@
     },
     "starter": {
       "repo": "ListeningMind-Daas/lima-universal-starter",
-      "version": "1.5.2"
+      "version": "1.5.3"
     }
   },
-  "catalog_generated_at": "2026-12-16T06:29:02+00:00"
+  "catalog_generated_at": "2026-12-29T05:11:09+00:00"
 }

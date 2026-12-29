@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "python3 scripts/serve.py out ${PORT:-3100}",
     "typecheck": "tsc --noEmit",
-    "check": "npm run catalog && npm run typecheck && next build"
+    "check": "npm run catalog && npm run typecheck && next build",
+    "guide:export": "node scripts/export-usage-guide.cjs"
   },
   "dependencies": {
     "marked": "14.1.2",
